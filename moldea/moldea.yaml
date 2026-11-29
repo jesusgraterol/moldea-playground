@@ -16,7 +16,7 @@ context:
       - /agent/tools/**
   /moldea/context/release-operations.md:
     bindings:
-      - path: /agent/lib/catalogo.ts
+      - path: /agent/lib/catalog.ts
         symbol: getRelease
       - path: /agent/lib/brief-store.ts
         symbol: saveBrief
