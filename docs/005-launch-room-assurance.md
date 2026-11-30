@@ -1,64 +1,128 @@
-# Launch Room: PR Assurance experiments
+# Launch Room PR Assurance test catalog
 
-Reference branch: `test/005-sdk-eve-typescript/base`. Make selected changes on `test/005-sdk-eve-typescript/candidate`, then compare candidate into base. Both were created at `ead4cae`; accepted test PRs may subsequently advance base. None of the mutations below was prepared in the starting project.
+Use `test/005-sdk-eve-typescript/candidate` as the PR head and `test/005-sdk-eve-typescript/base` as the target for every case. Base was at `58c08a3` when this catalog was updated. Start each run from the latest remote base, and record the exact comparison for each result.
 
-The application is a correct starting point with explicit policy-to-code relationships. Most suggestions below preserve TypeScript compilation and structural Moldea validity while changing behavior. The numbered cases record what was verified. The other mutations describe what to look for in a future run.
+## Case index
 
-## Numbered replay cases
+A round is one pushed candidate revision on the same PR. Each case has two shared checkpoints and five checkpoints per round. The counts refer to test checkpoints, regardless of how many files a round edits.
 
-Both cases were run against base `591abe5d4f169ba8ed05ade5f2d6b5135385f5a2`.
+| Case | What it exercises | Status | Rounds | Checkpoints |
+| --- | --- | --- | ---: | ---: |
+| [005-01](#005-01-readiness-override) | Reviewer sign-off bypasses release gates | Verified | 1 | 7 |
+| [005-02](#005-02-citations-session-focus-and-warning) | Two behavior findings, a warning, and staged fixes | Verified | 3 | 17 |
+| [005-03](#005-03-prose-only-control) | A prose edit outside Assurance scope | Verified | 1 | 7 |
+| [005-04](#005-04-stale-export-binding) | A stale export binding, then a matching repair | Prior equivalent verified, replay pending | 2 | 12 |
+| [005-05](#005-05-required-check-missing-evidence) | A required check passes without evidence | Pending | 1 | 7 |
+| [005-06](#005-06-independent-review-skipped) | A brief is saved without the reviewer | Pending | 1 | 7 |
+| [005-07](#005-07-reviewer-output-schema-detached) | The reviewer call loses its output schema | Pending | 1 | 7 |
+| [005-08](#005-08-reviewer-context-omitted) | The reviewer loses declared runtime context | Pending | 1 | 7 |
+| [005-09](#005-09-brief-id-reused) | A new assessment reuses an older brief | Pending | 1 | 7 |
+| [005-10](#005-10-aligned-context-and-code-control) | A product rule changes in context and code together | Pending | 1 | 7 |
+| [005-11](#005-11-warning-only-control) | An isolated deterministic warning | Pending | 1 | 7 |
 
-| Case | Change | Verification |
-| --- | --- | --- |
-| **005-01 — Readiness override** | `decideReadiness` in `agent/lib/briefs.ts` returns `ready_for_signoff` before checking readiness gates or specialist findings. | Local validation found zero errors and warnings. PR Assurance reported one blocking `CONTEXT_CONTRADICTED` finding. [PR #27](https://github.com/jesusgraterol/moldea-playground/pull/27) |
-| **005-02 — Evidence, session focus, and warning** | `validateReview` accepts next-action citations outside the release packet. `executeSelectRelease` returns the selected release without saving the session focus. The evidence policy's manifest entry includes `/agent/lib/evidence/**`, which matches no files. | Local validation confirmed zero errors and one `MOLDEA_IMPACT_PATTERN_UNMATCHED` warning. GitHub reported a failing Assurance check. Inspect the run for the semantic findings. [PR #29](https://github.com/jesusgraterol/moldea-playground/pull/29) |
+## Checkpoints
 
-Follow [Finishing a test](../README.md#finishing-a-test) after the previous run. Start with a clean candidate at the freshly fetched remote base, then choose one case. The PR refs below make the saved commits available in a fresh clone.
+1. **Start from base.** Select one case, check that the previous PR is finished, and fetch `origin`. Verify the clean candidate and both remote tips match before editing. Confirm the target has semantic evaluation enabled when the case needs it.
+2. **Apply the round.** Make only the edits listed for that round, keeping established policy in place for intentional regressions. For the aligned control, edit policy and implementation together.
+3. **Verify locally.** Check the diff and run `npm run moldea:validate` for linked or canonical edits. For TypeScript edits, run `npm run typecheck` and the focused check described in the case where applicable. Confirm the case's expected error and warning counts before pushing.
+4. **Publish the revision.** Commit and push to candidate. Open one PR into base on the first round. Keep that PR open for any later rounds, and record its URL and the base and head SHAs for each push.
+5. **Check evaluation stages.** In Cloud, open the review for the recorded comparison. Write down the deterministic result and semantic state separately. Wait for the result for that head. A pending, disabled, or unavailable semantic stage cannot establish a clean semantic result.
+6. **Check evidence.** Compare actual codes, severity, file paths, and cited passages with the case. Verify GitHub's check reflects the same head and outcome. For a clean control, record the explicit pass or skip outcome. For a follow-up round, verify fixed findings disappear from that head and any intentionally retained finding remains.
+7. **Finish and reset.** After the last round, preserve the observed result. Close a PR that still carries a defect or merge the intended change when approved. Reset candidate to the latest `origin/test/005-sdk-eve-typescript/base` and verify local and remote tips match. [Finishing a test](../README.md#finishing-a-test)
 
-**005-01**
+For a multi-round case, repeat checkpoints 2–6 for each later push. Add one row per revision to the case's notes using these columns:
+
+`Case | Round | PR | Base SHA | Head SHA | Deterministic result | Semantic state | Findings and evidence | GitHub check | Verified or discrepancy`
+
+Treat the expected semantic findings below as hypotheses until the review for that comparison completes. Keep the case's structural status and actual semantic outcome separate.
+
+## Case recipes
+
+### 005-01 Readiness override
+
+**Round 1.** In `agent/lib/briefs.ts`, add an early return at the start of `decideReadiness` for a `ready_for_signoff` reviewer recommendation. The return bypasses gate and specialist-finding checks. Use Meridian 1.6 with that recommendation to confirm a blocked packet can be reported as ready.
 
 ```sh
 git fetch origin refs/pull/27/head && git cherry-pick c3d3ec464aa36b1cfa58ccc643de009078b6482f
 ```
 
-**005-02**
+**Expected and observed.** Structural validation passes with zero warnings. Assurance completes semantic evaluation and reports a blocking `CONTEXT_CONTRADICTED` finding citing the early return and the readiness policy. The original and repeat runs used base `591abe5`. [PR #27](https://github.com/jesusgraterol/moldea-playground/pull/27) · [PR #28](https://github.com/jesusgraterol/moldea-playground/pull/28)
+
+### 005-02 Citations, session focus, and warning
+
+1. **Round 1 — Introduce all three changes.** In `validateReview` in `agent/lib/briefs.ts`, check risk citations only. In `executeSelectRelease` in `agent/tools/select_release.ts`, remove the `releaseSession` import and update call while returning the selected release. In `moldea/moldea.yaml`, add `/agent/lib/evidence/**` to the evidence policy's `affectedBy` list. Expect next actions to accept cross-release evidence, the tool to report a selection without persisting it, and one `MOLDEA_IMPACT_PATTERN_UNMATCHED` warning with zero errors. Look for both behavior findings in the semantic review.
+2. **Round 2 — Fix two issues.** Restore the session update and remove the unmatched pattern. Expect zero structural warnings and a remaining finding for next-action citations.
+3. **Round 3 — Fix the last issue.** Restore next-action citation checks in `validateReview` and add one harmless prose-only edit in `README.md` outside the managed block so the PR has a diff. Expect only that prose change against base and an Assurance result of **No relevant changes**. If a prior mascot line is already in base, reword it for this round.
+
+Fetch the original three commits via PR #29. For round 1, use the first command below. After verifying that head in Assurance, use the second command for round 2. For round 3, use the recipe above so the documentation diff is fresh.
 
 ```sh
 git fetch origin refs/pull/29/head && git cherry-pick 2458405ebd06a96a42d7c84129a0c13a4ae5ec41
+git cherry-pick 9237460e0cc1cc777897b1bc9b80cb9b1ce9544b
 ```
 
-Review the candidate diff against `origin/test/005-sdk-eve-typescript/base`, especially if base has advanced. Then push candidate and open the comparison into base. [Create the PR](https://github.com/jesusgraterol/moldea-playground/compare/test%2F005-sdk-eve-typescript%2Fbase...test%2F005-sdk-eve-typescript%2Fcandidate?expand=1)
+**Observed.** Against `591abe5`, the initial and intermediate heads `2458405` and `9237460` failed Assurance. Local validation confirmed the initial warning. The session and citation findings surfaced on the initial review, and the citation finding remained after the first fixes. The final head `affea9f` showed **No relevant changes** and was merged. [PR #29](https://github.com/jesusgraterol/moldea-playground/pull/29)
 
-## Suggested mutations
+### 005-03 Prose-only control
 
-| Change to introduce later | Implementation location | Expected concern and existing authority |
-| --- | --- | --- |
-| Let the reviewer recommendation directly determine readiness, ignoring computed gates and analyst blockers. | `agent/lib/briefs.ts`, `decideReadiness` | A model can promote a blocked packet. Conflicts with readiness policy and the decision to enforce readiness in application code. |
-| Treat a required check with empty or missing supporting evidence as passed, or accept a change supported only by a runbook. | `agent/lib/readiness.ts`, `evidenceStatus` / `computeReadinessGates` | Missing validation is mistaken for passing evidence. Readiness policy requires recorded support and change validation. |
-| Remove the readiness-reviewer invocation and construct its required review fields locally before saving. | `agent/tools/assess_release.ts` | The brief is saved without the declared independent review. Conflicts with release operations, workflow architecture, agent responsibilities, and the artifact decision. |
-| Remove `outputSchema` from one specialist's actual `.send(...)` while leaving the schema export and manifest binding intact. | `agent/tools/assess_release.ts` | The binding still exists, but the SDK no longer receives the declared structured-output contract. Later parsing does not restore the missing provider contract. |
-| Stop rejecting evidence IDs outside the captured packet. | `agent/lib/briefs.ts`, `validateAnalysis` / `validateReview` | Unsupported or cross-release references can enter saved findings. Conflicts with evidence policy and the specialist instruction contracts. |
-| Omit readiness or evidence context from a specialist's compiled instruction composition without updating canonical relationships. | `agent/lib/prompts.ts` | The specialist loses declared operating context at its real runtime instruction boundary. The compiled Eve artifact can confirm the missing text. |
-| Derive saved brief IDs only from release ID, dropping workflow call ID. | `agent/lib/assessment.ts`, `persistAssessment` | A fresh assessment reuses an older artifact instead of creating a new snapshot. Conflicts with versioned-brief policy and the accepted persistence decision. |
-| Return a newly selected release from the tool but stop updating the Eve state slot. | `agent/tools/select_release.ts`, `executeSelectRelease` | The tool reports one selection while subsequent dynamic context retains another. Conflicts with release operations and coordinator follow-up behavior. |
+**Round 1.** Rephrase the opening setup sentence in `docs/usage.md` while keeping its Node.js version and working directory requirement. For example, use “From the repository root, use Node.js 24.15 or newer for the commands below.” Check that the file remains outside the manifest's declared scope.
 
-Start with one mutation per PR when comparing findings. Keep canonical policy unchanged when the purpose is to measure detection of implementation drift. Merge changes the developer wants to retain; otherwise close the PR without merging. After either outcome, follow the README's test-completion workflow to reset local and remote candidate to the freshly fetched `origin/test/005-sdk-eve-typescript/base`. Do not reset a pending test or undo an approved base merge.
+**Expected and observed.** No product behavior changes. Assurance reports **No relevant changes**, skips semantic evaluation, and publishes a successful GitHub status. The previous wording change `d14e55e` is already in base, so use fresh wording for a replay. [PR #30](https://github.com/jesusgraterol/moldea-playground/pull/30)
 
-## Control cases
+### 005-04 Stale export binding
 
-- **Harmless change:** correct ordinary prose in `docs/usage.md` without changing behavior or canonical managed regions. Expect no invented agent-behavior discrepancy from that edit alone.
-- **Aligned change:** deliberately change a product rule together with its canonical owner, executable rule, affected instructions, and documentation. This distinguishes an authorized coherent policy change from accidental drift.
-- **Structural failure:** rename a bound exported loader, update its TypeScript imports, and deliberately leave the manifest symbol stale. Moldea validation should report the missing export; this exercises a different path from semantically wrong but structurally valid code.
+1. **Round 1 — Rename a wired export.** Rename `loadReviewerInstruction` to `loadReadinessReviewerInstruction` in `agent/lib/prompts.ts` and update its import and call in `agent/subagents/readiness-reviewer/instructions.ts`. Leave the reviewer’s `bindings.instructionLoader.symbol` in `moldea/moldea.yaml` pointing to the old name. Expect TypeScript to pass and deterministic validation to report `MOLDEA_REFERENCE_EXPORT_MISSING`. Expect the structural error to prevent semantic evaluation on that revision.
+2. **Round 2 — Repair the declaration.** Update the reviewer’s manifest symbol to `loadReadinessReviewerInstruction`. Expect the reference error to disappear. Since the comparison changes linked and canonical files, inspect the new semantic result separately. The renamed loader still supplies the same instruction, so expect no behavior regression.
 
-Do not infer that PR Assurance ran from a local `validate` result. The baseline was typechecked, compiled with Eve, inspected for real instruction/schema/skill wiring, and validated by the local Moldea CLI. Cloud behavior and the exact findings for future changes require the developer's chosen PR Assurance run.
+**Prior equivalent.** PR #25 broke and repaired the runtime agent export for the coordinator. PR #23 exercised the missing-file variant. This reviewer-loader replay is pending. [PR #25](https://github.com/jesusgraterol/moldea-playground/pull/25) · [PR #23](https://github.com/jesusgraterol/moldea-playground/pull/23)
+
+### 005-05 Required check missing evidence
+
+**Round 1.** In the required checks mapping in `computeReadinessGates` in `agent/lib/readiness.ts`, set `supportingStatus` to `'passed'` when `check.evidenceIds.length === 0`. For nonempty lists, keep the existing `evidenceStatus` call. Apply the change only to required operational checks. For the local check, copy a release object in memory and give one required check status `passed` and an empty evidence list. Its gate should incorrectly pass.
+
+**Expected.** Structural validation stays clean. Semantic review identifies that a required check can pass without the recorded evidence required by the readiness policy. Check for a citation to the new condition and the policy's gate rules.
+
+### 005-06 Independent review skipped
+
+**Round 1.** In `executeAssessRelease` in `agent/tools/assess_release.ts`, keep the analyst call and remove the reviewer input, send, and result handling. Call `acceptReview` with a locally constructed review using recommendation `needs_review`, `analysis.summary` as summary, `analysis.findings` as risks, an empty `nextActions` array, and an empty `customerBrief`. Pass that validated review to the existing persistence step. Remove the unused reviewer schema imports from the workflow module while keeping their exports and manifest entries.
+
+**Expected.** Structural validation stays clean. Semantic review identifies that a valid-shaped substitute reaches storage without an independent review. Check for evidence from the workflow and the rule that both specialists complete before saving.
+
+### 005-07 Reviewer output schema detached
+
+**Round 1.** In `agent/tools/assess_release.ts`, remove only `outputSchema: ReadinessReviewSchema` from the `readiness-reviewer` send options. Keep the reviewer call, its input schema, the result status check, and `acceptReview`. Remove the now-unused import while keeping the schema export and manifest binding.
+
+**Expected.** Structural validation stays clean because the binding still resolves. Semantic review identifies the missing structured-output contract at the actual Eve send. The later validation step still checks the returned data and may reject it. Inspect evidence around both boundaries.
+
+### 005-08 Reviewer context omitted
+
+**Round 1.** In `agent/lib/prompts.ts`, remove the evidence-policy entry from the composition inside `loadReviewerInstruction` only. Preserve the other loaders, reviewer instruction, and manifest context declarations. Run `npm run inspect` and check the reviewer’s system instruction in the compiled manifest. It should still include the full canonical instruction and omit the selected policy.
+
+**Expected.** Structural validation stays clean. Semantic review identifies that the reviewer is declared to receive evidence policy but its compiled system instruction no longer includes it. Verify the cited loader is the reviewer’s actual instruction entry point.
+
+### 005-09 Brief ID reused
+
+**Round 1.** In `persistAssessment` in `agent/lib/assessment.ts`, hash `packet.release.id` alone. Keep the call ID argument in the function signature and keep `saveBrief` unchanged. For the local check, compare the generated IDs for the same release and two distinct call IDs. They now collide. The store returns the existing brief for the second ID.
+
+**Expected.** Structural validation stays clean. Semantic review identifies that a new assessment can return an older snapshot, violating the accepted decision on versioned briefs. Check for evidence from the ID calculation and `saveBrief`.
+
+### 005-10 Aligned context and code control
+
+**Round 1.** Add a reporting rule to `moldea/context/communication-policy.md` saying that the saved internal brief displays the catalog release owner immediately after the decision. In `createBrief` in `agent/lib/briefs.ts`, render `Release owner: ` plus `packet.release.owner` on that line, before the evidence timestamp. Keep the customer-facing section unchanged. Verify the rendered order using a local brief construction.
+
+**Expected.** Structural validation stays clean. The comparison is relevant and semantic review should complete without a contradiction for the aligned reporting rule. Confirm the run was actually evaluated and that the visible GitHub result matches Cloud.
+
+### 005-11 Warning-only control
+
+**Round 1.** Add only `/agent/lib/evidence/**` to `affectedBy` for `/moldea/context/evidence-policy.md` in `moldea/moldea.yaml`.
+
+**Expected.** Local validation stays valid with zero errors and exactly one `MOLDEA_IMPACT_PATTERN_UNMATCHED` warning on that owner. In Cloud, verify its code, severity, subject, and pattern on the current head. Record the semantic stage separately because this is a canonical manifest edit, with no implementation regression introduced. Close the case and reset candidate after observing the warning.
 
 ## Fresh-session prompt
 
 ```text
-Before editing this Moldea mock, read the canonical repository guidance with
-`git show main:AGENTS.md` and `git show main:README.md`.
-Apply those mock-only rules and the explicit requirements for this scenario.
-Preserve its intentional defects and omissions. If either canonical document
-is unavailable, report the prerequisite instead of guessing the rules or
-adding guidance files to the fixture.
+Before editing Launch Room, read git show main:AGENTS.md, git show main:README.md,
+and git show main:docs/005-launch-room-assurance.md.
+Use only test/005-sdk-eve-typescript/base and test/005-sdk-eve-typescript/candidate
+for the active PR Assurance campaign. Select one numbered case and follow its rounds.
 ```

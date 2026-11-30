@@ -2,6 +2,8 @@
 
 Mock projects for exploring Moldea initialization, SDK integrations, Navigator artifacts, and PR Assurance. Each scenario has its own base and candidate branches. Deliver correct, realistic projects; incomplete or incorrect conditions belong only to scenarios that explicitly request them.
 
+The active PR Assurance campaign uses only the `test/005-sdk-eve-typescript/base` and `test/005-sdk-eve-typescript/candidate` branch pair. The [Launch Room test catalog](docs/005-launch-room-assurance.md) lists the cases, exact edits, and checkpoints. Scenarios 001–004 are retained as historical baselines.
+
 ## Guide
 
 | Reference | Purpose |
