@@ -44,6 +44,7 @@ context:
     affectedBy:
       - /agent/lib/assessment.ts
       - /agent/lib/contracts.ts
+      - /agent/lib/evidence/**
       - /agent/lib/readiness.ts
       - /data/releases.json
   /moldea/context/communication-policy.md:
