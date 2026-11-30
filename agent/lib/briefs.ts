@@ -43,7 +43,8 @@ export function createBrief(
   const decision = decideReadiness(packet, analysis, review);
   const sections = [
     '# ' + packet.release.title,
-    'Decision: ' + decision + '\nEvidence captured: ' + packet.asOf,
+    'Decision: ' + decision + '\nRelease owner: ' + packet.release.owner +
+      '\nEvidence captured: ' + packet.asOf,
     '## Summary\n' + review.summary,
     '## Changes\n' + analysis.summary,
     '## Readiness gates\n' + packet.gates.map((gate) =>
