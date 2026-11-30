@@ -52,3 +52,5 @@ Start at [the project overview](moldea/project.md); [the manifest](moldea/moldea
 <!-- moldea:end -->
 
 Launch Room can help you deliver amazing results.
+
+Our unofficial release mascot is a rubber duck wearing a tiny headset.
