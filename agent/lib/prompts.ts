@@ -33,7 +33,6 @@ export function loadReviewerInstruction(): string {
   return compose(reviewer, [
     ['/moldea/context/release-operations.md', operations],
     ['/moldea/context/readiness-policy.md', readiness],
-    ['/moldea/context/evidence-policy.md', evidence],
     ['/moldea/context/communication-policy.md', communication],
   ]);
 }
