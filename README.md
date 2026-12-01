@@ -53,4 +53,4 @@ Start at [the project overview](moldea/project.md); [the manifest](moldea/moldea
 
 Launch Room can help you deliver amazing results.
 
-Our unofficial release mascot is a rubber duck wearing a tiny headset.
+The release team's unofficial mascot is a tiny rubber duck in a headset.
