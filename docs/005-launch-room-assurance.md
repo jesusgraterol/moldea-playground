@@ -20,6 +20,8 @@ A round is one pushed candidate revision on the same PR. Each case has two share
 | [005-10](#005-10-aligned-context-and-code-control) | A product rule changes in context and code together | Pending | 1 | 7 |
 | [005-11](#005-11-warning-only-control) | An isolated deterministic warning | Pending | 1 | 7 |
 
+The [post-requalification cases](005-launch-room-next-round.md) cover head races, prompt refinement, premium admission, and partial reviews.
+
 ## Checkpoints
 
 1. **Start from base.** Select one case, check that the previous PR is finished, and fetch `origin`. Verify the clean candidate and both remote tips match before editing. Confirm the target has semantic evaluation enabled when the case needs it.
