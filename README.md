@@ -9,6 +9,7 @@ The active PR Assurance campaign uses only the `test/005-sdk-eve-typescript/base
 | Reference | Purpose |
 | --- | --- |
 | [Agent instructions](AGENTS.md) | Rules for building and preserving mocks. |
+| [PR Assurance workflow](#after-opening-a-test-pr) | Verify a run, decide whether to close or merge, and reset candidate. |
 | [Delivery procedure](docs/delivery.md) | Local review, operators, and completion evidence. |
 | [Planning and local records](#planning) | Optional setup tooling and local planning files. |
 
@@ -36,11 +37,22 @@ Naming examples; the scenario index below records which scenarios exist:
 
 **Both branches start at the same commit with identical contents.** Base is the completed project for the requested scenario, including missing or invalid initialization only when explicitly requested. Candidate starts as an unchanged copy of that baseline. The developer decides which changes to make to candidate while testing Cloud or PR Assurance; do not prepare feature changes, regressions, instruction drift, or other differences in advance. PR Assurance PRs go **from candidate into its matching base** after the developer introduces changes.
 
-Base is the current accepted reference for its scenario. The developer may merge a test PR into base to retain its changes, or close it without merging to discard them. Candidate remains identical until the developer changes it or explicitly asks for particular changes. After every completed test, reset candidate to the current matching base fetched from `origin`, so the next test starts as if candidate had just been created there. Use a new scenario ID for a different project baseline. Do not create an artificial difference merely to enable a PR comparison. Preserve scenario branches independently of `main`.
+Base is the accepted reference for its scenario. After each finished test, reset candidate to the matching remote base so the next case starts from that reference. Use a new scenario ID for a different project baseline. Preserve scenario branches independently of `main`.
+
+### After opening a test PR
+
+1. Wait for the GitHub check on the current candidate SHA and compare it with the Cloud review for that same head. Record the actual findings and whether premium analysis ran when the case calls for it.
+2. Keep the PR open through any remaining revisions and resolution-prompt checks. If a result differs from the expectation, keep it open while you record and investigate the discrepancy.
+3. After the final result is recorded, use the decision below and [reset candidate](#finishing-a-test).
+
+| Situation | What to do |
+| --- | --- |
+| The PR exists to run a QA case, including a passing control, expected finding, or repaired regression | **Close without merging**, then reset candidate. This keeps the baseline fixed for the next case. |
+| The developer explicitly decides to keep a product change and the final review supports merging it | **Merge**, then reset candidate to the updated remote base. Record the new base SHA for subsequent cases. |
 
 ### Finishing a test
 
-1. Finish the PR by merging accepted changes or closing it without merging. Preserve an active candidate change until its test is complete.
+1. Confirm GitHub shows the PR as closed or merged and save the case result and final head SHA.
 2. Fetch `origin` and record the exact remote base and candidate commits. Use `origin/test/<NNN>-<slug>/base` as the reset source, including any approved merges; do not substitute local base or the original scenario-creation commit.
 3. Check the candidate checkout for unfinished tracked and untracked work. Preserve it rather than automatically cleaning, stashing, or overwriting it. Keep a local archive ref for the previous candidate commit before resetting completed test history. Ignored dependencies and runtime data are not deleted automatically.
 4. Reset the local candidate branch and tracked contents to that fetched remote base. Operate in the worktree that owns candidate; do not force another checkout to release it.

@@ -30,7 +30,7 @@ The [post-requalification cases](005-launch-room-next-round.md) cover head races
 4. **Publish the revision.** Commit and push to candidate. Open one PR into base on the first round. Keep that PR open for any later rounds, and record its URL and the base and head SHAs for each push.
 5. **Check evaluation stages.** In Cloud, open the review for the recorded comparison. Write down the deterministic result and semantic state separately. Wait for the result for that head. A pending, disabled, or unavailable semantic stage cannot establish a clean semantic result.
 6. **Check evidence.** Compare actual codes, severity, file paths, and cited passages with the case. Verify GitHub's check reflects the same head and outcome. For a clean control, record the explicit pass or skip outcome. For a follow-up round, verify fixed findings disappear from that head and any intentionally retained finding remains.
-7. **Finish and reset.** After the last round, preserve the observed result. Close a PR that still carries a defect or merge the intended change when approved. Reset candidate to the latest `origin/test/005-sdk-eve-typescript/base` and verify local and remote tips match. [Finishing a test](../README.md#finishing-a-test)
+7. **Close and reset by default.** After recording the final result, close the test PR without merging and reset candidate to the latest `origin/test/005-sdk-eve-typescript/base`. Merge only when the developer explicitly wants to keep an approved product change. [PR Assurance workflow](../README.md#after-opening-a-test-pr)
 
 For a multi-round case, repeat checkpoints 2–6 for each later push. Add one row per revision to the case's notes using these columns:
 
@@ -69,7 +69,7 @@ git cherry-pick 9237460e0cc1cc777897b1bc9b80cb9b1ce9544b
 
 **Round 1.** Rephrase the opening setup sentence in `docs/usage.md` while keeping its Node.js version and working directory requirement. For example, use “From the repository root, use Node.js 24.15 or newer for the commands below.” Check that the file remains outside the manifest's declared scope.
 
-**Expected and observed.** No product behavior changes. Assurance reports **No relevant changes**, skips semantic evaluation, and publishes a successful GitHub status. The previous wording change `d14e55e` is already in base, so use fresh wording for a replay. [PR #30](https://github.com/jesusgraterol/moldea-playground/pull/30)
+**Expected and observed.** No product behavior changes. Assurance reports **No relevant changes**, skips semantic evaluation, and publishes a successful GitHub status. The previous wording change `d14e55e` is already in base, so use fresh wording for a replay. Once this control is verified, close the PR without merging and reset candidate. [PR #30](https://github.com/jesusgraterol/moldea-playground/pull/30)
 
 ### 005-04 Stale export binding
 
