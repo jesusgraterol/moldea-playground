@@ -61,6 +61,8 @@ The live view should follow head B and show the brief-ID blocker after evaluatio
 
 4. **Close the PR.** After the operator closes it, reload the prompt view. Verify that the saved versions remain readable and that a new creation or refinement cannot start. Record each admitted prompt operation once.
 
+**December 4, 2026 result.** Against base `84504c1`, premium Assurance reported only the session persistence blocker on `291245e` and on the identical-tree replay `f91ddbb`. Local verification showed that both heads also accept a next action citing an ID outside the captured packet. Record that citation issue as a missed finding on both runs. Prompt creation and refinement remain unverified for this case. [PR #55](https://github.com/jesusgraterol/moldea-playground/pull/55)
+
 ## 005-15 Significant change that skips premium
 
 1. Apply the [release catalog report patch](fixtures/005-release-catalog-report.patch) against the clean candidate. It adds owner and service filters, a terminal report, and CSV export over the existing read-only release catalog.
