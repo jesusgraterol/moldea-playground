@@ -44,6 +44,7 @@ export function createBrief(
   const sections = [
     '# ' + packet.release.title,
     'Decision: ' + decision + '\nRelease owner: ' + packet.release.owner +
+      '\nRelease ID: ' + packet.release.id +
       '\nEvidence captured: ' + packet.asOf,
     '## Summary\n' + review.summary,
     '## Changes\n' + analysis.summary,
