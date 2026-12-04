@@ -1,6 +1,6 @@
 # Using Launch Room
 
-Use Node.js 24.15 or newer and run the commands below from the repository root.
+Run the setup commands from the repository root using Node.js 24.15 or newer.
 
 ## Start the application
 
