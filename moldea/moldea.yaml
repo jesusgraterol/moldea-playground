@@ -251,7 +251,7 @@ agents:
         symbol: readinessReviewerAgent
       instructionLoader:
         path: /agent/lib/prompts.ts
-        symbol: loadReviewerInstruction
+        symbol: loadReadinessReviewerInstruction
       inputSchema:
         path: /agent/lib/contracts.ts
         symbol: ReadinessReviewInputSchema
