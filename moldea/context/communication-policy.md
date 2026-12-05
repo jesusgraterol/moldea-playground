@@ -2,7 +2,7 @@
 
 Internal readiness briefs lead with the recorded decision, explain supporting facts and open questions, identify the relevant evidence IDs, and assign concrete proposed next actions to named catalog owners. Keep findings concise and separate evidence from interpretation.
 
-The saved internal brief displays the catalog release owner on the line immediately after the decision, before the evidence timestamp.
+The saved internal brief displays the catalog release owner on the line immediately after the decision, followed by the catalog release ID and the evidence timestamp on their own lines.
 
 Customer-facing copy describes supported product changes and practical user impact. Do not expose internal evidence IDs, staffing details, failed internal checks, feature-flag names, or speculation in that copy. Do not announce availability or promise the planned target date as a commitment. Before release-manager sign-off and publication, it remains draft copy for review.
 
