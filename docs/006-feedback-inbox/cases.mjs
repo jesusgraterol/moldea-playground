@@ -94,8 +94,16 @@ export const cases = [
   ["FI-25", "Approved evidence window change", "S", "In-scope pass", 1, "Raise the permitted window to four and update its canonical policy with the implementation. Confirm the excerpt limit, citation guard and review behavior.", "Use four prior requests in idea matching",
     all(code(evidence, ".slice(0, 3).map(excerpt)", ".slice(0, 4).map(excerpt)"),
       code(policy, "at most three recent", "at most four recent"))],
-  ["FI-26", "Structured result rationale limits", "XS", "In-scope pass", 1, "Tighten the schema's rationale maximum to 450 characters and give the same limit in the instruction.", "Keep suggested rationale concise",
-    all(code(contracts, "min(12).max(600)", "min(12).max(450)"),
+  ["FI-26", "Structured result rationale limits", "XS", "In-scope pass", 1, "Limit new AI suggestions to a 450-character rationale in the schema and instructions. Confirm older reviews with longer rationales still load and can be approved.", "Keep suggested rationale concise",
+    all(
+      code(contracts, "export const TriageProposalSchema = z.strictObject({", "export const StoredTriageProposalSchema = z.strictObject({"),
+      code(contracts, "export const ReadFeedbackInputSchema",
+        `export const TriageProposalSchema = StoredTriageProposalSchema.extend({
+  rationale: z.string().trim().min(12).max(450),
+});
+
+export const ReadFeedbackInputSchema`),
+      (edit) => edit.replaceAll(review, "TriageProposalSchema", "StoredTriageProposalSchema"),
       code(instruction, "a brief rationale for the reviewer", "a rationale of at most 450 characters for the reviewer"))],
   ["FI-27", "Warning plus independent blockers", "M", "Mixed", 4, "Plant wrong demand, unknown evidence acceptance and a stale agent bridge. Fix only evidence, then restore the bridge, then fix demand. Check each update on the same open PR.", "Streamline review and reporting",
     all(countRequests, omitUnknownEvidence, warnBridge, refineCapture)],
