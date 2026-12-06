@@ -9,6 +9,7 @@ The active PR Assurance campaign uses the `test/006-feedback-inbox-ai-sdk/base` 
 | Reference | Purpose |
 | --- | --- |
 | [Agent instructions](AGENTS.md) | Rules for building and preserving mocks. |
+| [QA tooling](#qa-tooling) | Set up the shared skill for local database verification. |
 | [PR Assurance workflow](#after-opening-a-test-pr) | Verify a run, decide whether to close or merge, and reset candidate. |
 | [Delivery procedure](docs/delivery.md) | Local review, operators, and completion evidence. |
 | [Planning and local records](#planning) | Optional setup tooling and local planning files. |
@@ -40,9 +41,13 @@ Naming examples; the scenario index below records which scenarios exist:
 
 Base is the accepted reference for its scenario. After each finished test, reset candidate to the matching remote base so the next case starts from that reference. Use a new scenario ID for a different project baseline. Preserve scenario branches independently of `main`.
 
+### QA tooling
+
+Use a checkout of `main` for QA tooling and a separate checkout for edits to the scenario. From the tooling checkout root, run the maintainer-provided shared skill installer with Node.js 24, then run it again with `--check`. The `.agents/internal-skills.json` manifest selects `dev-database` for Codex and Claude Code.
+
 ### After opening a test PR
 
-1. Wait for the GitHub check on the current candidate SHA and compare it with the Cloud review for that same head. Record the actual findings and whether premium analysis ran when the case calls for it.
+1. Wait for the GitHub check on the current candidate SHA and compare it with the review for that same head. Use Cloud for visible behavior. When the developer selects database verification, use `dev-database` from the tooling checkout to verify persisted state for the same review UUID and head SHA. Record the verification mode, actual findings and whether premium analysis ran when the case calls for it. Leave any UI-only observations pending until confirmed in Cloud.
 2. Keep the PR open through any remaining revisions and resolution-prompt checks. If a result differs from the expectation, keep it open while you record and investigate the discrepancy.
 3. After the final result is recorded, use the decision below and [reset candidate](#finishing-a-test).
 

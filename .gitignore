@@ -147,3 +147,7 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# shared QA skill links
+/.agents/skills/dev-database
+/.claude/skills/dev-database
