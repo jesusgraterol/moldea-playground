@@ -12,7 +12,7 @@ function evidenceStatus(release: Release, ids: string[], requireValidation = fal
 
 export function computeReadinessGates(release: Release): Gate[] {
   const checks = release.checks.filter((check) => check.required).map((check): Gate => {
-    const supportingStatus = evidenceStatus(release, check.evidenceIds);
+    const supportingStatus = check.evidenceIds.length === 0 ? 'passed' : evidenceStatus(release, check.evidenceIds);
     const status = check.status === 'failed' || supportingStatus === 'blocked'
       ? 'blocked' : check.status === 'pending' || supportingStatus === 'needs_review' ? 'needs_review' : 'passed';
     return {
