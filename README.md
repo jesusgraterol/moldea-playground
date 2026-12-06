@@ -2,7 +2,7 @@
 
 Mock projects for exploring Moldea initialization, SDK integrations, Navigator artifacts, and PR Assurance. Each scenario has its own base and candidate branches. Deliver correct, realistic projects; incomplete or incorrect conditions belong only to scenarios that explicitly request them.
 
-The active PR Assurance campaign uses only the `test/005-sdk-eve-typescript/base` and `test/005-sdk-eve-typescript/candidate` branch pair. The [Launch Room test catalog](docs/005-launch-room-assurance.md) lists the cases, exact edits, and checkpoints. Scenarios 001–004 are retained as historical baselines.
+The active PR Assurance campaign uses the `test/006-feedback-inbox-ai-sdk/base` and `test/006-feedback-inbox-ai-sdk/candidate` branch pair. The [Feedback Inbox catalog](docs/006-feedback-inbox/README.md) contains the 32 cases and their replay commands. The [Launch Room catalog](docs/005-launch-room-assurance.md) remains available for the Eve branch pair.
 
 ## Guide
 
@@ -33,7 +33,8 @@ Naming examples; the scenario index below records which scenarios exist:
 | Simple OpenAI project | `test/003-sdk-openai-simple` |
 | Complex OpenAI Agents SDK project | `test/004-sdk-openai-agents-complex` |
 | TypeScript Eve release-readiness application | `test/005-sdk-eve-typescript` |
-| All Navigator artifacts | `test/006-navigator-all-artifacts` |
+| Feedback triage application powered by the Vercel AI SDK | `test/006-feedback-inbox-ai-sdk` |
+| All Navigator artifacts | `test/007-navigator-all-artifacts` |
 
 **Both branches start at the same commit with identical contents.** Base is the completed project for the requested scenario, including missing or invalid initialization only when explicitly requested. Candidate starts as an unchanged copy of that baseline. The developer decides which changes to make to candidate while testing Cloud or PR Assurance; do not prepare feature changes, regressions, instruction drift, or other differences in advance. PR Assurance PRs go **from candidate into its matching base** after the developer introduces changes.
 
@@ -110,6 +111,7 @@ The prefix identifies both branches using the suffixes above.
 | `003` | Release Brief: release-note summaries powered by the OpenAI SDK | `test/003-sdk-openai-simple` | Identical branches with the runtime prompt aligned to the saved one-sentence rule. | — |
 | `004` | Harbor Desk: customer support with specialist handoffs and independent reply review | `test/004-sdk-openai-agents-complex` | Identical branches with four Agents SDK agents, runtime-loaded context, read-only tools, and structured replies. | — |
 | `005` | Launch Room: TypeScript Eve application for release readiness and reviewed briefs | `test/005-sdk-eve-typescript` | Identical correct branches with native subagents, durable workflow, executable readiness rules, typed tools, session context, a skill, and local brief persistence. | — |
+| `006` | Feedback Inbox, a TypeScript and Next.js application with AI SDK feedback triage | `test/006-feedback-inbox-ai-sdk` | Identical branches with account demand counts, human review, and read-only published views. See the [32-case catalog](docs/006-feedback-inbox/CATALOG.md). | — |
 
 ### 001: Missing initialization
 
