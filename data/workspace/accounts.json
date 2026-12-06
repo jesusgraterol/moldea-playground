@@ -1,0 +1,62 @@
+[
+  {
+    "id": "loomfield",
+    "name": "Loomfield",
+    "segment": "Growth"
+  },
+  {
+    "id": "northline",
+    "name": "Northline Studio",
+    "segment": "Startup"
+  },
+  {
+    "id": "mosaic",
+    "name": "Mosaic Works",
+    "segment": "Growth"
+  },
+  {
+    "id": "counterpart",
+    "name": "Counterpart Supply",
+    "segment": "Enterprise"
+  },
+  {
+    "id": "palisade",
+    "name": "Palisade Systems",
+    "segment": "Growth"
+  },
+  {
+    "id": "relaywood",
+    "name": "Relaywood",
+    "segment": "Startup"
+  },
+  {
+    "id": "mariner",
+    "name": "Mariner Office",
+    "segment": "Enterprise"
+  },
+  {
+    "id": "tandem",
+    "name": "Tandem Market",
+    "segment": "Growth"
+  },
+  {
+    "id": "bezel",
+    "name": "Bezel Collective",
+    "segment": "Startup"
+  },
+  {
+    "id": "greenway",
+    "name": "Greenway Labs",
+    "segment": "Growth"
+  },
+  {
+    "id": "halfmoon",
+    "name": "Halfmoon Logistics",
+    "segment": "Enterprise"
+  },
+  {
+    "id": "rill",
+    "name": "Rill Design",
+    "segment": "Startup"
+  }
+]

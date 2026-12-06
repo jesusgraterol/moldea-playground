@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "scheduled-exports",
+    "title": "Scheduled report exports",
+    "status": "Planned",
+    "summary": "Send a recurring copy of a saved report to the team.",
+    "category": "Reporting",
+    "publishedOn": "2026-10-19"
+  },
+  {
+    "slug": "guests",
+    "title": "Guest collaborators",
+    "status": "Shipped",
+    "summary": "Invite people to a single project without giving them a full workspace seat.",
+    "category": "Workspace",
+    "publishedOn": "2026-10-04"
+  },
+  {
+    "slug": "linear-sync",
+    "title": "Linear issue sync",
+    "status": "Planned",
+    "summary": "Keep product issue status in sync with engineering work.",
+    "category": "Integrations",
+    "publishedOn": "2026-09-29"
+  },
+  {
+    "slug": "approval-reminders",
+    "title": "Approval reminders",
+    "status": "Planned",
+    "summary": "Remind reviewers about a pending task before the due date.",
+    "category": "Automation",
+    "publishedOn": "2026-09-14"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "feedbackId": "FB-107",
+    "proposal": {
+      "ideaId": "scheduled-exports",
+      "rationale": "The customer wants recurring delivery of a saved report, which matches scheduled exports.",
+      "evidenceIds": [
+        "FB-107",
+        "FB-101"
+      ]
+    }
+  },
+  {
+    "feedbackId": "FB-114",
+    "proposal": {
+      "ideaId": "shared-library",
+      "rationale": "Publishing approved project templates is part of the shared library request.",
+      "evidenceIds": [
+        "FB-114",
+        "FB-112"
+      ]
+    }
+  }
+]

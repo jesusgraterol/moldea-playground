@@ -1,0 +1,54 @@
+version: 1
+context:
+  /moldea/context/evidence-and-review.md:
+    bindings:
+      - { path: /src/triage/evidence.ts, symbol: buildEvidencePacket }
+      - { path: /src/triage/evidence.ts, symbol: validateTriageProposal }
+      - { path: /src/triage/reviews.ts, symbol: decideReview }
+    affectedBy:
+      - /src/feedback/repository.ts
+      - /src/triage/manual.ts
+      - /src/workspace/schema.ts
+      - /app/inbox/actions.ts
+      - /data/workspace/reviews.json
+  /moldea/context/account-demand.md:
+    bindings:
+      - { path: /src/ideas/demand.ts, symbol: countDistinctAccounts }
+      - { path: /src/digest/report.ts, symbol: buildDigest }
+    affectedBy:
+      - /src/ideas/repository.ts
+      - /src/feedback/repository.ts
+      - /src/triage/reviews.ts
+decisions:
+  /moldea/decisions/1796169600000-distinct-account-demand.md:
+    bindings:
+      - { path: /src/ideas/demand.ts, symbol: countDistinctAccounts }
+    affectedBy:
+      - /src/ideas/repository.ts
+      - /src/feedback/repository.ts
+      - /src/triage/reviews.ts
+agents:
+  feedback-triage:
+    context:
+      - /moldea/context/evidence-and-review.md
+    decisions:
+      - /moldea/decisions/1796169600000-distinct-account-demand.md
+    bindings:
+      runtimeAgent: { path: /src/triage/agent.ts, symbol: createTriageAgent }
+      instructionLoader: { path: /src/triage/instructions.ts, symbol: loadTriageInstruction }
+      inputSchema: { path: /src/triage/contracts.ts, symbol: TriageRequestSchema }
+      outputSchema: { path: /src/triage/contracts.ts, symbol: TriageProposalSchema }
+    tools:
+      read-feedback:
+        name: read_feedback
+        description: Reads the title and text of a feedback item from the current evidence packet.
+        implementation: { path: /src/triage/tools.ts, symbol: readPacketFeedback }
+        registration: { path: /src/triage/tools.ts, symbol: readFeedbackTool }
+        inputSchema: { path: /src/triage/contracts.ts, symbol: ReadFeedbackInputSchema }
+        outputSchema: { path: /src/triage/contracts.ts, symbol: ReadFeedbackOutputSchema }
+    affectedBy:
+      - /src/triage/suggest.ts
+      - /src/triage/evidence.ts
+      - /src/triage/reviews.ts
+      - /app/inbox/actions.ts
+      - /next.config.ts

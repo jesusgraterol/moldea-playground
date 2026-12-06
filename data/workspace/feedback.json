@@ -1,0 +1,332 @@
+[
+  {
+    "id": "FB-101",
+    "accountId": "loomfield",
+    "area": "Reporting",
+    "channel": "Support",
+    "title": "Monday KPI email",
+    "body": "I download our account health report before standup every Monday and share it in our weekly channel. A scheduled email would save that step.",
+    "createdAt": "2026-11-24T10:00:00Z",
+    "ideaId": "scheduled-exports"
+  },
+  {
+    "id": "FB-102",
+    "accountId": "northline",
+    "area": "Reporting",
+    "channel": "Sales",
+    "title": "Monthly board packet",
+    "body": "Finance assembles a board packet on the first Monday. We need the same billing export to arrive automatically each month.",
+    "createdAt": "2026-11-22T10:00:00Z",
+    "ideaId": "scheduled-exports"
+  },
+  {
+    "id": "FB-103",
+    "accountId": "loomfield",
+    "area": "Reporting",
+    "channel": "Research",
+    "title": "Report delivery to finance",
+    "body": "Can the account health export go to finance at 8 AM on Fridays? We need to compare it to the billing figures before the weekly review.",
+    "createdAt": "2026-11-20T10:00:00Z",
+    "ideaId": "scheduled-exports"
+  },
+  {
+    "id": "FB-104",
+    "accountId": "loomfield",
+    "area": "Reporting",
+    "channel": "Portal",
+    "title": "Separate weekly reports",
+    "body": "Customer success and leadership need different versions of the saved activity report delivered on Mondays.",
+    "createdAt": "2026-11-18T10:00:00Z",
+    "ideaId": "scheduled-exports"
+  },
+  {
+    "id": "FB-105",
+    "accountId": "palisade",
+    "area": "Reporting",
+    "channel": "Support",
+    "title": "Report while out of office",
+    "body": "Our team missed its month-end account summary when I was off. Could we configure a recurring delivery for the current view?",
+    "createdAt": "2026-11-16T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-106",
+    "accountId": "relaywood",
+    "area": "Reporting",
+    "channel": "Sales",
+    "title": "Weekly spreadsheet handoff",
+    "body": "We save the same active projects CSV every Friday and pass it to ops. It would help if the report arrived before the handoff.",
+    "createdAt": "2026-11-14T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-107",
+    "accountId": "loomfield",
+    "area": "Reporting",
+    "channel": "Research",
+    "title": "Recurring usage report",
+    "body": "Can a saved usage view deliver its CSV on a schedule? Our monthly planning meeting starts early and the download is the only manual step.",
+    "createdAt": "2026-11-12T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-108",
+    "accountId": "mosaic",
+    "area": "Reporting",
+    "channel": "Support",
+    "title": "New customers only",
+    "body": "Our onboarding manager wants a saved filter for customers activated this month.",
+    "createdAt": "2026-11-23T10:00:00Z",
+    "ideaId": "cohort-filters"
+  },
+  {
+    "id": "FB-109",
+    "accountId": "counterpart",
+    "area": "Reporting",
+    "channel": "Sales",
+    "title": "Compare cohorts",
+    "body": "Can we compare usage for new and established customers on one report?",
+    "createdAt": "2026-11-21T10:00:00Z",
+    "ideaId": "cohort-filters"
+  },
+  {
+    "id": "FB-110",
+    "accountId": "palisade",
+    "area": "Reporting",
+    "channel": "Research",
+    "title": "Filter by plan",
+    "body": "The current report mixes trials and paid accounts. I need a filter for our renewal review.",
+    "createdAt": "2026-11-19T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-111",
+    "accountId": "relaywood",
+    "area": "Reporting",
+    "channel": "Portal",
+    "title": "Yearly rollout groups",
+    "body": "I want to compare adoption for the teams we onboarded in January and April.",
+    "createdAt": "2026-11-17T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-112",
+    "accountId": "palisade",
+    "area": "Workspace",
+    "channel": "Support",
+    "title": "Review checklist template",
+    "body": "Each new project starts with the same legal review checklist. We want to reuse the approved version.",
+    "createdAt": "2026-11-22T10:00:00Z",
+    "ideaId": "shared-library"
+  },
+  {
+    "id": "FB-113",
+    "accountId": "relaywood",
+    "area": "Workspace",
+    "channel": "Sales",
+    "title": "Onboarding templates",
+    "body": "Our onboarding template is maintained in three projects and drifts whenever we edit one.",
+    "createdAt": "2026-11-20T10:00:00Z",
+    "ideaId": "shared-library"
+  },
+  {
+    "id": "FB-114",
+    "accountId": "mariner",
+    "area": "Workspace",
+    "channel": "Research",
+    "title": "Workspace templates",
+    "body": "Please let the design leads publish templates to one shared library for other project owners.",
+    "createdAt": "2026-11-18T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-115",
+    "accountId": "tandem",
+    "area": "Workspace",
+    "channel": "Portal",
+    "title": "Standard project setup",
+    "body": "Can we mark a template as approved before teams reuse it in a new project?",
+    "createdAt": "2026-11-16T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-116",
+    "accountId": "mariner",
+    "area": "Workspace",
+    "channel": "Support",
+    "title": "External delivery partner",
+    "body": "A contractor needs access to one delivery project for the next six weeks.",
+    "createdAt": "2026-11-21T10:00:00Z",
+    "ideaId": "guests"
+  },
+  {
+    "id": "FB-117",
+    "accountId": "tandem",
+    "area": "Workspace",
+    "channel": "Sales",
+    "title": "Single-project access",
+    "body": "We would like clients to follow their project without seeing other work.",
+    "createdAt": "2026-11-19T10:00:00Z",
+    "ideaId": "guests"
+  },
+  {
+    "id": "FB-118",
+    "accountId": "bezel",
+    "area": "Workspace",
+    "channel": "Research",
+    "title": "Temporary guest",
+    "body": "Our auditor needs comment access to one project until the review closes.",
+    "createdAt": "2026-11-17T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-119",
+    "accountId": "bezel",
+    "area": "Integrations",
+    "channel": "Support",
+    "title": "Linear status updates",
+    "body": "Our engineering queue lives in Linear and product has to copy status changes by hand.",
+    "createdAt": "2026-11-20T10:00:00Z",
+    "ideaId": "linear-sync"
+  },
+  {
+    "id": "FB-120",
+    "accountId": "greenway",
+    "area": "Integrations",
+    "channel": "Sales",
+    "title": "Link requests to issues",
+    "body": "Can I link a feature idea to an existing Linear issue and see its current status?",
+    "createdAt": "2026-11-18T10:00:00Z",
+    "ideaId": "linear-sync"
+  },
+  {
+    "id": "FB-121",
+    "accountId": "halfmoon",
+    "area": "Integrations",
+    "channel": "Research",
+    "title": "Duplicate Linear tickets",
+    "body": "Our team made two Linear issues for the same request because we could not see the existing link.",
+    "createdAt": "2026-11-16T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-122",
+    "accountId": "rill",
+    "area": "Integrations",
+    "channel": "Portal",
+    "title": "Project board status",
+    "body": "We need issue status from Linear on the product board for weekly planning.",
+    "createdAt": "2026-11-14T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-123",
+    "accountId": "halfmoon",
+    "area": "Integrations",
+    "channel": "Support",
+    "title": "Operations Teams digest",
+    "body": "Our operational review is in Teams and no one checks their digest email.",
+    "createdAt": "2026-11-19T10:00:00Z",
+    "ideaId": "teams-digests"
+  },
+  {
+    "id": "FB-124",
+    "accountId": "rill",
+    "area": "Integrations",
+    "channel": "Sales",
+    "title": "Channel summaries",
+    "body": "Please send a weekly summary to our Teams workspace, where we review projects.",
+    "createdAt": "2026-11-17T10:00:00Z",
+    "ideaId": "teams-digests"
+  },
+  {
+    "id": "FB-125",
+    "accountId": "loomfield",
+    "area": "Integrations",
+    "channel": "Research",
+    "title": "Teams delivery per project",
+    "body": "We want two projects to post digests in their own Teams channels.",
+    "createdAt": "2026-11-15T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-126",
+    "accountId": "loomfield",
+    "area": "Automation",
+    "channel": "Support",
+    "title": "Avoid overnight runs",
+    "body": "Our notifications should not fire when the assigned team is outside working hours.",
+    "createdAt": "2026-11-18T10:00:00Z",
+    "ideaId": "working-hours"
+  },
+  {
+    "id": "FB-127",
+    "accountId": "northline",
+    "area": "Automation",
+    "channel": "Sales",
+    "title": "Weekend rollover",
+    "body": "Can an automated status check wait until Monday if it is due on Sunday?",
+    "createdAt": "2026-11-16T10:00:00Z",
+    "ideaId": "working-hours"
+  },
+  {
+    "id": "FB-128",
+    "accountId": "mosaic",
+    "area": "Automation",
+    "channel": "Research",
+    "title": "Timezone for automation",
+    "body": "The nightly routine uses UTC and interrupts the Australian support handoff.",
+    "createdAt": "2026-11-14T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-129",
+    "accountId": "counterpart",
+    "area": "Automation",
+    "channel": "Portal",
+    "title": "Quiet hours for teams",
+    "body": "Different groups need to set their own delivery windows for automated messages.",
+    "createdAt": "2026-11-12T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-130",
+    "accountId": "mosaic",
+    "area": "Automation",
+    "channel": "Support",
+    "title": "Reminder before sign-off",
+    "body": "Our review queue stalls when a reviewer misses the first notification.",
+    "createdAt": "2026-11-17T10:00:00Z",
+    "ideaId": "approval-reminders"
+  },
+  {
+    "id": "FB-131",
+    "accountId": "counterpart",
+    "area": "Automation",
+    "channel": "Sales",
+    "title": "Approval due dates",
+    "body": "Can we send a reminder one day before a pending approval is due?",
+    "createdAt": "2026-11-15T10:00:00Z",
+    "ideaId": "approval-reminders"
+  },
+  {
+    "id": "FB-132",
+    "accountId": "palisade",
+    "area": "Automation",
+    "channel": "Research",
+    "title": "Overdue reviewer nudge",
+    "body": "I want the person responsible for an approval to get a reminder when it is overdue.",
+    "createdAt": "2026-11-13T10:00:00Z",
+    "ideaId": null
+  },
+  {
+    "id": "FB-133",
+    "accountId": "relaywood",
+    "area": "Automation",
+    "channel": "Portal",
+    "title": "Review reminder timing",
+    "body": "A reminder on the due date is too late for our team, which reviews documents a day early.",
+    "createdAt": "2026-11-11T10:00:00Z",
+    "ideaId": null
+  }
+]

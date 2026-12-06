@@ -1,0 +1,66 @@
+[
+  {
+    "id": "scheduled-exports",
+    "area": "Reporting",
+    "title": "Scheduled report exports",
+    "description": "Send a recurring copy of a saved report to the team.",
+    "stage": "Planned",
+    "publicSummary": "Send a recurring copy of a saved report to the team."
+  },
+  {
+    "id": "cohort-filters",
+    "area": "Reporting",
+    "title": "Cohort filters",
+    "description": "Break down the same report by customer group without switching workspaces.",
+    "stage": "Discovery",
+    "publicSummary": null
+  },
+  {
+    "id": "shared-library",
+    "area": "Workspace",
+    "title": "Shared template library",
+    "description": "Share approved workflow templates across projects.",
+    "stage": "Discovery",
+    "publicSummary": null
+  },
+  {
+    "id": "guests",
+    "area": "Workspace",
+    "title": "Guest collaborators",
+    "description": "Invite people to a single project without giving them a full workspace seat.",
+    "stage": "Shipped",
+    "publicSummary": "Invite people to a single project without giving them a full workspace seat."
+  },
+  {
+    "id": "linear-sync",
+    "area": "Integrations",
+    "title": "Linear issue sync",
+    "description": "Keep product issue status in sync with engineering work.",
+    "stage": "Planned",
+    "publicSummary": "Keep product issue status in sync with engineering work."
+  },
+  {
+    "id": "teams-digests",
+    "area": "Integrations",
+    "title": "Teams digest delivery",
+    "description": "Send workspace summaries to a Microsoft Teams channel.",
+    "stage": "Discovery",
+    "publicSummary": null
+  },
+  {
+    "id": "working-hours",
+    "area": "Automation",
+    "title": "Automation working hours",
+    "description": "Run scheduled automations only during configured working hours.",
+    "stage": "Discovery",
+    "publicSummary": null
+  },
+  {
+    "id": "approval-reminders",
+    "area": "Automation",
+    "title": "Approval reminders",
+    "description": "Remind reviewers about a pending task before the due date.",
+    "stage": "Planned",
+    "publicSummary": "Remind reviewers about a pending task before the due date."
+  }
+]
