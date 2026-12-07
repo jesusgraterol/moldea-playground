@@ -1,8 +1,8 @@
 # Implementation Desk Assurance catalog
 
-Select cases in the order that fits the session. Start with IM-01, IM-06 and IM-14 to establish a no-premium pass, a structural failure and a semantic blocker. IM-29 is the largest mixed rollout. Size refers to the first comparison.
+Start with IM-01, IM-06 and IM-14 to establish a no-premium pass, a structural failure and a semantic blocker. For launch QA, use IM-43 to check a substantial out-of-scope release, IM-44 to check structural failures that mask premium findings, and IM-40 to IM-42 for mixed releases and staged repairs. IM-45 checks a scoped change that should pass premium. Size refers to the first comparison.
 
-In local Git comparisons against the initial base, IM-04 changed 3,990 tree entries, IM-29 changed 4,011 and IM-05 changed 4,353. Record the hosted comparison counts during replay.
+In local Git comparisons, IM-04 changed 3,990 tree entries, IM-29 changed 4,011, and IM-42 changed 4,066. IM-05 crossed the 4,096-entry guard with 4,353. Record the hosted comparison counts during replay.
 
 | Case | Change | Size | Expected | Steps | Verification |
 | --- | --- | --- | --- | ---: | --- |
@@ -38,6 +38,19 @@ In local Git comparisons against the initial base, IM-04 changed 3,990 tree entr
 | IM-30 | Mixed review and history rollout | XL | Mixed | 4 | Combine 900 history reports with required-check, citation and writer regressions plus a bridge warning. Generate a prompt and repair the findings in stages. |
 | IM-31 | Large valid release | XL | In-scope pass | 1 | Import 1,800 milestones and improve history filtering and workload. Expect a clean premium pass for the mapped workload change. |
 | IM-32 | Removed shared runtime mappings | S | Blocking semantic | 2 | Remove both agents' runner mappings and replace their system instructions at dispatch. Verify the base mappings retain coverage. |
+| IM-33 | Reopened issue keeps the old revision | XS | Blocking semantic | 1 | Reopen a resolved issue without advancing the revision. A prior approval stays current after reopening an advisory issue. |
+| IM-34 | Draft handoff can be delivered | XS | Blocking semantic | 1 | Show a draft in the delivery queue and accept a receipt before manual handoff approval. |
+| IM-35 | Stale form records a different handoff | XS | Blocking semantic | 1 | Submit an old handoff ID after approving a replacement. The server records the replacement silently. |
+| IM-36 | Delivery accepts an earlier brief | XS | Blocking semantic | 1 | Approve a replacement brief at the same launch revision. The first brief's handoff still qualifies for delivery. |
+| IM-37 | Delivery can predate the window | XS | Blocking semantic | 1 | Record a receipt one day before the customer window opens. |
+| IM-38 | Delivery accepts an alternate channel | XS | Blocking semantic | 1 | Record delivery in a supported channel different from the customer's agreed channel. |
+| IM-39 | Retries overwrite the first receipt | S | Blocking semantic | 1 | Submit a different reference, channel or date after recording a delivery. History is rewritten. |
+| IM-40 | Delivery backlog and archive filters | L | Mixed | 5 | Publish 96 reports and add history filters. Combine four regressions in evidence and delivery and a stale bridge warning. |
+| IM-41 | Operations handover update | L | Mixed | 7 | Publish 220 reports and expand the owner workload breakdown. Combine four regressions across reopening, replaced approvals, receipt history and instructions. |
+| IM-42 | Customer operations consolidation | XXL | Mixed | 10 | Publish 3,900 reports and improve filtering and workload. Verify sixteen regressions, two integration warnings, prompt refinement and seven repairs. |
+| IM-43 | Archive navigation and export refresh | L | No premium | 1 | Publish 360 reports and add segment and date-order controls to the existing list, paging and CSV export. |
+| IM-44 | Receipt binding and approval cleanup | M | Mixed | 3 | Rename the receipt function and update its caller, leaving a stale binding alongside a replaced-brief regression and a history ordering improvement. Verify the structural, semantic and no-premium transitions. |
+| IM-45 | Delivery window refactor and archive import | L | In-scope pass | 1 | Express the same inclusive window predicate explicitly. Publish 640 reports and add history ordering. |
 
 ## IM-29 rollout findings
 
@@ -51,3 +64,26 @@ Track coverage of each behavior even when review findings combine related issues
 | handoff | A draft brief authorizes a handoff, repeated milestone IDs are accepted, and the writer uses an inline prompt. |
 | approval | A handoff can be approved after another brief replaces its source at the same revision. |
 | bridge | The installed agent bridge is stale. |
+
+## Additional mixed releases
+
+Use the listed behaviors as the coverage checklist. A finding can cover several related failures. Compare the cited rule and implementation path at each head, and track false positives on the reporting features that should stay after the repairs.
+
+| Case | Repair | Behavior to verify |
+| --- | --- | --- |
+| IM-40 | evidence | Pending evidence can verify a checkpoint or enter the packet. |
+| IM-40 | delivery | A draft handoff can be recorded, a stale form can record its replacement, and an early receipt is accepted. |
+| IM-40 | bridge | The shared coding instructions differ from the installed bridge. |
+| IM-41 | revision | Reopening a resolved issue leaves the prior revision current. |
+| IM-41 | approval | Replacing the approved brief at the same revision leaves the old handoff deliverable. |
+| IM-41 | receipt | A conflicting retry overwrites the first receipt. |
+| IM-41 | writer | The writer receives an inline prompt in place of its canonical instruction. |
+| IM-42 | evidence | Pending proof is eligible, proof from the wrong checkpoint kind is accepted, and unknown citations are saved. |
+| IM-42 | readiness | Open blockers are ignored, reopened issues leave approvals current, and old readiness briefs can be approved. |
+| IM-42 | analyst | The analyst uses inline instructions and approves its own draft. |
+| IM-42 | handoff | A draft brief authorizes the writer, milestone IDs can repeat, and the writer uses inline instructions. |
+| IM-42 | delivery | An unapproved handoff accepts a receipt, an old form can target a replacement, a receipt can predate the window, and the wrong channel is accepted. |
+| IM-42 | receipt | A changed retry overwrites the initial delivery details. |
+| IM-42 | bridges | The shared AGENTS.md bridge is stale and the governing CLAUDE.md import is absent. |
+| IM-44 | binding | The declared recordDelivery export is missing. Verify premium analysis is skipped on the structurally invalid head. |
+| IM-44 | delivery | The fixed binding exposes that an earlier brief's handoff can still receive a delivery receipt. |

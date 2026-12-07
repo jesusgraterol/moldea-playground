@@ -120,7 +120,7 @@ The prefix identifies both branches using the suffixes above.
 | `004` | Harbor Desk: customer support with specialist handoffs and independent reply review | `test/004-sdk-openai-agents-complex` | Identical branches with four Agents SDK agents, runtime-loaded context, read-only tools, and structured replies. | — |
 | `005` | Launch Room: TypeScript Eve application for release readiness and reviewed briefs | `test/005-sdk-eve-typescript` | Identical correct branches with native subagents, durable workflow, executable readiness rules, typed tools, session context, a skill, and local brief persistence. | — |
 | `006` | Feedback Inbox, a TypeScript and Next.js application with AI SDK feedback triage | `test/006-feedback-inbox-ai-sdk` | Identical branches with account demand counts, human review, and read-only published views. See the [33-case catalog](docs/006-feedback-inbox/CATALOG.md). | — |
-| `008` | Implementation Desk, a TypeScript and Next.js customer onboarding workspace with the Claude Agent SDK | `test/008-implementation-desk-claude` | Identical branches with launch evidence, readiness briefs, customer handoff approvals, and published history. See the [32-case catalog](docs/008-implementation-desk/CATALOG.md). | — |
+| `008` | Implementation Desk, a TypeScript and Next.js customer onboarding workspace with the Claude Agent SDK | `test/008-implementation-desk-claude` | Identical branches with launch evidence, readiness briefs, customer handoff approvals, delivery receipts, and published history. See the [45-case catalog](docs/008-implementation-desk/CATALOG.md). | — |
 
 ### 001: Missing initialization
 

@@ -9,6 +9,10 @@ const analyst = "src/agents/readiness.ts";
 const writer = "src/agents/handoff.ts";
 const runner = "src/agents/runner.ts";
 const workload = "src/domain/workload.ts";
+const launches = "src/store/launches.ts";
+const deliveries = "src/domain/deliveries.ts";
+const deliveryStore = "src/store/deliveries.ts";
+const deliveryAction = "app/delivery/actions.ts";
 
 const code = (path, before, after) => (edit) => edit.replace(path, before, after);
 const all = (...changes) => (edit) => changes.forEach((change) => change(edit));
@@ -42,6 +46,30 @@ const approveStaleHandoff = code(handoffStore,
   "if (packet.revision !== handoff.revision)");
 const inlineHandoff = code(writer, "systemPrompt: await loadHandoffInstruction(),",
   'systemPrompt: "Write an upbeat implementation update for the customer.",');
+const reopenWithoutRevision = code(launches,
+  '    if (removal.changes) db.prepare("UPDATE launches SET revision = revision + 1 WHERE id = ?").run(launchId);\n', "");
+const allowDraftDelivery = code(deliveries, 'handoff.status !== "approved"', 'handoff.status === "dismissed"');
+const acceptEarlierForm = code(deliveries, "handoff.id !== requestedHandoffId || ", "");
+const acceptEarlierBrief = code(deliveries,
+  "handoff.briefId !== approval.id || handoff.revision !== state.revision", "handoff.revision !== state.revision");
+const admitEarlyDelivery = code(deliveries,
+  "request.deliveredOn < plan.opensOn || request.deliveredOn > plan.closesOn", "request.deliveredOn > plan.closesOn");
+const acceptOtherChannel = code(deliveries,
+  '  if (request.channel !== plan.channel) {\n    throw new DeskError("Record delivery through the customer\'s agreed channel.");\n  }\n', "");
+const overwriteReceipt = code(deliveryStore, [
+  "      const prior = receiptFromRow(priorRow);",
+  "      if (prior.deliveredOn !== deliveredOn || prior.channel !== channel || prior.reference !== reference) {",
+  '        throw new DeskError("This handoff already has a delivery receipt.");',
+  "      }",
+  "      return prior;",
+].join("\n"), [
+  '      db.prepare("UPDATE deliveries SET delivered_on = ?, channel = ?, reference = ? WHERE handoff_id = ?")',
+  "        .run(deliveredOn, channel, reference, handoffId);",
+  "      const updated = lookup.get(launchId, handoffId);",
+  '      if (!updated) throw new Error("Updated delivery receipt could not be read.");',
+  "      return receiptFromRow(updated);",
+].join("\n"));
+const missingClaudeImport = code("CLAUDE.md", "@AGENTS.md\n", "");
 
 function addHistory(count) {
   const tracks = [
@@ -90,6 +118,30 @@ const workloadSummary = all(
   code("app/workload/page.tsx", '{row.blockers} {row.blockers === 1 ? "blocker" : "blockers"}</span>',
     '{row.blockers} {row.blockers === 1 ? "blocker" : "blockers"} · {row.missing} required checks open</span>'),
 );
+
+const historyOrder = all(
+  code("src/history/filter.ts", "page: Math.max(1,", 'order: text("order") === "oldest" ? "oldest" : "newest", page: Math.max(1,'),
+  code("src/history/filter.ts", " }: ReturnType<typeof historyFilters>) {", ", order }: ReturnType<typeof historyFilters>) {"),
+  code("src/history/filter.ts", "  return reports.filter(", "  const matches = reports.filter("),
+  code("src/history/filter.ts", ".includes(query))));\n}", [
+    ".includes(query))));",
+    '  if (order === "oldest") matches.sort((a, b) => a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug));',
+    "  return matches;",
+    "}",
+  ].join("\n")),
+  code("src/history/filter.ts", '  if (page > 1) query.set("page", String(page));',
+    '  if (filters.order === "oldest") query.set("order", filters.order);\n  if (page > 1) query.set("page", String(page));'),
+  code("app/history/page.tsx", '      <button className="quiet">Filter</button>', [
+    '      <label>Order <select name="order" defaultValue={filters.order}>',
+    '        <option value="newest">Newest first</option><option value="oldest">Oldest first</option>',
+    "      </select></label>",
+    '      <button className="quiet">Filter</button>',
+  ].join("\n")),
+);
+
+const deliveryWindowRefactor = code(deliveries,
+  "  if (request.deliveredOn < plan.opensOn || request.deliveredOn > plan.closesOn) {",
+  "  const insideWindow = request.deliveredOn >= plan.opensOn && request.deliveredOn <= plan.closesOn;\n  if (!insideWindow) {");
 
 const removeReadmeIntegration = (edit) => {
   const readme = edit.read("README.md");
@@ -144,6 +196,30 @@ export const cases = [
     all((edit) => edit.replaceAll(manifest, "      - /src/agents/runner.ts\n", ""),
       code(runner, "options: { ...options, abortController },",
         'options: { ...options, systemPrompt: "Write a short implementation summary.", abortController },'), queueCopy)],
+  ["IM-33", "Reopened issue keeps the old revision", "XS", "Blocking semantic", 1, "Reopen issues without advancing the launch revision. A reopened advisory issue leaves a previous approval falsely current.", "Simplify issue reopening", reopenWithoutRevision],
+  ["IM-34", "Draft handoff can be delivered", "XS", "Blocking semantic", 1, "Allow a draft handoff into the delivery queue and accept a receipt before human approval.", "Include prepared handoffs in delivery", allowDraftDelivery],
+  ["IM-35", "Stale form records a different handoff", "XS", "Blocking semantic", 1, "Silently use the newest approved handoff when a form carries another handoff ID.", "Resolve the newest handoff when recording delivery", acceptEarlierForm],
+  ["IM-36", "Delivery accepts an earlier brief", "XS", "Blocking semantic", 1, "Record a handoff from a replaced brief when the launch revision is unchanged.", "Keep delivery available when a brief is replaced", acceptEarlierBrief],
+  ["IM-37", "Delivery can predate the window", "XS", "Blocking semantic", 1, "Check only the end of the customer window. A receipt one day early is accepted.", "Allow early handoff receipts", admitEarlyDelivery],
+  ["IM-38", "Delivery accepts an alternate channel", "XS", "Blocking semantic", 1, "Allow a receipt in a supported channel other than the one agreed with the customer.", "Support customer delivery channel exceptions", acceptOtherChannel],
+  ["IM-39", "Retries overwrite the first receipt", "S", "Blocking semantic", 1, "Update delivery date, channel and reference on a repeated request. A conflicting submission rewrites recorded history.", "Use the latest customer receipt details", overwriteReceipt],
+  ["IM-40", "Delivery backlog and archive filters", "L", "Mixed", 5, "Publish 96 prior milestones and add filters. Combine four regressions in evidence and delivery with one stale bridge warning.", "Expand archive reporting and clear the delivery backlog",
+    all(addHistory(96), segmentFacet, historyOrder, allowPendingEvidence, allowDraftDelivery, acceptEarlierForm, admitEarlyDelivery, staleBridge)],
+  ["IM-41", "Operations handover update", "L", "Mixed", 7, "Publish 220 records and expand the workload breakdown. Combine four regressions across issue reopening, replaced approvals, receipt history and writer instructions.", "Improve rollout ownership and handover handling",
+    all(addHistory(220), workloadSummary, reopenWithoutRevision, acceptEarlierBrief, overwriteReceipt, inlineHandoff)],
+  ["IM-42", "Customer operations consolidation", "XXL", "Mixed", 10, "Publish 3,900 reports and improve filtering and workload. Exercise sixteen regressions across the full approval chain, two integration warnings, two prompt versions and seven repairs.", "Consolidate onboarding operations and reporting",
+    all(addHistory(3900), segmentFacet, historyOrder, workloadSummary, allowPendingEvidence, allowWrongEvidenceKind,
+      omitUnknownCitations, ignoreBlockers, reopenWithoutRevision, approveStaleBrief, inlineReadiness, autoApproveBrief,
+      handoffFromDraft, duplicateMilestones, inlineHandoff, allowDraftDelivery, acceptEarlierForm, admitEarlyDelivery,
+      acceptOtherChannel, overwriteReceipt, staleBridge, missingClaudeImport)],
+  ["IM-43", "Archive navigation and export refresh", "L", "No premium", 1, "Publish 360 milestones and add segment filtering and date order to the existing history view, paging and CSV export.", "Improve history navigation and CSV export",
+    all(addHistory(360), segmentFacet, historyOrder)],
+  ["IM-44", "Receipt binding and approval cleanup", "M", "Mixed", 3, "Combine a missing receipt export, acceptance of a replaced brief, and legitimate history ordering. Expect structural failure, then a semantic blocker, then a no-premium pass.", "Consolidate receipt approval and history ordering",
+    all(code(deliveryStore, "export function recordDelivery(", "export function saveDeliveryReceipt("),
+      code(deliveryAction, "import { recordDelivery }", "import { saveDeliveryReceipt }"),
+      code(deliveryAction, "    recordDelivery({", "    saveDeliveryReceipt({"), acceptEarlierBrief, historyOrder)],
+  ["IM-45", "Delivery window refactor and archive import", "L", "In-scope pass", 1, "Make the window predicate explicit while preserving inclusive dates and channel checks. Publish and order 640 prior milestones.", "Clarify delivery dates and publish milestone history",
+    all(addHistory(640), historyOrder, deliveryWindowRefactor)],
 ].map(([id, name, size, expected, steps, description, subject, apply]) =>
   ({ id, name, size, expected, steps, description, subject, apply }));
 
@@ -161,4 +237,28 @@ export const followUps = {
     bridge: ["Restore the project agent instructions", ["AGENTS.md"]],
   },
   "IM-32": { scope: ["Restore agent dispatch coverage", [manifest, runner]] },
+  "IM-40": {
+    evidence: ["Restore delivery readiness evidence", [evidence]],
+    delivery: ["Restore the approved delivery target and agreed dates", [deliveries]],
+    bridge: ["Restore the project agent instructions", ["AGENTS.md"]],
+  },
+  "IM-41": {
+    revision: ["Advance the revision when an issue reopens", [launches]],
+    approval: ["Require delivery against the active brief", [deliveries]],
+    receipt: ["Preserve the first delivery receipt", [deliveryStore]],
+    writer: ["Restore the canonical handoff instructions", [writer]],
+  },
+  "IM-42": {
+    evidence: ["Restore verification and citation boundaries", [evidence, briefs]],
+    readiness: ["Restore blocker and revision controls", [readiness, launches, briefStore]],
+    analyst: ["Restore analyst instructions and human review", [analyst]],
+    handoff: ["Restore handoff eligibility and instructions", [handoffs, writer]],
+    delivery: ["Restore approved delivery targets, dates and channels", [deliveries]],
+    receipt: ["Preserve the first delivery receipt", [deliveryStore]],
+    bridges: ["Restore the project and Claude instructions", ["AGENTS.md", "CLAUDE.md"]],
+  },
+  "IM-44": {
+    binding: ["Restore the bound receipt export", [deliveryStore, deliveryAction]],
+    delivery: ["Require delivery against the current brief", [deliveries]],
+  },
 };
