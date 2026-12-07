@@ -16,8 +16,11 @@ export const FollowUpDraftSchema = z.strictObject({
 export type FollowUpDraft = z.infer<typeof FollowUpDraftSchema>;
 
 export function validateFollowUp(receipt: { deliveredOn: string; reference: string }, draft: FollowUpDraft) {
+  if (draft.receiptReference !== receipt.reference) {
+    throw new DeskError("Use the delivery receipt's reference for the follow-up.");
+  }
   const daysAfterDelivery = (Date.parse(draft.checkInOn) - Date.parse(receipt.deliveredOn)) / 86_400_000;
-  if (daysAfterDelivery < 0) {
+  if (daysAfterDelivery < 0 || daysAfterDelivery > 14) {
     throw new DeskError("Set the check-in within 14 calendar days of delivery.");
   }
 }
