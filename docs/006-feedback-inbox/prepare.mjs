@@ -2,11 +2,9 @@ import { execFileSync } from "node:child_process";
 import { existsSync, lstatSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { cases, followUps } from "./cases.mjs";
+import { cases as feedbackCases, followUps as feedbackFollowUps } from "./cases.mjs";
 
-const branchPrefix = "test/006-feedback-inbox-ai-sdk";
-const candidateBranch = branchPrefix + "/candidate";
-const baseRef = "refs/heads/" + branchPrefix + "/base";
+const feedbackBranchPrefix = "test/006-feedback-inbox-ai-sdk";
 
 function changesFor(root) {
   const changes = new Map();
@@ -81,13 +79,15 @@ function changesFor(root) {
   };
 }
 
-function run() {
+function run(branchPrefix, cases, followUps) {
+  const candidateBranch = branchPrefix + "/candidate";
+  const baseRef = "refs/heads/" + branchPrefix + "/base";
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: { repo: { type: "string" }, repair: { type: "string" } },
   });
   if (positionals.length !== 1 || !values.repo) {
-    throw new Error("Usage: node prepare.mjs FI-01 --repo <candidate-worktree> [--repair <step>]");
+    throw new Error(`Usage: node prepare.mjs ${cases[0].id} --repo <candidate-worktree> [--repair <step>]`);
   }
   const scenario = cases.find((item) => item.id === positionals[0]);
   if (!scenario) throw new Error(`Unknown case ${positionals[0]}`);
@@ -125,9 +125,13 @@ function run() {
   console.log(`Suggested commit subject: ${scenario.subject}`);
 }
 
-try {
-  run();
-} catch (error) {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exitCode = 1;
+export function prepare(branchPrefix, cases, followUps) {
+  try {
+    run(branchPrefix, cases, followUps);
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
+  }
 }
+
+if (import.meta.main) prepare(feedbackBranchPrefix, feedbackCases, feedbackFollowUps);

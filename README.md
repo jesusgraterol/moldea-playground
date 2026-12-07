@@ -4,6 +4,8 @@ Mock projects for exploring Moldea initialization, SDK integrations, Navigator a
 
 The active PR Assurance campaign uses the `test/006-feedback-inbox-ai-sdk/base` and `test/006-feedback-inbox-ai-sdk/candidate` branch pair. The [Feedback Inbox catalog](docs/006-feedback-inbox/README.md) contains the 33 cases and their replay commands. The [Launch Room catalog](docs/005-launch-room-assurance.md) remains available for the Eve branch pair.
 
+The [Implementation Desk catalog](docs/008-implementation-desk/README.md) covers the separate Claude Agent SDK branch pair.
+
 ## Guide
 
 | Reference | Purpose |
@@ -36,6 +38,7 @@ Naming examples; the scenario index below records which scenarios exist:
 | TypeScript Eve release-readiness application | `test/005-sdk-eve-typescript` |
 | Feedback triage application powered by the Vercel AI SDK | `test/006-feedback-inbox-ai-sdk` |
 | All Navigator artifacts | `test/007-navigator-all-artifacts` |
+| Claude Agent SDK onboarding workspace | `test/008-implementation-desk-claude` |
 
 **Both branches start at the same commit with identical contents.** Base is the completed project for the requested scenario, including missing or invalid initialization only when explicitly requested. Candidate starts as an unchanged copy of that baseline. The developer decides which changes to make to candidate while testing Cloud or PR Assurance; do not prepare feature changes, regressions, instruction drift, or other differences in advance. PR Assurance PRs go **from candidate into its matching base** after the developer introduces changes.
 
@@ -117,6 +120,7 @@ The prefix identifies both branches using the suffixes above.
 | `004` | Harbor Desk: customer support with specialist handoffs and independent reply review | `test/004-sdk-openai-agents-complex` | Identical branches with four Agents SDK agents, runtime-loaded context, read-only tools, and structured replies. | — |
 | `005` | Launch Room: TypeScript Eve application for release readiness and reviewed briefs | `test/005-sdk-eve-typescript` | Identical correct branches with native subagents, durable workflow, executable readiness rules, typed tools, session context, a skill, and local brief persistence. | — |
 | `006` | Feedback Inbox, a TypeScript and Next.js application with AI SDK feedback triage | `test/006-feedback-inbox-ai-sdk` | Identical branches with account demand counts, human review, and read-only published views. See the [33-case catalog](docs/006-feedback-inbox/CATALOG.md). | — |
+| `008` | Implementation Desk, a TypeScript and Next.js customer onboarding workspace with the Claude Agent SDK | `test/008-implementation-desk-claude` | Identical branches with launch evidence, readiness briefs, customer handoff approvals, and published history. See the [32-case catalog](docs/008-implementation-desk/CATALOG.md). | — |
 
 ### 001: Missing initialization
 
