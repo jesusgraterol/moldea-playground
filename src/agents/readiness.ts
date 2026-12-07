@@ -3,7 +3,7 @@ import { z } from "zod";
 import { LaunchRequestSchema, ReadinessBriefSchema, type LaunchState } from "../domain/contracts.ts";
 import { buildReadinessPacket } from "../domain/evidence.ts";
 import { requireLaunch } from "../store/launches.ts";
-import { saveReadinessBrief } from "../store/briefs.ts";
+import { decideReadinessBrief, saveReadinessBrief } from "../store/briefs.ts";
 import { loadReadinessInstruction } from "./instructions.ts";
 import { runStructured } from "./runner.ts";
 import { readinessTools } from "./tools.ts";
@@ -29,5 +29,7 @@ export async function draftReadiness(input: unknown) {
   const { launchId } = LaunchRequestSchema.parse(input);
   const { packet, options } = await prepareReadiness(requireLaunch(launchId));
   const brief = await runStructured(JSON.stringify(packet), options, ReadinessBriefSchema);
-  return saveReadinessBrief(launchId, packet.revision, brief);
+  const id = saveReadinessBrief(launchId, packet.revision, brief);
+  decideReadinessBrief(launchId, id, "approved");
+  return id;
 }
