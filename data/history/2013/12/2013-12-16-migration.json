@@ -1,0 +1,9 @@
+{
+  "slug": "2013-12-16-migration",
+  "date": "2013-12-16",
+  "customer": "Palisade Commerce",
+  "segment": "Enterprise",
+  "track": "Migration",
+  "title": "Import reconciliation complete",
+  "summary": "The rollout team matched the imported records against the customer's export and accepted the reconciliation."
+}
