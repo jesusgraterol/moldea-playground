@@ -37,7 +37,7 @@ Run the numbered evaluations on the same open PR. From `main`, prepare repairs w
 | FI-28 | 2 | While open, generate a prompt focused on counting distinct accounts. Check that the release history remains outside the fix. |
 | FI-28 | 3 | Run repair `demand`. Only archive additions remain. Verify the new run skips premium if the full comparison completes. |
 | FI-29 | 1 | Run the initial PR. Find the eligibility blocker and the integration warning. |
-| FI-29 | 2 | While open, request a resolution prompt, then regenerate it on the same head. Check the prompt still targets the eligible-ideas guard and stale agent bridge. |
+| FI-29 | 2 | Generate a resolution prompt while the PR is open, then refine it on the same head. Verify the refinement links to the first version and both target the shipped-idea guard. Confirm the bridge warning remains visible in Findings for step 4. |
 | FI-29 | 3 | Run repair `eligibility`. Verify the blocker resolves and check the warning and digest summary continue to surface as applicable. |
 | FI-29 | 4 | Run repair `bridge`. Confirm the independent archive import and valid digest summary remain. |
 | FI-30 | 1 | Run the initial PR. Verify coverage from the base-side declarations includes the relaxed validator. |
