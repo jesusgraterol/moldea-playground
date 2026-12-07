@@ -2,9 +2,7 @@
 
 Mock projects for exploring Moldea initialization, SDK integrations, Navigator artifacts, and PR Assurance. Each scenario has its own base and candidate branches. Deliver correct, realistic projects; incomplete or incorrect conditions belong only to scenarios that explicitly request them.
 
-The active PR Assurance campaign uses the `test/006-feedback-inbox-ai-sdk/base` and `test/006-feedback-inbox-ai-sdk/candidate` branch pair. The [Feedback Inbox catalog](docs/006-feedback-inbox/README.md) contains the 33 cases and their replay commands. The [Launch Room catalog](docs/005-launch-room-assurance.md) remains available for the Eve branch pair.
-
-The [Implementation Desk catalog](docs/008-implementation-desk/README.md) covers the separate Claude Agent SDK branch pair.
+The active PR Assurance campaign uses the `test/008-implementation-desk-claude/base` and `test/008-implementation-desk-claude/candidate` branch pair. The [Implementation Desk catalog](docs/008-implementation-desk/README.md) contains the 48 cases and their replay commands. The [Feedback Inbox catalog](docs/006-feedback-inbox/README.md) and [Launch Room catalog](docs/005-launch-room-assurance.md) are available for their own branch pairs.
 
 ## Guide
 
@@ -12,6 +10,7 @@ The [Implementation Desk catalog](docs/008-implementation-desk/README.md) covers
 | --- | --- |
 | [Agent instructions](AGENTS.md) | Rules for building and preserving mocks. |
 | [QA tooling](#qa-tooling) | Set up the shared skill for local database verification. |
+| [QA progress reporting](#qa-progress-reporting) | Track the campaign, current case and handoff in each update. |
 | [PR Assurance workflow](#after-opening-a-test-pr) | Verify a run, decide whether to close or merge, and reset candidate. |
 | [Delivery procedure](docs/delivery.md) | Local review, operators, and completion evidence. |
 | [Planning and local records](#planning) | Optional setup tooling and local planning files. |
@@ -47,6 +46,18 @@ Base is the accepted reference for its scenario. After each finished test, reset
 ### QA tooling
 
 Use a checkout of `main` for QA tooling and a separate checkout for edits to the scenario. From the tooling checkout root, run the maintainer-provided shared skill installer with Node.js 24, then run it again with `--check`. The `.agents/internal-skills.json` manifest selects `dev-database` for Codex and Claude Code.
+
+### QA progress reporting
+
+At the start of a session, record the branch pair, baseline SHA, and ordered case list in the session log or existing QA tracker. Default to the full catalog, starting with its recommended controls. If the developer selects a subset or changes the plan, state the new total and which cases it includes. When resuming, recover the count from recorded outcomes and confirm the current PR and branch state.
+
+Every handoff gives the completed and total case counts, the number left including the current case, the active case ID and step, and the next action with its owner. Report at preparation, push, verification, and close or merge and reset. During a long wait, report the last observed state and elapsed time when available.
+
+Count each case once after all its expected results are verified and its PR disposition and reset are confirmed. A case that intentionally produces a failure can count as complete. Keep unexpected results open in the tally and state the discrepancy. Count the numbered steps within the active case separately from the campaign total.
+
+> **1/48 cases complete · 47 left · IM-06 step 1/1.** Structural-only case prepared at `<head>`. Developer confirms the push. After the verdict is verified, close without merging and reset candidate.
+
+At the end of a session, give the final count and list any pending cases or steps in the handoff so the next session can resume them.
 
 ### After opening a test PR
 

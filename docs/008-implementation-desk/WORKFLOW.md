@@ -2,6 +2,8 @@
 
 Use the [shared PR Assurance workflow](../../README.md#after-opening-a-test-pr) for GitHub and Cloud operations. Map the selected Cloud environment to test/008-implementation-desk-claude/base and enable premium. Record the platform build, full base and candidate SHAs, and the verification mode.
 
+Follow the [shared progress reporting format](../../README.md#qa-progress-reporting) at every handoff. For a full catalog run, use IM-01, IM-06 and IM-14 as the opening controls and report progress against all 48 cases.
+
 Run the recipe from the main checkout against the clean candidate worktree.
 
     node docs/008-implementation-desk/prepare.mjs IM-01 --repo ../implementation-candidate

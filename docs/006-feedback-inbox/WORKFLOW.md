@@ -5,6 +5,7 @@
 1. In the `moldea-playground` Cloud connection, map the chosen environment to `test/006-feedback-inbox-ai-sdk/base` and enable PR Assurance with premium on.
 2. Fetch `origin` and confirm the local `test/006-feedback-inbox-ai-sdk/base` and `test/006-feedback-inbox-ai-sdk/candidate` branches match the remote base. After each case, the developer resets candidate using the [playground reset procedure](../../README.md#finishing-a-test). The recipes report drift when an earlier merge alters the relevant code. Replay such a case from the original baseline in a separate branch pair.
 3. Record the app baseline SHA, assurance build or rollout and premium setting. Start with FI-01, FI-09 and FI-14 to establish the cheap, structural and semantic expectations before running large cases.
+4. Use the [shared progress reporting format](../../README.md#qa-progress-reporting) for the campaign count, current step, and every handoff.
 
 ## Run one case
 
