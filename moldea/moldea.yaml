@@ -1,0 +1,88 @@
+version: 1
+context:
+  /moldea/context/readiness.md:
+    bindings:
+      - { path: /src/domain/readiness.ts, symbol: assessReadiness }
+      - { path: /src/domain/briefs.ts, symbol: validateBrief }
+      - { path: /src/store/briefs.ts, symbol: decideReadinessBrief }
+      - { path: /src/domain/workload.ts, symbol: summarizeWorkload }
+    affectedBy:
+      - /src/store/launches.ts
+      - /src/store/database.ts
+      - /app/launches/actions.ts
+  /moldea/context/evidence.md:
+    bindings:
+      - { path: /src/domain/evidence.ts, symbol: validateCheckpointEvidence }
+      - { path: /src/domain/evidence.ts, symbol: buildReadinessPacket }
+      - { path: /src/domain/briefs.ts, symbol: validateBrief }
+    affectedBy:
+      - /src/store/launches.ts
+      - /src/store/briefs.ts
+      - /src/domain/contracts.ts
+  /moldea/context/handoff.md:
+    bindings:
+      - { path: /src/domain/handoffs.ts, symbol: buildHandoffPacket }
+      - { path: /src/domain/handoffs.ts, symbol: validateHandoff }
+      - { path: /src/store/handoffs.ts, symbol: decideHandoff }
+    affectedBy:
+      - /src/store/briefs.ts
+      - /src/domain/contracts.ts
+      - /app/launches/actions.ts
+decisions:
+  /moldea/decisions/1796601600000-approval-binds-launch-revision.md:
+    bindings:
+      - { path: /src/domain/handoffs.ts, symbol: requireApprovedReadiness }
+      - { path: /src/store/briefs.ts, symbol: saveReadinessBrief }
+      - { path: /src/store/handoffs.ts, symbol: saveHandoff }
+    affectedBy:
+      - /src/store/launches.ts
+      - /src/store/database.ts
+agents:
+  readiness-analyst:
+    context:
+      - /moldea/context/readiness.md
+      - /moldea/context/evidence.md
+    decisions:
+      - /moldea/decisions/1796601600000-approval-binds-launch-revision.md
+    bindings:
+      runtimeAgent: { path: /src/agents/readiness.ts, symbol: draftReadiness }
+      instructionLoader: { path: /src/agents/instructions.ts, symbol: loadReadinessInstruction }
+      inputSchema: { path: /src/domain/contracts.ts, symbol: LaunchRequestSchema }
+      outputSchema: { path: /src/domain/contracts.ts, symbol: ReadinessBriefSchema }
+    tools:
+      read-evidence:
+        name: read_evidence
+        description: Read a verified evidence record for this implementation.
+        implementation: { path: /src/agents/tools.ts, symbol: readVerifiedEvidence }
+        registration: { path: /src/agents/tools.ts, symbol: readinessTools }
+        inputSchema: { path: /src/domain/contracts.ts, symbol: EvidenceRequestSchema }
+        outputSchema: { path: /src/agents/tools.ts, symbol: EvidenceResultSchema }
+    affectedBy:
+      - /src/agents/runner.ts
+      - /src/domain/evidence.ts
+      - /src/domain/briefs.ts
+      - /src/store/briefs.ts
+      - /app/launches/actions.ts
+  handoff-writer:
+    context:
+      - /moldea/context/handoff.md
+    decisions:
+      - /moldea/decisions/1796601600000-approval-binds-launch-revision.md
+    bindings:
+      runtimeAgent: { path: /src/agents/handoff.ts, symbol: draftHandoff }
+      instructionLoader: { path: /src/agents/instructions.ts, symbol: loadHandoffInstruction }
+      inputSchema: { path: /src/domain/contracts.ts, symbol: LaunchRequestSchema }
+      outputSchema: { path: /src/domain/contracts.ts, symbol: HandoffDraftSchema }
+    tools:
+      read-milestone:
+        name: read_milestone
+        description: Read a customer-approved milestone for this implementation.
+        implementation: { path: /src/agents/tools.ts, symbol: readPublishedMilestone }
+        registration: { path: /src/agents/tools.ts, symbol: handoffTools }
+        inputSchema: { path: /src/domain/contracts.ts, symbol: MilestoneRequestSchema }
+        outputSchema: { path: /src/agents/tools.ts, symbol: MilestoneResultSchema }
+    affectedBy:
+      - /src/agents/runner.ts
+      - /src/domain/handoffs.ts
+      - /src/store/handoffs.ts
+      - /app/launches/actions.ts

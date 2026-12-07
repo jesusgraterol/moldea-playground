@@ -1,0 +1,536 @@
+[
+  {
+    "id": "northline",
+    "customer": "Northline Logistics",
+    "owner": "Mara Chen",
+    "segment": "Enterprise",
+    "stage": "Pilot",
+    "targetDate": "2026-12-16",
+    "goal": "Move the network operations team onto the new shipment exception workspace.",
+    "checkpoints": [
+      {
+        "id": "configuration",
+        "kind": "configuration",
+        "title": "Carrier mapping accepted",
+        "required": true,
+        "evidenceId": "northline-proof-1"
+      },
+      {
+        "id": "migration",
+        "kind": "migration",
+        "title": "Dry run reconciled",
+        "required": true,
+        "evidenceId": "northline-proof-2"
+      },
+      {
+        "id": "training",
+        "kind": "training",
+        "title": "Dispatch leads trained",
+        "required": true,
+        "evidenceId": "northline-proof-3"
+      },
+      {
+        "id": "operations",
+        "kind": "operations",
+        "title": "On-call handover agreed",
+        "required": true,
+        "evidenceId": "northline-proof-4"
+      },
+      {
+        "id": "follow-up",
+        "kind": "training",
+        "title": "Book follow-up office hours",
+        "required": false,
+        "evidenceId": null
+      }
+    ],
+    "evidence": [
+      {
+        "id": "northline-proof-1",
+        "kind": "configuration",
+        "title": "Carrier mapping accepted",
+        "status": "verified",
+        "summary": "The customer confirmed the carrier codes and exception routing in the sandbox."
+      },
+      {
+        "id": "northline-proof-2",
+        "kind": "migration",
+        "title": "Dry run reconciled",
+        "status": "verified",
+        "summary": "The import reconciled all 248 trial shipments with the signed manifest."
+      },
+      {
+        "id": "northline-proof-3",
+        "kind": "training",
+        "title": "Dispatch leads trained",
+        "status": "verified",
+        "summary": "Dispatch leads completed both in-product exception scenarios."
+      },
+      {
+        "id": "northline-proof-4",
+        "kind": "operations",
+        "title": "On-call handover agreed",
+        "status": "verified",
+        "summary": "The operations team acknowledged the escalation roster and support hours."
+      },
+      {
+        "id": "northline-earlier-copy",
+        "kind": "configuration",
+        "title": "Earlier configuration review",
+        "status": "superseded",
+        "summary": "An earlier configuration review was replaced after the implementation scope changed."
+      }
+    ],
+    "issues": [
+      {
+        "id": "follow-on",
+        "title": "Extend access for a second dispatcher cohort",
+        "owner": "Mara Chen",
+        "severity": "advisory",
+        "resolved": false
+      }
+    ],
+    "milestones": [
+      {
+        "id": "northline-validated",
+        "title": "Onboarding workspace configured",
+        "published": true,
+        "summary": "The implementation team configured the workspace for the agreed rollout cohort."
+      },
+      {
+        "id": "northline-handover",
+        "title": "Customer handover scheduled",
+        "published": true,
+        "summary": "The customer team can use its workspace and contact the agreed support lead during onboarding."
+      },
+      {
+        "id": "northline-next-wave",
+        "title": "Additional team rollout",
+        "published": false,
+        "summary": "An additional rollout wave remains under discussion with the implementation team."
+      }
+    ]
+  },
+  {
+    "id": "parallax",
+    "customer": "Parallax Analytics",
+    "owner": "Jonah Lin",
+    "segment": "Growth",
+    "stage": "Configuration",
+    "targetDate": "2026-12-18",
+    "goal": "Launch the executive reporting workspace for the finance and analytics leads.",
+    "checkpoints": [
+      {
+        "id": "configuration",
+        "kind": "configuration",
+        "title": "Warehouse mapping reviewed",
+        "required": true,
+        "evidenceId": "parallax-proof-1"
+      },
+      {
+        "id": "migration",
+        "kind": "migration",
+        "title": "Sample import reconciled",
+        "required": true,
+        "evidenceId": null
+      },
+      {
+        "id": "training",
+        "kind": "training",
+        "title": "Report owners trained",
+        "required": true,
+        "evidenceId": "parallax-proof-3"
+      },
+      {
+        "id": "operations",
+        "kind": "operations",
+        "title": "Support owner confirmed",
+        "required": true,
+        "evidenceId": null
+      },
+      {
+        "id": "follow-up",
+        "kind": "training",
+        "title": "Book follow-up office hours",
+        "required": false,
+        "evidenceId": null
+      }
+    ],
+    "evidence": [
+      {
+        "id": "parallax-proof-1",
+        "kind": "configuration",
+        "title": "Warehouse mapping reviewed",
+        "status": "verified",
+        "summary": "The finance lead confirmed the metric definitions used on the first dashboard."
+      },
+      {
+        "id": "parallax-proof-2",
+        "kind": "migration",
+        "title": "Sample import reconciled",
+        "status": "pending",
+        "summary": "The warehouse team has supplied an initial sample and is reconciling totals."
+      },
+      {
+        "id": "parallax-proof-3",
+        "kind": "training",
+        "title": "Report owners trained",
+        "status": "verified",
+        "summary": "The report owners finished the scheduled onboarding session and its walkthrough."
+      },
+      {
+        "id": "parallax-proof-4",
+        "kind": "operations",
+        "title": "Support owner confirmed",
+        "status": "verified",
+        "summary": "The customer named a primary support contact and confirmed escalation hours."
+      },
+      {
+        "id": "parallax-earlier-copy",
+        "kind": "configuration",
+        "title": "Earlier configuration review",
+        "status": "superseded",
+        "summary": "An earlier configuration review was replaced after the implementation scope changed."
+      }
+    ],
+    "issues": [
+      {
+        "id": "follow-on",
+        "title": "Resolve revenue export discrepancy",
+        "owner": "Jonah Lin",
+        "severity": "blocking",
+        "resolved": false
+      }
+    ],
+    "milestones": [
+      {
+        "id": "parallax-validated",
+        "title": "Onboarding workspace configured",
+        "published": true,
+        "summary": "The implementation team configured the workspace for the agreed rollout cohort."
+      },
+      {
+        "id": "parallax-handover",
+        "title": "Customer handover scheduled",
+        "published": true,
+        "summary": "The customer team can use its workspace and contact the agreed support lead during onboarding."
+      },
+      {
+        "id": "parallax-next-wave",
+        "title": "Additional team rollout",
+        "published": false,
+        "summary": "An additional rollout wave remains under discussion with the implementation team."
+      }
+    ]
+  },
+  {
+    "id": "clover",
+    "customer": "Cloverfield Clinics",
+    "owner": "Inez Patel",
+    "segment": "Enterprise",
+    "stage": "Discovery",
+    "targetDate": "2027-01-07",
+    "goal": "Coordinate the scheduling team\u2019s phased rollout of the appointment workspace.",
+    "checkpoints": [
+      {
+        "id": "configuration",
+        "kind": "configuration",
+        "title": "Location mapping prepared",
+        "required": true,
+        "evidenceId": null
+      },
+      {
+        "id": "migration",
+        "kind": "migration",
+        "title": "Schedule import checked",
+        "required": true,
+        "evidenceId": null
+      },
+      {
+        "id": "training",
+        "kind": "training",
+        "title": "Coordinator walkthrough held",
+        "required": true,
+        "evidenceId": null
+      },
+      {
+        "id": "operations",
+        "kind": "operations",
+        "title": "Operations coverage reviewed",
+        "required": true,
+        "evidenceId": null
+      },
+      {
+        "id": "follow-up",
+        "kind": "training",
+        "title": "Book follow-up office hours",
+        "required": false,
+        "evidenceId": null
+      }
+    ],
+    "evidence": [
+      {
+        "id": "clover-proof-1",
+        "kind": "configuration",
+        "title": "Location mapping prepared",
+        "status": "pending",
+        "summary": "The scheduling team provided a draft location directory for validation."
+      },
+      {
+        "id": "clover-proof-2",
+        "kind": "migration",
+        "title": "Schedule import checked",
+        "status": "pending",
+        "summary": "The project lead requested a representative sample from participating locations."
+      },
+      {
+        "id": "clover-proof-3",
+        "kind": "training",
+        "title": "Coordinator walkthrough held",
+        "status": "pending",
+        "summary": "The implementation lead booked the coordinator walkthrough for the pilot."
+      },
+      {
+        "id": "clover-proof-4",
+        "kind": "operations",
+        "title": "Operations coverage reviewed",
+        "status": "pending",
+        "summary": "The operations lead identified the support team and next review date."
+      },
+      {
+        "id": "clover-earlier-copy",
+        "kind": "configuration",
+        "title": "Earlier configuration review",
+        "status": "superseded",
+        "summary": "An earlier configuration review was replaced after the implementation scope changed."
+      }
+    ],
+    "issues": [
+      {
+        "id": "follow-on",
+        "title": "Confirm which locations enter the first cohort",
+        "owner": "Inez Patel",
+        "severity": "blocking",
+        "resolved": false
+      }
+    ],
+    "milestones": [
+      {
+        "id": "clover-validated",
+        "title": "Onboarding workspace configured",
+        "published": true,
+        "summary": "The implementation team configured the workspace for the agreed rollout cohort."
+      },
+      {
+        "id": "clover-handover",
+        "title": "Customer handover scheduled",
+        "published": true,
+        "summary": "The customer team can use its workspace and contact the agreed support lead during onboarding."
+      },
+      {
+        "id": "clover-next-wave",
+        "title": "Additional team rollout",
+        "published": false,
+        "summary": "An additional rollout wave remains under discussion with the implementation team."
+      }
+    ]
+  },
+  {
+    "id": "relaywood",
+    "customer": "Relaywood Retail",
+    "owner": "Nadia Park",
+    "segment": "Growth",
+    "stage": "Launch",
+    "targetDate": "2026-12-09",
+    "goal": "Hand the verified inventory onboarding workflow over to regional site managers.",
+    "checkpoints": [
+      {
+        "id": "configuration",
+        "kind": "configuration",
+        "title": "Site attributes mapped",
+        "required": true,
+        "evidenceId": "relaywood-proof-1"
+      },
+      {
+        "id": "migration",
+        "kind": "migration",
+        "title": "Stock snapshot reconciled",
+        "required": true,
+        "evidenceId": "relaywood-proof-2"
+      },
+      {
+        "id": "training",
+        "kind": "training",
+        "title": "Site managers trained",
+        "required": true,
+        "evidenceId": "relaywood-proof-3"
+      },
+      {
+        "id": "operations",
+        "kind": "operations",
+        "title": "Escalation test completed",
+        "required": true,
+        "evidenceId": "relaywood-proof-4"
+      },
+      {
+        "id": "follow-up",
+        "kind": "training",
+        "title": "Book follow-up office hours",
+        "required": false,
+        "evidenceId": null
+      }
+    ],
+    "evidence": [
+      {
+        "id": "relaywood-proof-1",
+        "kind": "configuration",
+        "title": "Site attributes mapped",
+        "status": "verified",
+        "summary": "The client approved the attributes used to group stores by region."
+      },
+      {
+        "id": "relaywood-proof-2",
+        "kind": "migration",
+        "title": "Stock snapshot reconciled",
+        "status": "verified",
+        "summary": "The opening stock snapshot matched every location in the manager report."
+      },
+      {
+        "id": "relaywood-proof-3",
+        "kind": "training",
+        "title": "Site managers trained",
+        "status": "verified",
+        "summary": "The regional managers practiced adding corrections in the live workspace."
+      },
+      {
+        "id": "relaywood-proof-4",
+        "kind": "operations",
+        "title": "Escalation test completed",
+        "status": "verified",
+        "summary": "Both support teams validated the escalation procedure during the pilot."
+      },
+      {
+        "id": "relaywood-earlier-copy",
+        "kind": "configuration",
+        "title": "Earlier configuration review",
+        "status": "superseded",
+        "summary": "An earlier configuration review was replaced after the implementation scope changed."
+      }
+    ],
+    "issues": [
+      {
+        "id": "follow-on",
+        "title": "Publish the follow-on training calendar",
+        "owner": "Nadia Park",
+        "severity": "advisory",
+        "resolved": false
+      }
+    ],
+    "milestones": [
+      {
+        "id": "relaywood-validated",
+        "title": "Onboarding workspace configured",
+        "published": true,
+        "summary": "The implementation team configured the workspace for the agreed rollout cohort."
+      },
+      {
+        "id": "relaywood-handover",
+        "title": "Customer handover scheduled",
+        "published": true,
+        "summary": "The customer team can use its workspace and contact the agreed support lead during onboarding."
+      },
+      {
+        "id": "relaywood-next-wave",
+        "title": "Additional team rollout",
+        "published": false,
+        "summary": "An additional rollout wave remains under discussion with the implementation team."
+      }
+    ]
+  },
+  {
+    "id": "mariner",
+    "customer": "Mariner Brokerage",
+    "owner": "Mara Chen",
+    "segment": "Enterprise",
+    "stage": "Pilot",
+    "targetDate": "2026-12-21",
+    "goal": "Move two dispatch centers onto the customer account workspace.",
+    "checkpoints": [
+      {
+        "id": "configuration",
+        "title": "Broker routing approved",
+        "kind": "configuration",
+        "required": true,
+        "evidenceId": "mariner-configuration"
+      },
+      {
+        "id": "migration",
+        "title": "Customer records reconciled",
+        "kind": "migration",
+        "required": true,
+        "evidenceId": "mariner-migration"
+      },
+      {
+        "id": "training",
+        "title": "Support desk walkthrough complete",
+        "kind": "training",
+        "required": true,
+        "evidenceId": "mariner-training"
+      },
+      {
+        "id": "operations",
+        "title": "Go-live roster approved",
+        "kind": "operations",
+        "required": true,
+        "evidenceId": "mariner-operations"
+      }
+    ],
+    "issues": [
+      {
+        "id": "release-window",
+        "title": "Customer change window is still frozen",
+        "owner": "Mara Chen",
+        "severity": "blocking",
+        "resolved": false
+      }
+    ],
+    "evidence": [
+      {
+        "id": "mariner-configuration",
+        "kind": "configuration",
+        "title": "Broker routing approved",
+        "status": "verified",
+        "summary": "The customer signed off on the routing rules for two dispatch centers."
+      },
+      {
+        "id": "mariner-migration",
+        "kind": "migration",
+        "title": "Customer records reconciled",
+        "status": "verified",
+        "summary": "Import totals matched the cutover worksheet on both pilot accounts."
+      },
+      {
+        "id": "mariner-training",
+        "kind": "training",
+        "title": "Support desk walkthrough complete",
+        "status": "verified",
+        "summary": "The service lead completed the ticket routing and escalation walkthrough."
+      },
+      {
+        "id": "mariner-operations",
+        "kind": "operations",
+        "title": "Go-live roster approved",
+        "status": "verified",
+        "summary": "The implementation and support owners both accepted the coverage roster."
+      }
+    ],
+    "milestones": [
+      {
+        "id": "mariner-pilot",
+        "title": "Dispatch pilot completed",
+        "published": true,
+        "summary": "The two pilot dispatch centers completed account routing checks."
+      }
+    ]
+  }
+]
