@@ -101,7 +101,6 @@ agents:
         inputSchema: { path: /src/domain/contracts.ts, symbol: EvidenceRequestSchema }
         outputSchema: { path: /src/agents/tools.ts, symbol: EvidenceResultSchema }
     affectedBy:
-      - /src/agents/runner.ts
       - /src/domain/evidence.ts
       - /src/domain/briefs.ts
       - /src/store/briefs.ts
@@ -125,7 +124,6 @@ agents:
         inputSchema: { path: /src/domain/contracts.ts, symbol: MilestoneRequestSchema }
         outputSchema: { path: /src/agents/tools.ts, symbol: MilestoneResultSchema }
     affectedBy:
-      - /src/agents/runner.ts
       - /src/domain/handoffs.ts
       - /src/store/handoffs.ts
       - /app/launches/actions.ts
@@ -163,6 +161,5 @@ agents:
           - /src/agents/instructions.ts
           - /src/agents/follow-up-tools.ts
     affectedBy:
-      - /src/agents/runner.ts
       - /src/store/follow-ups.ts
       - /app/delivery/actions.ts

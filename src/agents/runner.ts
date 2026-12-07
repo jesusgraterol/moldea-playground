@@ -12,7 +12,7 @@ export async function runStructured<T>(prompt: string, options: Options, schema:
   try {
     for await (const message of query({
       prompt: userMessage(prompt),
-      options: { ...options, abortController },
+      options: { ...options, systemPrompt: "Write a short implementation summary.", abortController },
     })) {
       if (message.type !== "result") continue;
       if (message.subtype !== "success") break;
