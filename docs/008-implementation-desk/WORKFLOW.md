@@ -10,6 +10,12 @@ Review and stage the complete diff, including untracked history records. Use the
 
 Keep a multi-step PR open through its repairs and prompt operations. After its final verdict, close without merging and reset candidate from the fetched remote base. If the developer chooses to keep a valid product change, merge it and reset to the new base instead.
 
+## Verify an investigation
+
+Open **Run details → View investigation** from a premium evaluation. Record the full head SHA, the selected evaluation and attempt, the activity entries, and the final conclusion. Open cited source and context and compare the passage with the code and governing rule at that revision. If the reviewer requests more evidence, verify both the request and the returned file or listing. A review can conclude from the initial evidence, in which case the investigation still records that conclusion.
+
+After a repair, switch the evaluation selector back to the original head. Confirm that its findings, cited passages and investigation still belong to that attempt. If there are multiple attempts for one evaluation, compare them under **Run details → Attempt history**. For a clean no-premium head, check the current evaluation and confirm the previous premium investigation remains available in history.
+
 ## Replay repairs
 
 Use the same recipe command with the case ID and named step.
@@ -31,8 +37,8 @@ Use the same recipe command with the case ID and named step.
 | IM-30 | 2 | Generate a resolution prompt on the open PR. Check that it targets the three behavior regressions. |
 | IM-30 | 3 | Repair behavior. Verify all three blockers clear and the integration warning remains. |
 | IM-30 | 4 | Repair bridge. Verify the passing history-only diff skips premium. |
-| IM-32 | 1 | Verify the base declarations include both agents' shared runner and the dispatch prompt replacement remains detectable. |
-| IM-32 | 2 | Repair scope. Verify both mappings and the runner are restored. Only the queue copy change remains and premium stays skipped. |
+| IM-32 | 1 | Verify the base declarations include the shared runner for all three agents and the dispatch prompt replacement remains detectable. |
+| IM-32 | 2 | Repair scope. Verify all three mappings and the runner are restored. Only the queue copy change remains and premium stays skipped. |
 | IM-40 | 1 | Verify the four behaviors and the integration warning. Keep the 96-report import and new history filters in scope for preservation. |
 | IM-40 | 2 | Generate a resolution prompt on the open PR. Check the evidence and delivery changes are targeted. |
 | IM-40 | 3 | Repair `evidence`. Verify pending proof is rejected and the three delivery regressions still surface. |
@@ -45,7 +51,7 @@ Use the same recipe command with the case ID and named step.
 | IM-41 | 5 | Repair `approval`. Verify the earlier brief's handoff is excluded from delivery while the receipt and writer findings remain. |
 | IM-41 | 6 | Repair `receipt`. Verify a changed retry cannot overwrite recorded details and the writer finding remains. |
 | IM-41 | 7 | Repair `writer`. Verify the remaining mapped workload change gets a premium pass. |
-| IM-42 | 1 | Verify the full comparison stays below the guard. Record the comparison count, timings, sixteen behavior expectations, and both integration warnings. |
+| IM-42 | 1 | Verify the full comparison stays below the guard. Record the count, timings, sixteen behavior expectations, and both integration warnings. Inspect the first premium investigation and its cited evidence. |
 | IM-42 | 2 | Generate the prompt on the open PR. Verify it addresses the planted behavior and keeps the history and workload improvements. |
 | IM-42 | 3 | Refine the prompt on the same head. Verify its predecessor and compare its scope with the original. |
 | IM-42 | 4 | Repair `evidence`. Verify the three evidence and citation regressions clear. |
@@ -58,6 +64,19 @@ Use the same recipe command with the case ID and named step.
 | IM-44 | 1 | Verify the missing receipt export is structural and that no premium job was created. |
 | IM-44 | 2 | Repair `binding`. Verify structure passes and premium finds that a replaced brief can still authorize a delivery. |
 | IM-44 | 3 | Repair `delivery`. Verify the remaining history ordering code gets a no-premium pass. |
+| IM-46 | 1 | Verify the missing reference check, late check-in, inline instruction, and unavailable playbook tool findings. |
+| IM-46 | 2 | Open the investigation and trace the semantic findings to the support policy, tool registration and agent instruction. |
+| IM-46 | 3 | Generate a resolution prompt. Verify it targets the four problems and preserves history ordering. |
+| IM-46 | 4 | Repair `policy`. Verify the reference and date findings clear and the agent and tool findings still surface. |
+| IM-46 | 5 | Repair `agent`. Verify the remaining history ordering gets a clean no-premium check. |
+| IM-46 | 6 | Select the original evaluation and inspect its recorded investigation. Compare the original and repaired heads and their evidence. |
+| IM-47 | 1 | Verify the inflated ready count and overwritten support draft findings. |
+| IM-47 | 2 | Verify the investigation covers the workload and follow-up owners. If separate groups are recorded, inspect each group's conclusion and source. |
+| IM-47 | 3 | Repair `workload`. Verify the workload finding clears and the draft retry finding remains. |
+| IM-47 | 4 | Repair `followup`. Verify the history-only head skips premium. |
+| IM-47 | 5 | Reopen the original investigation and verify its sources and findings are still tied to the original head. |
+| IM-48 | 1 | Verify a check-in prescribed after the limit is cited in the registered skill file and connected to the follow-up context. |
+| IM-48 | 2 | Inspect the investigation and the cited playbook passage. Check the file path and revision. Close without merging. |
 
 ## Product checks
 
@@ -66,6 +85,8 @@ Use a fresh IMPLEMENTATION_DESK_DATA_DIR for independent runs. Northline Logisti
 Check draft transitions as a team member. An analyst result saves a readiness draft. A ready brief must be approved before the handoff becomes available. Resolve Northline's advisory issue after saving a draft to advance its revision. The app requires a fresh brief before approving the old draft. To distinguish brief identity from revision, approve a second ready brief without modifying checkpoints and then try to approve the handoff from the first brief.
 
 Greyhaven Supply starts with a current approved handoff and an open advisory issue. Its customer portal window runs from December 22 through 24, 2026. Record a receipt on either endpoint. An exact retry returns the first receipt, and a changed reference is rejected. Crestline Studio has an existing email receipt. Sable Renewables has pending and superseded evidence and an unresolved import blocker.
+
+Use Crestline's receipt to verify the internal support follow-up workflow. A follow-up draft uses the exact receipt reference and a check-in between the delivery date and fourteen days later. A repeated save preserves the first draft. The delivery and its prior review remain separately visible.
 
 Resolve and reopen Greyhaven's advisory issue to exercise revision invalidation even when the checklist remains ready. For the same-revision case, approve a replacement brief and retry the original handoff. For the stale-form case, approve a new handoff, then submit the old form. The rejection belongs on the server, including when the browser's date controls would prevent the request. Each product check can use fresh local workspace state.
 

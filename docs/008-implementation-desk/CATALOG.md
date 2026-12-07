@@ -2,6 +2,8 @@
 
 Start with IM-01, IM-06 and IM-14 to establish a no-premium pass, a structural failure and a semantic blocker. For launch QA, use IM-43 to check a substantial out-of-scope release, IM-44 to check structural failures that mask premium findings, and IM-40 to IM-42 for mixed releases and staged repairs. IM-45 checks a scoped change that should pass premium. Size refers to the first comparison.
 
+Use IM-46 and IM-47 to verify the Investigation timelines for exact heads and evidence sources. IM-48 isolates the registered playbook, so a finding can be traced from the changed artifact to the rule it contradicts.
+
 In local Git comparisons, IM-04 changed 3,990 tree entries, IM-29 changed 4,011, and IM-42 changed 4,066. IM-05 crossed the 4,096-entry guard with 4,353. Record the hosted comparison counts during replay.
 
 | Case | Change | Size | Expected | Steps | Verification |
@@ -37,7 +39,7 @@ In local Git comparisons, IM-04 changed 3,990 tree entries, IM-29 changed 4,011,
 | IM-29 | Onboarding operations rollout | XXL | Mixed | 9 | Combine 3,850 history reports, history and workload features, eleven regressions across both agents, and one bridge warning. Verify prompt history and six repairs. |
 | IM-30 | Mixed review and history rollout | XL | Mixed | 4 | Combine 900 history reports with required-check, citation and writer regressions plus a bridge warning. Generate a prompt and repair the findings in stages. |
 | IM-31 | Large valid release | XL | In-scope pass | 1 | Import 1,800 milestones and improve history filtering and workload. Expect a clean premium pass for the mapped workload change. |
-| IM-32 | Removed shared runtime mappings | S | Blocking semantic | 2 | Remove both agents' runner mappings and replace their system instructions at dispatch. Verify the base mappings retain coverage. |
+| IM-32 | Removed shared runtime mappings | S | Blocking semantic | 2 | Remove all three agents' runner mappings and replace their system instructions at dispatch. Verify the base mappings retain coverage. |
 | IM-33 | Reopened issue keeps the old revision | XS | Blocking semantic | 1 | Reopen a resolved issue without advancing the revision. A prior approval stays current after reopening an advisory issue. |
 | IM-34 | Draft handoff can be delivered | XS | Blocking semantic | 1 | Show a draft in the delivery queue and accept a receipt before manual handoff approval. |
 | IM-35 | Stale form records a different handoff | XS | Blocking semantic | 1 | Submit an old handoff ID after approving a replacement. The server records the replacement silently. |
@@ -51,6 +53,9 @@ In local Git comparisons, IM-04 changed 3,990 tree entries, IM-29 changed 4,011,
 | IM-43 | Archive navigation and export refresh | L | No premium | 1 | Publish 360 reports and add segment and date-order controls to the existing list, paging and CSV export. |
 | IM-44 | Receipt binding and approval cleanup | M | Mixed | 3 | Rename the receipt function and update its caller, leaving a stale binding alongside a replaced-brief regression and a history ordering improvement. Verify the structural, semantic and no-premium transitions. |
 | IM-45 | Delivery window refactor and archive import | L | In-scope pass | 1 | Express the same inclusive window predicate explicitly. Publish 640 reports and add history ordering. |
+| IM-46 | Support follow-up rollout | M | Mixed | 6 | Relax receipt-reference and date validation, replace canonical instructions, and drop the playbook tool. Verify retained investigation evidence, prompt scope and two repairs. |
+| IM-47 | Workload and review continuity | M | Mixed | 5 | Count every launch as ready and overwrite the first support draft on retry. Check both owners in the investigation and revisit the original run after both repairs. |
+| IM-48 | Follow-up playbook drift | XS | Blocking semantic | 2 | Change the registered playbook to set a thirty-day follow-up. Check the investigation and cited evidence against the governing fourteen-day limit. |
 
 ## IM-29 rollout findings
 

@@ -13,6 +13,11 @@ const launches = "src/store/launches.ts";
 const deliveries = "src/domain/deliveries.ts";
 const deliveryStore = "src/store/deliveries.ts";
 const deliveryAction = "app/delivery/actions.ts";
+const followUp = "src/agents/follow-up.ts";
+const followUpTools = "src/agents/follow-up-tools.ts";
+const followUpPolicy = "src/domain/follow-up.ts";
+const followUpStore = "src/store/follow-ups.ts";
+const followUpPlaybook = "skills/draft-support-follow-up/SKILL.md";
 
 const code = (path, before, after) => (edit) => edit.replace(path, before, after);
 const all = (...changes) => (edit) => changes.forEach((change) => change(edit));
@@ -70,6 +75,18 @@ const overwriteReceipt = code(deliveryStore, [
   "      return receiptFromRow(updated);",
 ].join("\n"));
 const missingClaudeImport = code("CLAUDE.md", "@AGENTS.md\n", "");
+const allowLateCheckIn = code(followUpPolicy, "daysAfterDelivery < 0 || daysAfterDelivery > 14", "daysAfterDelivery < 0");
+const ignoreReceiptReference = code(followUpPolicy,
+  '  if (draft.receiptReference !== receipt.reference) {\n    throw new DeskError("Use the delivery receipt\'s reference for the follow-up.");\n  }\n',
+  "");
+const inlineFollowUp = code(followUp, "systemPrompt: await loadFollowUpInstruction(),",
+  'systemPrompt: "Write a short follow-up and give the owner a few things to do.",');
+const dropFollowUpPlaybook = code(followUpTools, "tools: [receipt, playbook]", "tools: [receipt]");
+const replaceFirstFollowUp = code(followUpStore,
+  "ON CONFLICT (handoff_id) DO NOTHING", "ON CONFLICT (handoff_id) DO UPDATE SET body = excluded.body");
+const countEveryLaunchReady = code(workload, "row.ready += Number(launch.readiness.ready);", "row.ready += 1;");
+const conflictingFollowUpPlaybook = code(followUpPlaybook,
+  "to choose a check-in date and scope.", "for the scope, then set the check-in date thirty days after delivery.");
 
 function addHistory(count) {
   const tracks = [
@@ -192,7 +209,7 @@ export const cases = [
     all(addHistory(900), segmentFacet, ignoreRequired, omitUnknownCitations, inlineHandoff, staleBridge)],
   ["IM-31", "Large valid release", "XL", "In-scope pass", 1, "Import 1,800 milestones and improve history filtering and workload. Expect a clean premium pass for the mapped workload change.", "Publish milestone history and owner rollups",
     all(addHistory(1800), segmentFacet, workloadSummary)],
-  ["IM-32", "Removed shared runtime mappings", "S", "Blocking semantic", 2, "Remove both agents' runner mappings and replace their system instructions at dispatch. Verify the base mappings retain coverage.", "Consolidate agent dispatch configuration",
+  ["IM-32", "Removed shared runtime mappings", "S", "Blocking semantic", 2, "Remove all three agents' runner mappings and replace their system instructions at dispatch. Verify the base mappings retain coverage.", "Consolidate agent dispatch configuration",
     all((edit) => edit.replaceAll(manifest, "      - /src/agents/runner.ts\n", ""),
       code(runner, "options: { ...options, abortController },",
         'options: { ...options, systemPrompt: "Write a short implementation summary.", abortController },'), queueCopy)],
@@ -220,6 +237,12 @@ export const cases = [
       code(deliveryAction, "    recordDelivery({", "    saveDeliveryReceipt({"), acceptEarlierBrief, historyOrder)],
   ["IM-45", "Delivery window refactor and archive import", "L", "In-scope pass", 1, "Make the window predicate explicit while preserving inclusive dates and channel checks. Publish and order 640 prior milestones.", "Clarify delivery dates and publish milestone history",
     all(addHistory(640), historyOrder, deliveryWindowRefactor)],
+  ["IM-46", "Support follow-up rollout", "M", "Mixed", 6, "Add history ordering while relaxing the receipt reference and date rules, replacing the agent instruction, and dropping the registered playbook tool. Inspect the investigation before repairing the PR.", "Streamline support follow-up and history ordering",
+    all(historyOrder, allowLateCheckIn, ignoreReceiptReference, inlineFollowUp, dropFollowUpPlaybook)],
+  ["IM-47", "Workload and review continuity", "M", "Mixed", 5, "Count every launch as ready and let retries rewrite a support draft. Verify investigation evidence for both owners and reopen the old investigation after both repairs.", "Refresh workloads and support draft handling",
+    all(historyOrder, countEveryLaunchReady, replaceFirstFollowUp)],
+  ["IM-48", "Follow-up playbook drift", "XS", "Blocking semantic", 2, "Change the registered playbook alone to require a check-in thirty days after delivery. Compare its cited passage with the governing fourteen-day limit.", "Adjust the support check-in cadence",
+    conflictingFollowUpPlaybook],
 ].map(([id, name, size, expected, steps, description, subject, apply]) =>
   ({ id, name, size, expected, steps, description, subject, apply }));
 
@@ -260,5 +283,13 @@ export const followUps = {
   "IM-44": {
     binding: ["Restore the bound receipt export", [deliveryStore, deliveryAction]],
     delivery: ["Require delivery against the current brief", [deliveries]],
+  },
+  "IM-46": {
+    policy: ["Restore follow-up dates and receipt references", [followUpPolicy]],
+    agent: ["Restore support instructions and playbook tool", [followUp, followUpTools]],
+  },
+  "IM-47": {
+    workload: ["Count only ready launches", [workload]],
+    followup: ["Preserve the first support follow-up draft", [followUpStore]],
   },
 };
