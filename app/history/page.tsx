@@ -20,6 +20,12 @@ export default async function History({ searchParams }: { searchParams: Promise<
       <label>Track <select name="track" defaultValue={filters.track}><option value="">All tracks</option>
         {[...new Set(reports.map(({ track }) => track))].sort().map((track) => <option key={track}>{track}</option>)}
       </select></label>
+      <label>Segment <select name="segment" defaultValue={filters.segment}><option value="">All segments</option>
+        {[...new Set(reports.map(({ segment }) => segment))].sort().map((segment) => <option key={segment}>{segment}</option>)}
+      </select></label>
+      <label>Order <select name="order" defaultValue={filters.order}>
+        <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+      </select></label>
       <button className="quiet">Filter</button>
       <Link className="action-link" href={historyHref("/history/export", filters)}>Download CSV</Link>
     </form>

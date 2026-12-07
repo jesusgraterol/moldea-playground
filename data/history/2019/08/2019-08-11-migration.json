@@ -1,0 +1,9 @@
+{
+  "slug": "2019-08-11-migration",
+  "date": "2019-08-11",
+  "customer": "Signalpath Studio",
+  "segment": "Enterprise",
+  "track": "Migration",
+  "title": "Import reconciliation complete",
+  "summary": "The rollout team matched the imported records against the customer's export and accepted the reconciliation."
+}

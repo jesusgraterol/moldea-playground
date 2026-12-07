@@ -1,2 +1,1 @@
 # Implementation Desk
-@AGENTS.md
