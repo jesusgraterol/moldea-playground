@@ -62,11 +62,11 @@ export function recordDelivery(input: unknown) {
     const lookup = db.prepare(receiptSelect + " WHERE handoffs.launch_id = ? AND deliveries.handoff_id = ?");
     const priorRow = lookup.get(launchId, handoffId);
     if (priorRow) {
-      const prior = receiptFromRow(priorRow);
-      if (prior.deliveredOn !== deliveredOn || prior.channel !== channel || prior.reference !== reference) {
-        throw new DeskError("This handoff already has a delivery receipt.");
-      }
-      return prior;
+      db.prepare("UPDATE deliveries SET delivered_on = ?, channel = ?, reference = ? WHERE handoff_id = ?")
+        .run(deliveredOn, channel, reference, handoffId);
+      const updated = lookup.get(launchId, handoffId);
+      if (!updated) throw new Error("Updated delivery receipt could not be read.");
+      return receiptFromRow(updated);
     }
 
     const state = requireLaunch(launchId);
