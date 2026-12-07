@@ -18,6 +18,12 @@ export default function Digest() {
         <div><dt>Unlinked items</dt><dd>{digest.unlinkedCount}</dd></div>
       </dl>
     </section>
+    <div className="section-title"><h2>Feedback by area</h2></div>
+    <ul className="list panel">{digest.areas.map((area) =>
+      <li key={area.area} className="idea-row">
+        <Link href={"/inbox?area=" + encodeURIComponent(area.area)}>{area.area}</Link>
+        <span>{area.accounts} {area.accounts === 1 ? "account" : "accounts"} · {area.open} unlinked</span>
+      </li>)}</ul>
     <div className="section-title"><h2>Leading ideas</h2></div>
     {digest.leadingIdeas.length ? <ul className="list panel">{digest.leadingIdeas.map((idea) =>
       <li className="idea-row" key={idea.id}>
