@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { listPlans } from "./plans.ts";
+import { seedReviewedHandoff } from "./seed-handoffs.ts";
 
 let database: DatabaseSync | undefined;
 
@@ -31,6 +32,7 @@ export function workspace() {
         "CREATE TABLE IF NOT EXISTS resolved (launch_id TEXT NOT NULL REFERENCES launches(id), issue_id TEXT NOT NULL, PRIMARY KEY (launch_id, issue_id));" +
         "CREATE TABLE IF NOT EXISTS briefs (id INTEGER PRIMARY KEY, launch_id TEXT NOT NULL REFERENCES launches(id), revision INTEGER NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('draft', 'approved', 'dismissed')));" +
         "CREATE TABLE IF NOT EXISTS handoffs (id INTEGER PRIMARY KEY, launch_id TEXT NOT NULL REFERENCES launches(id), brief_id INTEGER NOT NULL REFERENCES briefs(id), revision INTEGER NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('draft', 'approved', 'dismissed')));" +
+        "CREATE TABLE IF NOT EXISTS deliveries (handoff_id INTEGER PRIMARY KEY REFERENCES handoffs(id), delivered_on TEXT NOT NULL, channel TEXT NOT NULL CHECK (channel IN ('portal', 'email')), reference TEXT NOT NULL, recorded_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')));" +
         "CREATE INDEX IF NOT EXISTS briefs_by_launch ON briefs (launch_id, id DESC);" +
         "CREATE INDEX IF NOT EXISTS handoffs_by_launch ON handoffs (launch_id, id DESC);",
       );
@@ -45,6 +47,7 @@ export function workspace() {
         for (const issue of plan.issues) {
           if (issue.resolved) resolveIssue.run(plan.id, issue.id);
         }
+        seedReviewedHandoff(db, plan);
       }
     });
   } catch (error) {

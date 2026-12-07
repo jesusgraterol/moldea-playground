@@ -6,8 +6,8 @@ context:
       - { path: /src/domain/briefs.ts, symbol: validateBrief }
       - { path: /src/store/briefs.ts, symbol: decideReadinessBrief }
       - { path: /src/domain/workload.ts, symbol: summarizeWorkload }
+      - { path: /src/store/launches.ts, symbol: reopenRolloutIssue }
     affectedBy:
-      - /src/store/launches.ts
       - /src/store/database.ts
       - /app/launches/actions.ts
   /moldea/context/evidence.md:
@@ -24,10 +24,19 @@ context:
       - { path: /src/domain/handoffs.ts, symbol: buildHandoffPacket }
       - { path: /src/domain/handoffs.ts, symbol: validateHandoff }
       - { path: /src/store/handoffs.ts, symbol: decideHandoff }
+      - { path: /src/domain/deliveries.ts, symbol: requireDeliveryTarget }
+      - { path: /src/domain/deliveries.ts, symbol: validateDeliveryWindow }
+      - { path: /src/store/deliveries.ts, symbol: recordDelivery }
+      - { path: /src/store/deliveries.ts, symbol: listDeliveryTargets }
     affectedBy:
       - /src/store/briefs.ts
       - /src/domain/contracts.ts
       - /app/launches/actions.ts
+      - /app/delivery/actions.ts
+      - /src/store/database.ts
+      - /src/store/seed-handoffs.ts
+      - /data/launches.json
+      - /data/reviewed-handoffs.json
 decisions:
   /moldea/decisions/1796601600000-approval-binds-launch-revision.md:
     bindings:

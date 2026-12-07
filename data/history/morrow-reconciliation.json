@@ -1,0 +1,9 @@
+{
+  "slug": "morrow-reconciliation",
+  "date": "2026-10-16",
+  "customer": "Morrow Instruments",
+  "segment": "Enterprise",
+  "track": "Migration",
+  "title": "Quarter-end open invoices reconciled",
+  "summary": "The cutover team validated unpaid balances and documented the two items deferred to the next import."
+}

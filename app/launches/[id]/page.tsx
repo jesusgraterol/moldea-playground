@@ -6,7 +6,7 @@ import { verifiedEvidence } from "../../../src/domain/evidence.ts";
 import { currentBrief } from "../../../src/store/briefs.ts";
 import { currentHandoff } from "../../../src/store/handoffs.ts";
 import { Submit } from "../../ui/submit.tsx";
-import { decideBriefAction, decideHandoffAction, draftHandoffAction, draftReadinessAction, resolveIssueAction, verifyAction } from "../actions.ts";
+import { decideBriefAction, decideHandoffAction, draftHandoffAction, draftReadinessAction, reopenIssueAction, resolveIssueAction, verifyAction } from "../actions.ts";
 
 export const dynamic = "force-dynamic";
 
@@ -56,9 +56,9 @@ export default async function Launch({ params, searchParams }: {
         </section>
         <section className="panel"><h2>Rollout issues</h2><ul className="rows">{plan.issues.map((issue) => <li key={issue.id} className="check">
           <div><strong>{issue.title}</strong><p>{state.resolved.has(issue.id) ? "Resolved" : issue.severity === "blocking" ? "Blocking" : "Advisory"} · {issue.owner}</p></div>
-          {!state.resolved.has(issue.id) && <form action={resolveIssueAction}>
+          <form action={state.resolved.has(issue.id) ? reopenIssueAction : resolveIssueAction}>
             <input type="hidden" name="launchId" value={id} /><input type="hidden" name="issueId" value={issue.id} />
-            <Submit quiet>Mark resolved</Submit></form>}
+            <Submit quiet>{state.resolved.has(issue.id) ? "Reopen" : "Mark resolved"}</Submit></form>
         </li>)}</ul></section>
         <section className="panel"><h2>Evidence register</h2><ul className="rows">{plan.evidence.map((item) => <li key={item.id}>
           <strong>{item.title}</strong> <span className="pill">{item.status}</span><p>{item.summary}</p>
@@ -84,6 +84,8 @@ export default async function Launch({ params, searchParams }: {
             <div className="eyeline">{handoff.revision === revision && handoff.briefId === brief?.id ? handoff.status : "Outdated"}</div>
             <h3>{handoff.body.subject}</h3><p>{handoff.body.introduction}</p>
             <ul>{handoff.body.updates.map((update) => <li key={update.milestoneId}>{update.text}</li>)}</ul><p>{handoff.body.followUp}</p>
+            {handoff.status === "approved" && canDraftHandoff && handoff.briefId === brief.id && handoff.revision === revision &&
+              <p><Link href="/delivery">View customer delivery queue</Link></p>}
             {handoff.status === "draft" && <form action={decideHandoffAction} className="filters">
               <input type="hidden" name="launchId" value={id} /><input type="hidden" name="id" value={handoff.id} />
               {canDraftHandoff && handoff.briefId === brief.id && <Submit name="decision" value="approved">Approve handoff</Submit>}

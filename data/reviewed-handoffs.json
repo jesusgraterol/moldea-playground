@@ -1,0 +1,38 @@
+[
+  {
+    "launchId": "greyhaven",
+    "brief": {
+      "recommendation": "ready",
+      "summary": "Regional intake routing is verified and the support roster is signed.",
+      "observations": [{ "text": "All three parts desks accepted the routing exceptions.", "evidenceIds": ["greyhaven-routing"] }],
+      "nextSteps": [{ "text": "Share the agreed escalation contacts with regional leads.", "evidenceIds": ["greyhaven-support"] }]
+    },
+    "handoff": {
+      "subject": "Greyhaven regional intake rollout",
+      "introduction": "Your regional parts desks can start using the supplier intake workspace.",
+      "updates": [{ "milestoneId": "greyhaven-handoff", "text": "Routing and escalation contacts are in place for all three regions." }],
+      "followUp": "Please use the agreed escalation path for issues in the first week."
+    }
+  },
+  {
+    "launchId": "crestline",
+    "brief": {
+      "recommendation": "ready",
+      "summary": "Open client briefs reconciled and the production team completed training.",
+      "observations": [{ "text": "The coordinator signed off on the imported briefs.", "evidenceIds": ["crestline-import"] }],
+      "nextSteps": [{ "text": "Share the support contacts with production coordinators.", "evidenceIds": ["crestline-training"] }]
+    },
+    "handoff": {
+      "subject": "Crestline client intake handover",
+      "introduction": "The production team has accepted the updated intake workspace.",
+      "updates": [{ "milestoneId": "crestline-transition", "text": "Production coordinators can open and route client briefs in the new workspace." }],
+      "followUp": "Route follow-up questions through your production coordination lead."
+    },
+    "receipt": {
+      "deliveredOn": "2026-12-04",
+      "channel": "email",
+      "reference": "CS-2161",
+      "recordedAt": "2026-12-04T17:23:00.000Z"
+    }
+  }
+]

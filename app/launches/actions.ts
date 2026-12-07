@@ -9,7 +9,7 @@ import { draftReadiness } from "../../src/agents/readiness.ts";
 import { draftHandoff } from "../../src/agents/handoff.ts";
 import { decideReadinessBrief } from "../../src/store/briefs.ts";
 import { decideHandoff } from "../../src/store/handoffs.ts";
-import { resolveRolloutIssue, verifyCheckpoint } from "../../src/store/launches.ts";
+import { reopenRolloutIssue, resolveRolloutIssue, verifyCheckpoint } from "../../src/store/launches.ts";
 
 const identifier = z.string().min(1).max(80);
 const decision = z.enum(["approved", "dismissed"]);
@@ -27,6 +27,7 @@ async function apply(form: FormData, operation: (id: string) => Promise<unknown>
   }
   revalidatePath("/");
   revalidatePath("/workload");
+  revalidatePath("/delivery");
   revalidatePath(route);
   redirect(route + "?" + new URLSearchParams({ notice }).toString());
 }
@@ -36,6 +37,9 @@ export async function verifyAction(form: FormData) {
 }
 export async function resolveIssueAction(form: FormData) {
   await apply(form, (id) => resolveRolloutIssue(id, identifier.parse(form.get("issueId"))));
+}
+export async function reopenIssueAction(form: FormData) {
+  await apply(form, (id) => reopenRolloutIssue(id, identifier.parse(form.get("issueId"))));
 }
 export async function draftReadinessAction(form: FormData) {
   await apply(form, (launchId) => draftReadiness({ launchId }));

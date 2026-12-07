@@ -12,7 +12,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <a className="skip" href="#content">Skip to content</a>
     <header className="topbar"><div className="shell topbar-inner">
       <Link href="/" className="brand"><span aria-hidden="true">ID</span>Implementation Desk</Link>
-      <nav aria-label="Workspace"><Link href="/">Launch queue</Link><Link href="/workload">Workload</Link><Link href="/history">History</Link></nav>
+      <nav aria-label="Workspace"><Link href="/">Launch queue</Link><Link href="/workload">Workload</Link><Link href="/delivery">Delivery</Link><Link href="/history">History</Link></nav>
     </div></header>
     <main className="shell content" id="content">{children}</main>
   </body></html>;

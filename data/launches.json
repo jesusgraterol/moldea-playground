@@ -6,6 +6,11 @@
     "segment": "Enterprise",
     "stage": "Pilot",
     "targetDate": "2026-12-16",
+    "delivery": {
+      "opensOn": "2026-12-16",
+      "closesOn": "2026-12-18",
+      "channel": "portal"
+    },
     "goal": "Move the network operations team onto the new shipment exception workspace.",
     "checkpoints": [
       {
@@ -118,6 +123,11 @@
     "segment": "Growth",
     "stage": "Configuration",
     "targetDate": "2026-12-18",
+    "delivery": {
+      "opensOn": "2026-12-18",
+      "closesOn": "2026-12-21",
+      "channel": "email"
+    },
     "goal": "Launch the executive reporting workspace for the finance and analytics leads.",
     "checkpoints": [
       {
@@ -230,6 +240,11 @@
     "segment": "Enterprise",
     "stage": "Discovery",
     "targetDate": "2027-01-07",
+    "delivery": {
+      "opensOn": "2027-01-07",
+      "closesOn": "2027-01-12",
+      "channel": "email"
+    },
     "goal": "Coordinate the scheduling team\u2019s phased rollout of the appointment workspace.",
     "checkpoints": [
       {
@@ -342,6 +357,11 @@
     "segment": "Growth",
     "stage": "Launch",
     "targetDate": "2026-12-09",
+    "delivery": {
+      "opensOn": "2026-12-09",
+      "closesOn": "2026-12-10",
+      "channel": "portal"
+    },
     "goal": "Hand the verified inventory onboarding workflow over to regional site managers.",
     "checkpoints": [
       {
@@ -454,6 +474,11 @@
     "segment": "Enterprise",
     "stage": "Pilot",
     "targetDate": "2026-12-21",
+    "delivery": {
+      "opensOn": "2026-12-21",
+      "closesOn": "2026-12-23",
+      "channel": "portal"
+    },
     "goal": "Move two dispatch centers onto the customer account workspace.",
     "checkpoints": [
       {
@@ -483,15 +508,6 @@
         "kind": "operations",
         "required": true,
         "evidenceId": "mariner-operations"
-      }
-    ],
-    "issues": [
-      {
-        "id": "release-window",
-        "title": "Customer change window is still frozen",
-        "owner": "Mara Chen",
-        "severity": "blocking",
-        "resolved": false
       }
     ],
     "evidence": [
@@ -524,12 +540,250 @@
         "summary": "The implementation and support owners both accepted the coverage roster."
       }
     ],
+    "issues": [
+      {
+        "id": "release-window",
+        "title": "Customer change window is still frozen",
+        "owner": "Mara Chen",
+        "severity": "blocking",
+        "resolved": false
+      }
+    ],
     "milestones": [
       {
         "id": "mariner-pilot",
         "title": "Dispatch pilot completed",
         "published": true,
         "summary": "The two pilot dispatch centers completed account routing checks."
+      }
+    ]
+  },
+  {
+    "id": "greyhaven",
+    "customer": "Greyhaven Supply",
+    "owner": "Nadia Park",
+    "segment": "Enterprise",
+    "stage": "Launch",
+    "targetDate": "2026-12-22",
+    "delivery": {
+      "opensOn": "2026-12-22",
+      "closesOn": "2026-12-24",
+      "channel": "portal"
+    },
+    "goal": "Put three regional parts desks onto the shared supplier intake workspace.",
+    "checkpoints": [
+      {
+        "id": "routing",
+        "kind": "configuration",
+        "title": "Regional intake routing accepted",
+        "required": true,
+        "evidenceId": "greyhaven-routing"
+      },
+      {
+        "id": "support",
+        "kind": "operations",
+        "title": "Parts desk escalation acknowledged",
+        "required": true,
+        "evidenceId": "greyhaven-support"
+      },
+      {
+        "id": "tail",
+        "kind": "training",
+        "title": "Schedule night-shift office hours",
+        "required": false,
+        "evidenceId": null
+      }
+    ],
+    "evidence": [
+      {
+        "id": "greyhaven-routing",
+        "kind": "configuration",
+        "title": "Regional intake routing accepted",
+        "status": "verified",
+        "summary": "All three regional leads signed off on supplier routing and ownership exceptions."
+      },
+      {
+        "id": "greyhaven-support",
+        "kind": "operations",
+        "title": "Parts desk escalation acknowledged",
+        "status": "verified",
+        "summary": "The operations sponsor approved the escalation contacts and the coverage roster."
+      },
+      {
+        "id": "greyhaven-notes",
+        "kind": "training",
+        "title": "Night-shift walkthrough notes",
+        "status": "pending",
+        "summary": "A shift supervisor submitted notes for a follow-up training session."
+      }
+    ],
+    "issues": [
+      {
+        "id": "regional-escalation",
+        "title": "Regional desk escalation path needs a named owner",
+        "owner": "Nadia Park",
+        "severity": "blocking",
+        "resolved": true
+      },
+      {
+        "id": "late-shift",
+        "title": "Night-shift follow-up training",
+        "owner": "Nadia Park",
+        "severity": "advisory",
+        "resolved": false
+      }
+    ],
+    "milestones": [
+      {
+        "id": "greyhaven-handoff",
+        "title": "Regional intake ready for handoff",
+        "published": true,
+        "summary": "The regional leads approved intake routing and the support transition."
+      },
+      {
+        "id": "greyhaven-next",
+        "title": "Supplier expansion proposal",
+        "published": false,
+        "summary": "The proposal for a second supplier group is still under internal review."
+      }
+    ]
+  },
+  {
+    "id": "crestline",
+    "customer": "Crestline Studio",
+    "owner": "Inez Patel",
+    "segment": "Growth",
+    "stage": "Launch",
+    "targetDate": "2026-12-04",
+    "delivery": {
+      "opensOn": "2026-12-04",
+      "closesOn": "2026-12-08",
+      "channel": "email"
+    },
+    "goal": "Transfer the client intake workspace to the production coordination team.",
+    "checkpoints": [
+      {
+        "id": "migration",
+        "kind": "migration",
+        "title": "Open client briefs reconciled",
+        "required": true,
+        "evidenceId": "crestline-import"
+      },
+      {
+        "id": "training",
+        "kind": "training",
+        "title": "Production coordinators trained",
+        "required": true,
+        "evidenceId": "crestline-training"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "crestline-import",
+        "kind": "migration",
+        "title": "Open client briefs reconciled",
+        "status": "verified",
+        "summary": "All open briefs matched the source export and the coordinator confirmed the exception list."
+      },
+      {
+        "id": "crestline-training",
+        "kind": "training",
+        "title": "Production coordinators trained",
+        "status": "verified",
+        "summary": "The launch coordinator signed the walkthrough attendance and follow-up notes."
+      }
+    ],
+    "issues": [],
+    "milestones": [
+      {
+        "id": "crestline-transition",
+        "title": "Production team accepted intake",
+        "published": true,
+        "summary": "Coordinators accepted the intake workspace and the support contact list."
+      }
+    ]
+  },
+  {
+    "id": "sable",
+    "customer": "Sable Renewables",
+    "owner": "Jonah Lin",
+    "segment": "Enterprise",
+    "stage": "Configuration",
+    "targetDate": "2027-01-13",
+    "delivery": {
+      "opensOn": "2027-01-13",
+      "closesOn": "2027-01-15",
+      "channel": "portal"
+    },
+    "goal": "Consolidate maintenance requests for the field operations and dispatch teams.",
+    "checkpoints": [
+      {
+        "id": "routing",
+        "kind": "configuration",
+        "title": "Dispatch routing approved",
+        "required": true,
+        "evidenceId": "sable-routing"
+      },
+      {
+        "id": "import",
+        "kind": "migration",
+        "title": "Maintenance backlog reconciled",
+        "required": true,
+        "evidenceId": null
+      },
+      {
+        "id": "training",
+        "kind": "training",
+        "title": "Field dispatch leads trained",
+        "required": true,
+        "evidenceId": null
+      }
+    ],
+    "evidence": [
+      {
+        "id": "sable-routing",
+        "kind": "configuration",
+        "title": "Dispatch routing approved",
+        "status": "verified",
+        "summary": "The operations lead accepted the priority and region routing in the rollout workbook."
+      },
+      {
+        "id": "sable-import-revised",
+        "kind": "migration",
+        "title": "Revised backlog reconciliation",
+        "status": "pending",
+        "summary": "Duplicate maintenance orders need review before the import can be accepted."
+      },
+      {
+        "id": "sable-import-old",
+        "kind": "migration",
+        "title": "Initial backlog reconciliation",
+        "status": "superseded",
+        "summary": "An export used old depot responsibility codes and was replaced."
+      },
+      {
+        "id": "sable-training",
+        "kind": "training",
+        "title": "Dispatch training attendance",
+        "status": "verified",
+        "summary": "Both field dispatch groups completed the incident and escalation scenarios."
+      }
+    ],
+    "issues": [
+      {
+        "id": "import-duplicates",
+        "title": "Duplicate work orders in reconciliation packet",
+        "owner": "Jonah Lin",
+        "severity": "blocking",
+        "resolved": false
+      }
+    ],
+    "milestones": [
+      {
+        "id": "sable-routing-ready",
+        "title": "Dispatch routing configured",
+        "published": true,
+        "summary": "The customer accepted the regional routing workbook for the first rollout cohort."
       }
     ]
   }

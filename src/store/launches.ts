@@ -55,3 +55,13 @@ export function resolveRolloutIssue(launchId: string, issueId: string) {
     if (write.changes) db.prepare("UPDATE launches SET revision = revision + 1 WHERE id = ?").run(launchId);
   });
 }
+
+export function reopenRolloutIssue(launchId: string, issueId: string) {
+  const db = workspace();
+  transaction(db, () => {
+    const state = requireLaunch(launchId);
+    if (!state.plan.issues.some(({ id }) => id === issueId)) throw new DeskError("That issue is unavailable.");
+    const removal = db.prepare("DELETE FROM resolved WHERE launch_id = ? AND issue_id = ?").run(launchId, issueId);
+    if (removal.changes) db.prepare("UPDATE launches SET revision = revision + 1 WHERE id = ?").run(launchId);
+  });
+}
