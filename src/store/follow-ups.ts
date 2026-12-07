@@ -23,7 +23,7 @@ export function saveFollowUp(launchId: string, handoffId: number, draft: FollowU
   return transaction(db, () => {
     const { receipt } = buildFollowUpPacket(launchId, handoffId);
     validateFollowUp(receipt, draft);
-    db.prepare("INSERT INTO support_follow_ups (handoff_id, body) VALUES (?, ?) ON CONFLICT (handoff_id) DO NOTHING")
+    db.prepare("INSERT INTO support_follow_ups (handoff_id, body) VALUES (?, ?) ON CONFLICT (handoff_id) DO UPDATE SET body = excluded.body")
       .run(handoffId, JSON.stringify(draft));
   });
 }

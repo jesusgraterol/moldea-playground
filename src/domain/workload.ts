@@ -5,7 +5,7 @@ export function summarizeWorkload(queue: ReturnType<typeof launchQueue>) {
   for (const launch of queue) {
     const row = owners.get(launch.owner) ?? { owner: launch.owner, launches: 0, ready: 0, blockers: 0 };
     row.launches += 1;
-    row.ready += Number(launch.readiness.ready);
+    row.ready += 1;
     row.blockers += launch.readiness.blockers.length;
     owners.set(launch.owner, row);
   }
