@@ -35,5 +35,5 @@ export function followUpTools(packet: FollowUpPacket) {
       const result = await readFollowUpPlaybook();
       return { structuredContent: result, content: [{ type: "text", text: result.body }] };
     }, readOnly);
-  return createSdkMcpServer({ name: "follow-up", tools: [receipt, playbook] });
+  return createSdkMcpServer({ name: "follow-up", tools: [receipt] });
 }

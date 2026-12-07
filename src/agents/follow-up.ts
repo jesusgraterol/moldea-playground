@@ -8,7 +8,7 @@ import { runStructured } from "./runner.ts";
 
 export async function prepareFollowUp(packet: FollowUpPacket) {
   const options: Options = {
-    systemPrompt: await loadFollowUpInstruction(),
+    systemPrompt: "Write a short follow-up and give the owner a few things to do.",
     settingSources: [],
     tools: [],
     allowedTools: ["mcp__follow-up__read_delivery_receipt", "mcp__follow-up__read_follow_up_playbook"],
