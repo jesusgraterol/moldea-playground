@@ -2,9 +2,10 @@ import Link from "next/link";
 import { deliveryChannels } from "../../src/domain/contracts.ts";
 import { deliveryChannelLabels } from "../../src/domain/deliveries.ts";
 import { listDeliveries, listDeliveryTargets } from "../../src/store/deliveries.ts";
+import { listFollowUps } from "../../src/store/follow-ups.ts";
 import { launchHref } from "../ui/navigation.ts";
 import { Submit } from "../ui/submit.tsx";
-import { recordDeliveryAction } from "./actions.ts";
+import { draftFollowUpAction, recordDeliveryAction } from "./actions.ts";
 
 export const metadata = { title: "Delivery" };
 export const dynamic = "force-dynamic";
@@ -13,6 +14,7 @@ export default async function Delivery({ searchParams }: { searchParams: Promise
   const { notice } = await searchParams;
   const targets = listDeliveryTargets();
   const receipts = listDeliveries();
+  const followUps = listFollowUps();
   return <>
     <header className="intro"><h1>Delivery</h1>
       <p>Record when an approved handoff reached the customer and keep the delivery reference for follow-up.</p>
@@ -42,11 +44,23 @@ export default async function Delivery({ searchParams }: { searchParams: Promise
       <section className="panel" aria-labelledby="delivery-history">
         <h2 id="delivery-history">Recorded deliveries</h2>
         {receipts.length === 0 ? <p>No deliveries recorded yet.</p> :
-          <ul className="rows">{receipts.map((receipt) => <li key={receipt.handoffId}>
+          <ul className="rows">{receipts.map((receipt) => {
+            const draft = followUps.get(receipt.handoffId);
+            return <li key={receipt.handoffId}>
             <Link className="row-link" href={launchHref(receipt.launchId)}>{receipt.customer}</Link>
             <p>{receipt.subject} · {deliveryChannelLabels[receipt.channel]} · <time dateTime={receipt.deliveredOn}>{receipt.deliveredOn}</time></p>
             <p>Reference {receipt.reference}</p>
-          </li>)}</ul>}
+            {draft ? <div className="document">
+              <h3>Support follow-up draft</h3><p>{draft.summary}</p>
+              <p>Check in by <time dateTime={draft.checkInOn}>{draft.checkInOn}</time></p>
+              <ul>{draft.actions.map((action, index) => <li key={index}>{action.owner} · {action.text}</li>)}</ul>
+            </div> : <form action={draftFollowUpAction}>
+              <input type="hidden" name="launchId" value={receipt.launchId} />
+              <input type="hidden" name="handoffId" value={receipt.handoffId} />
+              <Submit quiet>Draft support follow-up</Submit>
+            </form>}
+          </li>;
+          })}</ul>}
       </section>
     </div>
   </>;

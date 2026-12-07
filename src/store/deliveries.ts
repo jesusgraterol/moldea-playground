@@ -26,6 +26,11 @@ function receiptFromRow(row: Record<string, SQLOutputValue>) {
 const receiptSelect = "SELECT deliveries.*, handoffs.launch_id, handoffs.body FROM deliveries " +
   "JOIN handoffs ON handoffs.id = deliveries.handoff_id";
 
+export function findDelivery(launchId: string, handoffId: number) {
+  const row = workspace().prepare(receiptSelect + " WHERE handoffs.launch_id = ? AND deliveries.handoff_id = ?").get(launchId, handoffId);
+  return row ? receiptFromRow(row) : undefined;
+}
+
 export function listDeliveries() {
   return workspace().prepare(receiptSelect + " ORDER BY delivered_on DESC, handoff_id DESC").all()
     .map(receiptFromRow)

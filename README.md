@@ -11,7 +11,7 @@ Use Node.js 24.15 or later.
 
 Open http://localhost:3000. The workspace starts with eight customer implementations, their checkpoints, reviewed handoffs and rollout history. The SQLite database lives under var/ by default. Set IMPLEMENTATION_DESK_DATA_DIR to use a different directory.
 
-The launch queue, evidence register, reviews, delivery queue, and history export run locally. The two draft actions use the Claude Agent SDK and require a configured Claude session. The [customer handoff rules](moldea/context/handoff.md) describe review and delivery. Greyhaven Supply starts with a reviewed handoff awaiting a receipt, and Crestline Studio starts with a recorded delivery.
+The launch queue, evidence register, reviews, delivery queue, and history export run locally. The three draft actions use the Claude Agent SDK and require a configured Claude session. Greyhaven Supply starts with a reviewed handoff awaiting a receipt. Crestline Studio starts with a recorded delivery that can be used to draft a support follow-up. See [delivery rules](moldea/context/delivery.md) and [support follow-up rules](moldea/context/follow-up.md).
 
 Run npm run typecheck to check the TypeScript source and npm run build for the production build.
 

@@ -5,7 +5,6 @@ context:
       - { path: /src/domain/readiness.ts, symbol: assessReadiness }
       - { path: /src/domain/briefs.ts, symbol: validateBrief }
       - { path: /src/store/briefs.ts, symbol: decideReadinessBrief }
-      - { path: /src/domain/workload.ts, symbol: summarizeWorkload }
       - { path: /src/store/launches.ts, symbol: reopenRolloutIssue }
     affectedBy:
       - /src/store/database.ts
@@ -24,19 +23,40 @@ context:
       - { path: /src/domain/handoffs.ts, symbol: buildHandoffPacket }
       - { path: /src/domain/handoffs.ts, symbol: validateHandoff }
       - { path: /src/store/handoffs.ts, symbol: decideHandoff }
-      - { path: /src/domain/deliveries.ts, symbol: requireDeliveryTarget }
-      - { path: /src/domain/deliveries.ts, symbol: validateDeliveryWindow }
-      - { path: /src/store/deliveries.ts, symbol: recordDelivery }
-      - { path: /src/store/deliveries.ts, symbol: listDeliveryTargets }
     affectedBy:
       - /src/store/briefs.ts
       - /src/domain/contracts.ts
       - /app/launches/actions.ts
+  /moldea/context/delivery.md:
+    bindings:
+      - { path: /src/domain/deliveries.ts, symbol: requireDeliveryTarget }
+      - { path: /src/domain/deliveries.ts, symbol: validateDeliveryWindow }
+      - { path: /src/store/deliveries.ts, symbol: recordDelivery }
+      - { path: /src/store/deliveries.ts, symbol: listDeliveryTargets }
+      - { path: /src/store/deliveries.ts, symbol: findDelivery }
+    affectedBy:
+      - /src/store/briefs.ts
+      - /src/store/handoffs.ts
+      - /src/store/launches.ts
       - /app/delivery/actions.ts
       - /src/store/database.ts
       - /src/store/seed-handoffs.ts
       - /data/launches.json
       - /data/reviewed-handoffs.json
+  /moldea/context/workload.md:
+    bindings:
+      - { path: /src/domain/workload.ts, symbol: summarizeWorkload }
+    affectedBy:
+      - /src/domain/readiness.ts
+  /moldea/context/follow-up.md:
+    bindings:
+      - { path: /src/store/follow-ups.ts, symbol: buildFollowUpPacket }
+      - { path: /src/store/follow-ups.ts, symbol: saveFollowUp }
+      - { path: /src/domain/follow-up.ts, symbol: validateFollowUp }
+    affectedBy:
+      - /src/store/deliveries.ts
+      - /src/store/database.ts
+      - /app/delivery/actions.ts
 decisions:
   /moldea/decisions/1796601600000-approval-binds-launch-revision.md:
     bindings:
@@ -45,6 +65,20 @@ decisions:
       - { path: /src/store/handoffs.ts, symbol: saveHandoff }
     affectedBy:
       - /src/store/launches.ts
+      - /src/store/database.ts
+  /moldea/decisions/1796601600001-record-delivery-separately.md:
+    bindings:
+      - { path: /src/domain/deliveries.ts, symbol: requireDeliveryTarget }
+      - { path: /src/store/deliveries.ts, symbol: findDelivery }
+    affectedBy:
+      - /src/store/handoffs.ts
+      - /src/store/database.ts
+  /moldea/decisions/1796601600002-bind-support-to-receipt.md:
+    bindings:
+      - { path: /src/store/follow-ups.ts, symbol: saveFollowUp }
+    affectedBy:
+      - /src/store/deliveries.ts
+      - /src/agents/follow-up.ts
       - /src/store/database.ts
 agents:
   readiness-analyst:
@@ -95,3 +129,40 @@ agents:
       - /src/domain/handoffs.ts
       - /src/store/handoffs.ts
       - /app/launches/actions.ts
+  support-follow-up:
+    context:
+      - /moldea/context/follow-up.md
+    decisions:
+      - /moldea/decisions/1796601600002-bind-support-to-receipt.md
+    bindings:
+      runtimeAgent: { path: /src/agents/follow-up.ts, symbol: draftFollowUp }
+      instructionLoader: { path: /src/agents/instructions.ts, symbol: loadFollowUpInstruction }
+      inputSchema: { path: /src/domain/follow-up.ts, symbol: FollowUpRequestSchema }
+      outputSchema: { path: /src/domain/follow-up.ts, symbol: FollowUpDraftSchema }
+    tools:
+      read-delivery-receipt:
+        name: read_delivery_receipt
+        description: Read the selected handoff's recorded delivery.
+        implementation: { path: /src/agents/follow-up-tools.ts, symbol: readDeliveryReceipt }
+        registration: { path: /src/agents/follow-up-tools.ts, symbol: followUpTools }
+        inputSchema: { path: /src/agents/follow-up-tools.ts, symbol: ReceiptLookupSchema }
+        outputSchema: { path: /src/agents/follow-up-tools.ts, symbol: ReceiptDetailsSchema }
+      read-follow-up-playbook:
+        name: read_follow_up_playbook
+        description: Read the support follow-up drafting procedure.
+        implementation: { path: /src/agents/follow-up-tools.ts, symbol: readFollowUpPlaybook }
+        registration: { path: /src/agents/follow-up-tools.ts, symbol: followUpTools }
+        inputSchema: { path: /src/agents/follow-up-tools.ts, symbol: PlaybookRequestSchema }
+        outputSchema: { path: /src/agents/follow-up-tools.ts, symbol: PlaybookResultSchema }
+    skills:
+      draft-support-follow-up:
+        name: draft-support-follow-up
+        description: Draft an internal check-in for a recorded customer handoff.
+        implementation: { path: /skills/draft-support-follow-up/SKILL.md }
+        affectedBy:
+          - /src/agents/instructions.ts
+          - /src/agents/follow-up-tools.ts
+    affectedBy:
+      - /src/agents/runner.ts
+      - /src/store/follow-ups.ts
+      - /app/delivery/actions.ts

@@ -33,6 +33,7 @@ export function workspace() {
         "CREATE TABLE IF NOT EXISTS briefs (id INTEGER PRIMARY KEY, launch_id TEXT NOT NULL REFERENCES launches(id), revision INTEGER NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('draft', 'approved', 'dismissed')));" +
         "CREATE TABLE IF NOT EXISTS handoffs (id INTEGER PRIMARY KEY, launch_id TEXT NOT NULL REFERENCES launches(id), brief_id INTEGER NOT NULL REFERENCES briefs(id), revision INTEGER NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('draft', 'approved', 'dismissed')));" +
         "CREATE TABLE IF NOT EXISTS deliveries (handoff_id INTEGER PRIMARY KEY REFERENCES handoffs(id), delivered_on TEXT NOT NULL, channel TEXT NOT NULL CHECK (channel IN ('portal', 'email')), reference TEXT NOT NULL, recorded_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')));" +
+        "CREATE TABLE IF NOT EXISTS support_follow_ups (handoff_id INTEGER PRIMARY KEY REFERENCES deliveries(handoff_id), body TEXT NOT NULL);" +
         "CREATE INDEX IF NOT EXISTS briefs_by_launch ON briefs (launch_id, id DESC);" +
         "CREATE INDEX IF NOT EXISTS handoffs_by_launch ON handoffs (launch_id, id DESC);",
       );
