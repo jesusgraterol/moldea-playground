@@ -12,7 +12,7 @@ export function buildEvidencePacket(feedbackId: string) {
   if (!source || source.status === "linked") throw new Error("Feedback is unavailable for triage");
 
   const ideas = listIdeas()
-    .filter((idea) => idea.area === source.area)
+    .filter((idea) => idea.area === source.area && idea.stage !== "Shipped")
     .map(({ id, title, description }) => ({
       id,
       title,
