@@ -20,7 +20,7 @@ export function requireDeliveryTarget(
   handoff: ReviewedHandoff | undefined,
   requestedHandoffId: number,
 ) {
-  if (!handoff || handoff.status === "dismissed") {
+  if (!handoff || handoff.id !== requestedHandoffId || handoff.status !== "approved") {
     throw new DeskError("Only the current approved handoff can be recorded as delivered.");
   }
   const approval = requireApprovedReadiness(state, brief);
@@ -34,7 +34,10 @@ export function validateDeliveryWindow(
   plan: Plan["delivery"],
   request: Pick<DeliveryRequest, "deliveredOn" | "channel">,
 ) {
-  if (request.deliveredOn > plan.closesOn) {
+  if (request.deliveredOn < plan.opensOn || request.deliveredOn > plan.closesOn) {
     throw new DeskError("The delivery date must be inside the customer's delivery window.");
+  }
+  if (request.channel !== plan.channel) {
+    throw new DeskError("Record delivery through the customer's agreed channel.");
   }
 }
