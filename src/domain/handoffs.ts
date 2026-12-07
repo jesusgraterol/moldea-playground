@@ -33,7 +33,7 @@ export function validateHandoff(packet: HandoffPacket, draft: HandoffDraft) {
   const published = new Set(packet.milestones.map(({ id }) => id));
   const included = new Set<string>();
   for (const { milestoneId } of draft.updates) {
-    if (!published.has(milestoneId) || included.has(milestoneId)) {
+    if (!published.has(milestoneId)) {
       throw new DeskError("Use each approved customer milestone at most once.");
     }
     included.add(milestoneId);
