@@ -25,7 +25,7 @@ export function decideReview(feedbackId: string, decision: "accept" | "dismiss")
     const proposal = getPendingReview(feedbackId);
     if (!proposal) throw new Error("There is no pending review for this feedback");
 
-    if (decision === "accept" || proposal.ideaId !== null) {
+    if (decision === "accept") {
       if (proposal.ideaId === null) throw new Error("This proposal has no idea to link");
       validateTriageProposal(buildEvidencePacket(feedbackId), proposal);
       db.prepare("INSERT INTO evidence_links (feedback_id, idea_id) VALUES (?, ?)").run(feedbackId, proposal.ideaId);
