@@ -1,0 +1,9 @@
+{
+  "slug": "2009-08-15-migration",
+  "date": "2009-08-15",
+  "customer": "Alder Works",
+  "segment": "Enterprise",
+  "track": "Migration",
+  "title": "Import reconciliation complete",
+  "summary": "The rollout team matched the imported records against the customer's export and accepted the reconciliation."
+}
