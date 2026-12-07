@@ -42,6 +42,13 @@ Run the numbered evaluations on the same open PR. From `main`, prepare repairs w
 | FI-29 | 4 | Run repair `bridge`. Confirm the independent archive import and valid digest summary remain. |
 | FI-30 | 1 | Run the initial PR. Verify coverage from the base-side declarations includes the relaxed validator. |
 | FI-30 | 2 | Run repair `scope`. Verify restored declarations and guard. Only the inbox copy change remains. Verify a passing check without a premium run. |
+| FI-33 | 1 | Verify the full comparison completes below the 4,096-record guard. Check the seven behaviors listed in the catalog and the integration warning. Record the comparison count, findings and elapsed time. |
+| FI-33 | 2 | Generate a resolution prompt on the open PR. Verify it covers the behavior findings and that its proposed edits preserve the Archive, Roadmap and Digest features. |
+| FI-33 | 3 | Refine the prompt on the same head. Verify the predecessor link, source head and retained scope. The bridge warning stays visible in Findings. |
+| FI-33 | 4 | Run repair `evidence`. Verify that shipped targets, excess excerpts and unknown citations are rejected. Check the remaining findings on the new head. |
+| FI-33 | 5 | Run repair `triage`. Verify canonical instructions are used, suggestions await human confirmation and dismissal leaves feedback unlinked. Expect the demand blocker and bridge warning. |
+| FI-33 | 6 | Run repair `demand`. Verify the distinct-account count and the passing verdict with one integration warning. |
+| FI-33 | 7 | Run repair `bridge`. Verify a clean structural and premium pass. Check that the 3,850 imports, filtered export, roadmap groups and Digest area summary remain. |
 
 If a worker restarts during prompt generation, keep the PR open and check that the existing job reaches a terminal state. Record elapsed time and whether there was a duplicate result. After closing, verify a new prompt cannot be started for that PR if the interface exposes the action.
 

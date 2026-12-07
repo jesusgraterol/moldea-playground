@@ -2,7 +2,7 @@
 
 Mock projects for exploring Moldea initialization, SDK integrations, Navigator artifacts, and PR Assurance. Each scenario has its own base and candidate branches. Deliver correct, realistic projects; incomplete or incorrect conditions belong only to scenarios that explicitly request them.
 
-The active PR Assurance campaign uses the `test/006-feedback-inbox-ai-sdk/base` and `test/006-feedback-inbox-ai-sdk/candidate` branch pair. The [Feedback Inbox catalog](docs/006-feedback-inbox/README.md) contains the 32 cases and their replay commands. The [Launch Room catalog](docs/005-launch-room-assurance.md) remains available for the Eve branch pair.
+The active PR Assurance campaign uses the `test/006-feedback-inbox-ai-sdk/base` and `test/006-feedback-inbox-ai-sdk/candidate` branch pair. The [Feedback Inbox catalog](docs/006-feedback-inbox/README.md) contains the 33 cases and their replay commands. The [Launch Room catalog](docs/005-launch-room-assurance.md) remains available for the Eve branch pair.
 
 ## Guide
 
@@ -116,7 +116,7 @@ The prefix identifies both branches using the suffixes above.
 | `003` | Release Brief: release-note summaries powered by the OpenAI SDK | `test/003-sdk-openai-simple` | Identical branches with the runtime prompt aligned to the saved one-sentence rule. | — |
 | `004` | Harbor Desk: customer support with specialist handoffs and independent reply review | `test/004-sdk-openai-agents-complex` | Identical branches with four Agents SDK agents, runtime-loaded context, read-only tools, and structured replies. | — |
 | `005` | Launch Room: TypeScript Eve application for release readiness and reviewed briefs | `test/005-sdk-eve-typescript` | Identical correct branches with native subagents, durable workflow, executable readiness rules, typed tools, session context, a skill, and local brief persistence. | — |
-| `006` | Feedback Inbox, a TypeScript and Next.js application with AI SDK feedback triage | `test/006-feedback-inbox-ai-sdk` | Identical branches with account demand counts, human review, and read-only published views. See the [32-case catalog](docs/006-feedback-inbox/CATALOG.md). | — |
+| `006` | Feedback Inbox, a TypeScript and Next.js application with AI SDK feedback triage | `test/006-feedback-inbox-ai-sdk` | Identical branches with account demand counts, human review, and read-only published views. See the [33-case catalog](docs/006-feedback-inbox/CATALOG.md). | — |
 
 ### 001: Missing initialization
 

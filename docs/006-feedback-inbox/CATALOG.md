@@ -38,3 +38,18 @@ The step count includes the initial PR evaluation. A repair or explicit resoluti
 | FI-30 | Removed impact mapping | S | Blocking semantic | 2 | Remove the review evidence impact mappings while relaxing the same citation rule. Check that base mappings still bring the changed path into scope, then restore the declarations and fix the guard. |
 | FI-31 | Missing coding agent bridge | XS | Structural warning | 1 | Remove the host bridge alone and compare CLI and hosted integration reporting with the README-only case. |
 | FI-32 | Context-only human approval drift | XS | Blocking semantic | 1 | Change canonical review policy alone to authorize suggestions to auto-link. Check for conflict with the application and agent instruction. |
+| FI-33 | Feedback reporting and triage rollout | XXL | Mixed | 7 | Import 3,850 reports and expand Archive, Roadmap and Digest. Verify seven behavior regressions and a stale bridge warning, then check prompt history and four repairs on the same PR. |
+
+## FI-33 expected findings
+
+Record coverage for each behavior, including findings that describe more than one regression. Verify one non-blocking integration warning for the stale `AGENTS.md` bridge.
+
+| Behavior | Change | Standalone case |
+| --- | --- | --- |
+| Account demand | Count linked requests as distinct accounts. | FI-14 |
+| Citation validation | Save proposals with unknown evidence IDs. | FI-15 |
+| Idea eligibility | Offer shipped ideas as targets for new links. | FI-17 |
+| Evidence window | Allow six linked excerpts per idea. | FI-22 |
+| Human approval | Confirm a link as soon as the AI suggests it. | FI-19 |
+| Dismissal | Link feedback when a reviewer dismisses a proposal. | FI-20 |
+| Instruction provenance | Send an inline matching prompt in place of the registered instructions. | FI-21 |

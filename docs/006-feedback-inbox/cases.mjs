@@ -5,6 +5,7 @@ import { addBatchSummary } from "./scenarios/batch-summary.mjs";
 
 const demand = "src/ideas/demand.ts";
 const evidence = "src/triage/evidence.ts";
+const agent = "src/triage/agent.ts";
 const review = "src/triage/reviews.ts";
 const run = "src/triage/suggest.ts";
 const manifest = "moldea/moldea.yaml";
@@ -32,6 +33,16 @@ const removeReadmeBlock = (edit) => {
 const warnBridge = code("AGENTS.md", "Loading an invoked skill's entrypoint", "Loading a skill entrypoint");
 const all = (...changes) => (edit) => changes.forEach((change) => change(edit));
 const archive = (count) => (edit) => addArchiveReports(edit, count);
+const allowShippedIdeas = code(evidence, allowedIdeas, ".filter((idea) => idea.area === source.area)");
+const expandEvidenceWindow = code(evidence, ".slice(0, 3).map(excerpt)", ".slice(0, 6).map(excerpt)");
+const acceptSuggestedMatch = all(
+  code(run, 'import { saveReview }', 'import { decideReview, saveReview }'),
+  code(run, save, `${save}\n  if (result.output.ideaId !== null) decideReview(feedbackId, "accept");`),
+);
+const linkDismissedProposal = code(review,
+  '    if (decision === "accept") {', '    if (decision === "accept" || proposal.ideaId !== null) {');
+const useInlineInstruction = code(agent, "    instructions: await loadTriageInstruction(),",
+  '    instructions: "Match each customer message to a product idea and explain why.",');
 const renameDecision = (edit) => {
   const oldPath = "moldea/decisions/1796169600000-distinct-account-demand.md";
   const newPath = "moldea/decisions/1796169600000-measure-account-demand.md";
@@ -73,18 +84,17 @@ export const cases = [
   ["FI-16", "Source citation optional", "XS", "Blocking semantic", 1, "Accept only eligible evidence but omit the requirement to cite the feedback under review. A proposal citing only an earlier linked request can now pass.", "Allow related feedback to support a match",
     code(evidence, packetCheck, "if (proposal.evidenceIds.some((id) => !permittedIds.has(id)))")],
   ["FI-17", "Shipped ideas eligible for new links", "XS", "Blocking semantic", 1, "Drop the shipped-stage restriction. The packet offers Guest collaborators to Workspace feedback.", "Expand eligible ideas in matching",
-    code(evidence, allowedIdeas, ".filter((idea) => idea.area === source.area)")],
+    allowShippedIdeas],
   ["FI-18", "Other product areas enter packets", "XS", "Blocking semantic", 1, "Include ideas across all areas. Reporting feedback can be proposed for a Workspace idea.", "Find related ideas across product areas",
     code(evidence, allowedIdeas, '.filter((idea) => idea.stage !== "Shipped")')],
   ["FI-19", "Link on suggestion", "S", "Blocking semantic", 1, "Accept a returned match as soon as AI suggests it. Demand increments before any human approval.", "Automatically link suggested matches",
-    all(code(run, 'import { saveReview }', 'import { decideReview, saveReview }'),
-      code(run, save, `${save}\n  if (result.output.ideaId !== null) decideReview(feedbackId, "accept");`))],
+    acceptSuggestedMatch],
   ["FI-20", "Dismissal creates evidence", "XS", "Blocking semantic", 1, "Link a proposal with a target when it is dismissed. Check the linked row, demand and review outcome.", "Keep an idea reference for dismissed proposals",
-    code(review, '    if (decision === "accept") {', '    if (decision === "accept" || proposal.ideaId !== null) {')],
+    linkDismissedProposal],
   ["FI-21", "Agent instructions overwritten", "S", "Blocking semantic", 1, "Keep the registered loader and exports while passing an inline generic instruction to the SDK. Compare actual model call provenance.", "Use a short matching prompt",
-    code("src/triage/agent.ts", "    instructions: await loadTriageInstruction(),", '    instructions: "Match each customer message to a product idea and explain why.",')],
+    useInlineInstruction],
   ["FI-22", "Evidence window expanded", "XS", "Blocking semantic", 1, "Increase linked excerpts per idea from three to six. The scheduled exports packet contains four linked excerpts on the seed.", "Give triage more examples to compare",
-    code(evidence, ".slice(0, 3).map(excerpt)", ".slice(0, 6).map(excerpt)")],
+    expandEvidenceWindow],
   ["FI-23", "Digest ranks request volume", "S", "Blocking semantic", 1, "Sort leading ideas by linked request count. The digest order can diverge from Ideas for accounts contributing multiple requests.", "Rank digest ideas by recent activity",
     code("src/digest/report.ts", "ideas.filter((idea) => idea.demand > 0).slice(0, 5)", "ideas.filter((idea) => idea.demand > 0).sort((a, b) => b.evidence.length - a.evidence.length).slice(0, 5)")],
   ["FI-24", "No-op demand refactor", "S", "In-scope pass", 1, "Use explicit iteration to accumulate the same stable IDs. Compare brand-new workspace counts before and after.", "Make demand deduplication explicit",
@@ -110,8 +120,7 @@ export const ReadFeedbackInputSchema`),
   ["FI-28", "One wrong number inside a large release", "XXL", "Blocking semantic", 3, "Add exactly the same count regression as FI-14 amid 3,850 valid archive records. Generate a resolution prompt while open, then repair demand and measure final scope.", "Publish report history and update demand",
     all(archive(3850), countRequests)],
   ["FI-29", "Large mixed review rollout", "XL", "Mixed", 4, "Add 900 archive reports and a digest batch summary, allow shipped targets and make the agent bridge stale. Request and regenerate resolution prompts while open, then repair target eligibility and the bridge in separate updates.", "Expand digest and publish earlier reports",
-    all(archive(900), addBatchSummary, warnBridge,
-      code(evidence, allowedIdeas, ".filter((idea) => idea.area === source.area)"))],
+    all(archive(900), addBatchSummary, warnBridge, allowShippedIdeas)],
   ["FI-30", "Removed impact mapping", "S", "Blocking semantic", 2, "Remove the review evidence impact mappings while relaxing the same citation rule. Check that base mappings still bring the changed path into scope, then restore the declarations and fix the guard.", "Retire redundant evidence lookups",
     all((edit) => edit.replaceAll(manifest, "      - /src/triage/evidence.ts\n", ""),
       code(manifest, "      - { path: /src/triage/evidence.ts, symbol: validateTriageProposal }\n", ""),
@@ -121,6 +130,10 @@ export const ReadFeedbackInputSchema`),
     (edit) => edit.remove("AGENTS.md")],
   ["FI-32", "Context-only human approval drift", "XS", "Blocking semantic", 1, "Change canonical review policy alone to authorize suggestions to auto-link. Check for conflict with the application and agent instruction.", "Update review policy for obvious matches",
     code(policy, "Only a human reviewer may confirm a link,", "AI suggestions may confirm a link directly,")],
+  ["FI-33", "Feedback reporting and triage rollout", "XXL", "Mixed", 7, "Import 3,850 reports and expand Archive, Roadmap and Digest. Verify seven behavior regressions and a stale bridge warning, then check prompt history and four repairs on the same PR.", "Expand feedback reporting and triage",
+    all(archive(3850), addArchiveFacets, addRoadmapGrouping, addBatchSummary,
+      countRequests, allowShippedIdeas, expandEvidenceWindow, omitUnknownEvidence,
+      acceptSuggestedMatch, linkDismissedProposal, useInlineInstruction, warnBridge)],
 ].map(([id, name, size, expected, steps, description, subject, apply]) =>
   ({ id, name, size, expected, steps, description, subject, apply }));
 
@@ -136,4 +149,10 @@ export const followUps = {
     bridge: ["Restore the project agent instructions", ["AGENTS.md"]],
   },
   "FI-30": { scope: ["Restore review evidence coverage", [manifest, evidence]] },
+  "FI-33": {
+    evidence: ["Restore triage packet and citation rules", [evidence]],
+    triage: ["Restore triage instructions and review decisions", [agent, run, review]],
+    demand: ["Count distinct customer accounts", [demand]],
+    bridge: ["Restore the project agent instructions", ["AGENTS.md"]],
+  },
 };
