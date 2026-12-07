@@ -30,6 +30,7 @@ export function decideReadinessBrief(launchId: string, id: number, decision: "ap
     const state = requireLaunch(launchId);
     if (!brief || brief.id !== id || brief.status !== "draft") throw new DeskError("That draft is no longer current.");
     if (decision === "approved") {
+      if (brief.revision !== state.revision) throw new DeskError("The launch changed. Review a fresh readiness brief.");
       validateBrief(buildReadinessPacket(state), brief.body);
     }
     db.prepare("UPDATE briefs SET status = ? WHERE id = ?").run(decision, id);

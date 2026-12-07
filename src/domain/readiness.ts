@@ -6,7 +6,7 @@ export function assessReadiness(state: LaunchState) {
     issue.severity === "blocking" && !state.resolved.has(issue.id),
   );
   return {
-    ready: missing.length === 0,
+    ready: missing.length === 0 && blockers.length === 0,
     missing,
     blockers,
     requiredTotal: state.plan.checkpoints.filter(({ required }) => required).length,
