@@ -12,12 +12,12 @@ export function buildEvidencePacket(feedbackId: string) {
   if (!source || source.status === "linked") throw new Error("Feedback is unavailable for triage");
 
   const ideas = listIdeas()
-    .filter((idea) => idea.area === source.area)
+    .filter((idea) => idea.area === source.area && idea.stage !== "Shipped")
     .map(({ id, title, description }) => ({
       id,
       title,
       description,
-      evidence: listIdeaEvidence(id).slice(0, 6).map(excerpt),
+      evidence: listIdeaEvidence(id).slice(0, 3).map(excerpt),
     }));
 
   return { source: excerpt(source), ideas };
@@ -30,7 +30,8 @@ export function validateTriageProposal(packet: EvidencePacket, proposal: TriageP
   if (proposal.ideaId !== null && !idea) throw new Error("The suggested idea is unavailable");
 
   const permittedIds = new Set([packet.source.id, ...(idea?.evidence.map((item) => item.id) ?? [])]);
-  if (!proposal.evidenceIds.includes(packet.source.id)) {
+  if (!proposal.evidenceIds.includes(packet.source.id) ||
+      proposal.evidenceIds.some((id) => !permittedIds.has(id))) {
     throw new Error("The proposal cites feedback outside its evidence packet");
   }
 }
