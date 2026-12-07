@@ -4,7 +4,7 @@ import { captureFeedback } from "./actions.ts";
 
 export function CaptureFeedback({ accounts }: { accounts: Account[] }) {
   return <details className="panel capture">
-    <summary>Add feedback</summary>
+    <summary>Log customer feedback</summary>
     <form action={captureFeedback} className="capture-form">
       <label>Customer account
         <select name="accountId" required defaultValue="">
