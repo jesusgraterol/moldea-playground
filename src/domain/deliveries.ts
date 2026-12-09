@@ -24,7 +24,7 @@ export function requireDeliveryTarget(
     throw new DeskError("Only the current approved handoff can be recorded as delivered.");
   }
   const approval = requireApprovedReadiness(state, brief);
-  if (handoff.briefId !== approval.id || handoff.revision !== state.revision) {
+  if (handoff.revision !== state.revision) {
     throw new DeskError("Approval has changed. Review a fresh handoff before recording delivery.");
   }
   return handoff;
