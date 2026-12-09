@@ -4,7 +4,7 @@ Release Brief turns release notes into concise updates for product and engineeri
 
 The note-summarizer returns exactly one concise sentence of plain text, preserving the supplied note's main outcome and next step without adding facts.
 
-The CLI accepts a release note as input and prints the summary to standard output. Notes and summaries are not persisted by the application, and response storage is disabled in the API request.
+The CLI joins its positional arguments into one release note and prints the summary to standard output. If the note is empty, the CLI prints usage and exits with status 1. Notes and summaries are not persisted by the application, and response storage is disabled in the API request.
 
 ## Agent
 
