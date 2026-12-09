@@ -34,7 +34,8 @@ export function validateDeliveryWindow(
   plan: Plan["delivery"],
   request: Pick<DeliveryRequest, "deliveredOn" | "channel">,
 ) {
-  if (request.deliveredOn < plan.opensOn || request.deliveredOn > plan.closesOn) {
+  const insideWindow = request.deliveredOn >= plan.opensOn && request.deliveredOn <= plan.closesOn;
+  if (!insideWindow) {
     throw new DeskError("The delivery date must be inside the customer's delivery window.");
   }
   if (request.channel !== plan.channel) {
