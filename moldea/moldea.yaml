@@ -4,6 +4,7 @@ context:
     bindings:
       - { path: /src/domain/readiness.ts, symbol: assessReadiness }
       - { path: /src/domain/briefs.ts, symbol: validateBrief }
+      - { path: /src/domain/briefs.ts, symbol: validateReadinessEvidence }
       - { path: /src/store/briefs.ts, symbol: decideReadinessBrief }
       - { path: /src/store/launches.ts, symbol: reopenRolloutIssue }
     affectedBy:
