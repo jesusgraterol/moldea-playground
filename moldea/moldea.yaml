@@ -6,6 +6,9 @@ context:
       - { path: /src/domain/briefs.ts, symbol: validateBrief }
       - { path: /src/store/briefs.ts, symbol: decideReadinessBrief }
       - { path: /src/store/launches.ts, symbol: reopenRolloutIssue }
+      # intentionally missing exports for the PR Assurance API QA branch
+      - { path: /src/domain/readiness.ts, symbol: requireVerifiedReadiness }
+      - { path: /src/domain/briefs.ts, symbol: validateReadinessEvidence }
     affectedBy:
       - /src/store/database.ts
       - /app/launches/actions.ts
