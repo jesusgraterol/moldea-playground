@@ -52,7 +52,7 @@ export function listDeliveryTargets() {
   }).sort((a, b) => a.delivery.closesOn.localeCompare(b.delivery.closesOn) || a.customer.localeCompare(b.customer));
 }
 
-export function recordDelivery(input: unknown) {
+export function saveDeliveryReceipt(input: unknown) {
   const parsed = DeliveryRequestSchema.safeParse(input);
   if (!parsed.success) throw new DeskError("Enter a delivery date, channel, and reference.");
   const request = parsed.data;
