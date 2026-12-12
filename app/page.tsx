@@ -11,7 +11,7 @@ export default async function Queue({ searchParams }: { searchParams: Promise<{ 
   const queue = launchQueue();
   const visible = queue.filter((plan) => !stage || plan.stage === stage);
   return <>
-    <header className="intro"><h1>Launch queue</h1><p>Check which customer implementations are ready and see what needs attention before handoff.</p></header>
+    <header className="intro"><h1>Launch queue</h1><p>Review upcoming launches and see which customer implementations need attention.</p></header>
     <dl className="metrics">
       <div><dt>Implementations</dt><dd>{queue.length}</dd></div>
       <div><dt>Ready for review</dt><dd>{queue.filter((plan) => plan.readiness.ready).length}</dd></div>
