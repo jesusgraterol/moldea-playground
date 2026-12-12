@@ -20,7 +20,7 @@ context:
       - /src/feedback/repository.ts
       - /src/triage/reviews.ts
 decisions:
-  /moldea/decisions/1796169600000-distinct-account-demand.md:
+  /moldea/decisions/1796169600000-measure-account-demand.md:
     bindings:
       - { path: /src/ideas/demand.ts, symbol: countDistinctAccounts }
     affectedBy:
@@ -32,7 +32,7 @@ agents:
     context:
       - /moldea/context/evidence-and-review.md
     decisions:
-      - /moldea/decisions/1796169600000-distinct-account-demand.md
+      - /moldea/decisions/1796169600000-measure-account-demand.md
     bindings:
       runtimeAgent: { path: /src/triage/agent.ts, symbol: createTriageAgent }
       instructionLoader: { path: /src/triage/instructions.ts, symbol: loadTriageInstruction }
