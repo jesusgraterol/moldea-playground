@@ -17,7 +17,7 @@ export function buildEvidencePacket(feedbackId: string) {
       id,
       title,
       description,
-      evidence: listIdeaEvidence(id).slice(0, 3).map(excerpt),
+      evidence: listIdeaEvidence(id).slice(0, 6).map(excerpt),
     }));
 
   return { source: excerpt(source), ideas };
