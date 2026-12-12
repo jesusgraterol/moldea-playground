@@ -1,7 +1,7 @@
 import { defineWorkflowTool, type WorkflowToolContext } from 'eve/tools';
 import {
-  ReleaseIdInputSchema, ChangeAnalysisSchema, ReadinessReviewSchema, BriefSummarySchema,
-  ChangeAnalysisInputSchema, ReadinessReviewInputSchema, readContract,
+  ReleaseIdInputSchema, ChangeAnalysisSchema, BriefSummarySchema,
+  ChangeAnalysisInputSchema, readContract,
 } from '../lib/contracts.ts';
 import { captureEvidence, acceptAnalysis, acceptReview, persistAssessment } from '../lib/assessment.ts';
 import { FatalError } from 'eve/workflow';
@@ -17,13 +17,13 @@ export async function executeAssessRelease(input: { releaseId: string }, ctx: Wo
   if (analysisResult.status !== 'completed') throw new FatalError('Change analysis did not complete.');
   const analysis = await acceptAnalysis(analysisResult.data, packet);
 
-  const reviewInput = readContract(ReadinessReviewInputSchema, { packet, analysis }, 'Readiness review input');
-  const reviewResponse = await ctx.agent('readiness-reviewer').send(JSON.stringify(reviewInput), {
-    outputSchema: ReadinessReviewSchema, signal: ctx.abortSignal,
-  });
-  const reviewResult = await reviewResponse.result();
-  if (reviewResult.status !== 'completed') throw new FatalError('Readiness review did not complete.');
-  const review = await acceptReview(reviewResult.data, packet);
+  const review = await acceptReview({
+    recommendation: 'needs_review',
+    summary: analysis.summary,
+    risks: analysis.findings,
+    nextActions: [],
+    customerBrief: '',
+  }, packet);
   return await persistAssessment(ctx.callId, packet, analysis, review);
 }
 
