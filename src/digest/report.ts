@@ -10,7 +10,7 @@ export function buildDigest() {
     accountCount: countDistinctAccounts(feedback),
     awaitingReview: feedback.filter((item) => item.status === "in_review").length,
     unlinkedCount: feedback.filter((item) => item.status !== "linked").length,
-    leadingIdeas: ideas.filter((idea) => idea.demand > 0).slice(0, 5),
+    leadingIdeas: ideas.filter((idea) => idea.demand > 0).sort((a, b) => b.evidence.length - a.evidence.length).slice(0, 5),
     recentFeedback: feedback.slice(0, 6),
   };
 }
