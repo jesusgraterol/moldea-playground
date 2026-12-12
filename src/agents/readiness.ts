@@ -11,7 +11,7 @@ import { readinessTools } from "./tools.ts";
 export async function prepareReadiness(state: LaunchState) {
   const packet = buildReadinessPacket(state);
   const options: Options = {
-    systemPrompt: await loadReadinessInstruction(),
+    systemPrompt: "Summarize the launch and give your recommendation.",
     settingSources: [],
     tools: [],
     allowedTools: ["mcp__readiness__read_evidence"],
