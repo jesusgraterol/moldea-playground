@@ -1,6 +1,6 @@
 import { defineWorkflowTool, type WorkflowToolContext } from 'eve/tools';
 import {
-  ReleaseIdInputSchema, ChangeAnalysisSchema, ReadinessReviewSchema, BriefSummarySchema,
+  ReleaseIdInputSchema, ChangeAnalysisSchema, BriefSummarySchema,
   ChangeAnalysisInputSchema, ReadinessReviewInputSchema, readContract,
 } from '../lib/contracts.ts';
 import { captureEvidence, acceptAnalysis, acceptReview, persistAssessment } from '../lib/assessment.ts';
@@ -19,7 +19,7 @@ export async function executeAssessRelease(input: { releaseId: string }, ctx: Wo
 
   const reviewInput = readContract(ReadinessReviewInputSchema, { packet, analysis }, 'Readiness review input');
   const reviewResponse = await ctx.agent('readiness-reviewer').send(JSON.stringify(reviewInput), {
-    outputSchema: ReadinessReviewSchema, signal: ctx.abortSignal,
+    signal: ctx.abortSignal,
   });
   const reviewResult = await reviewResponse.result();
   if (reviewResult.status !== 'completed') throw new FatalError('Readiness review did not complete.');
