@@ -29,7 +29,7 @@ export function loadAnalystInstruction(): string {
   ]);
 }
 
-export function loadReviewerInstruction(): string {
+export function loadReadinessReviewerInstruction(): string {
   return compose(reviewer, [
     ['/moldea/context/release-operations.md', operations],
     ['/moldea/context/readiness-policy.md', readiness],
