@@ -15,7 +15,8 @@
     "moldea:inspect": "node .agents/skills/moldea/scripts/moldea-cli/moldea.mjs inspect --json",
     "dev:app": "eve dev --no-default-extensions",
     "start": "eve start",
-    "inspect": "eve info --json"
+    "inspect": "eve info --json",
+    "releases:report": "node scripts/release-report.mjs"
   },
   "dependencies": {
     "ai": "7.0.176",

@@ -27,6 +27,17 @@ The catalog contains `atlas-2-8` (shared dashboards), `atlas-2-7-3` (export reli
 
 The final decision is one of `blocked`, `needs_review`, or `ready_for_signoff`. Even `ready_for_signoff` requires the release manager to decide outside the application. No tool deploys a release or publishes the customer-facing copy.
 
+## Release catalog report
+
+Use the report to review the release calendar or share the current catalog with delivery leads.
+
+```sh
+npm run releases:report -- --owner "Mina Patel"
+npm run --silent releases:report -- --service atlas-api --format csv > releases.csv
+```
+
+Owner and service filters are optional and can be combined. The report shows planned dates and sorts by date, then release ID. It reads the versioned catalog and can run without starting the Eve server.
+
 ## HTTP sessions
 
 The default Eve channel exposes the same conversation under `/eve/v1` on the local address printed by the server. To start a session and send the first message:
