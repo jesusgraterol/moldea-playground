@@ -1,0 +1,9 @@
+{
+  "slug": "2017-11-21-migration",
+  "date": "2017-11-21",
+  "customer": "Indigo Retail",
+  "segment": "Growth",
+  "track": "Migration",
+  "title": "Import reconciliation complete",
+  "summary": "The rollout team matched the imported records against the customer's export and accepted the reconciliation."
+}
