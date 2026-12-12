@@ -45,7 +45,7 @@ agents:
         implementation: { path: /src/triage/tools.ts, symbol: readPacketFeedback }
         registration: { path: /src/triage/tools.ts, symbol: readFeedbackTool }
         inputSchema: { path: /src/triage/contracts.ts, symbol: ReadFeedbackInputSchema }
-        outputSchema: { path: /src/triage/contracts.ts, symbol: ReadFeedbackOutputSchema }
+        outputSchema: { path: /src/triage/tool-output.ts, symbol: ReadFeedbackOutputSchema }
     affectedBy:
       - /src/triage/suggest.ts
       - /src/triage/evidence.ts
