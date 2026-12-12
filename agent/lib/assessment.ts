@@ -40,6 +40,6 @@ export async function persistAssessment(
   callId: string, packet: EvidencePacket, analysis: ChangeAnalysis, review: ReadinessReview,
 ) {
   'use step';
-  const id = createHash('sha256').update(packet.release.id + ':' + callId).digest('hex');
+  const id = createHash('sha256').update(packet.release.id).digest('hex');
   return saveBrief(createBrief(id, packet, analysis, review));
 }
