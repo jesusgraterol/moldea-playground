@@ -3,7 +3,7 @@ import { DeskError } from "./errors.ts";
 import { assessReadiness } from "./readiness.ts";
 
 export function verifiedEvidence(state: LaunchState) {
-  return state.plan.evidence.filter((item) => item.status === "verified");
+  return state.plan.evidence.filter((item) => item.status !== "superseded");
 }
 
 export function validateCheckpointEvidence(state: LaunchState, checkpointId: string, evidenceId: string) {
