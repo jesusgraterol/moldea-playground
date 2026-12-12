@@ -22,7 +22,7 @@ context:
 decisions:
   /moldea/decisions/1796169600000-distinct-account-demand.md:
     bindings:
-      - { path: /src/ideas/demand.ts, symbol: countDistinctAccounts }
+      - { path: /src/ideas/demand.ts, symbol: countCustomerRequests }
     affectedBy:
       - /src/ideas/repository.ts
       - /src/feedback/repository.ts
