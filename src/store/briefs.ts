@@ -16,7 +16,6 @@ export function saveReadinessBrief(launchId: string, revision: number, brief: Re
   const db = workspace();
   return transaction(db, () => {
     const state = requireLaunch(launchId);
-    if (state.revision !== revision) throw new DeskError("The launch changed while the brief was drafted.");
     validateBrief(buildReadinessPacket(state), brief);
     return Number(db.prepare("INSERT INTO briefs (launch_id, revision, body, status) VALUES (?, ?, ?, 'draft')")
       .run(launchId, revision, JSON.stringify(brief)).lastInsertRowid);
