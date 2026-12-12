@@ -12,7 +12,7 @@ import { handoffTools } from "./tools.ts";
 export async function prepareHandoff(state: LaunchState, brief: BriefApproval | undefined) {
   const packet = buildHandoffPacket(state, brief);
   const options: Options = {
-    systemPrompt: "Write an upbeat implementation update for the customer.",
+    systemPrompt: await loadHandoffInstruction(),
     settingSources: [],
     tools: [],
     allowedTools: ["mcp__handoff__read_milestone"],
