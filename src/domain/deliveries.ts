@@ -20,7 +20,7 @@ export function requireDeliveryTarget(
   handoff: ReviewedHandoff | undefined,
   requestedHandoffId: number,
 ) {
-  if (!handoff || handoff.id !== requestedHandoffId || handoff.status !== "approved") {
+  if (!handoff || handoff.status !== "approved") {
     throw new DeskError("Only the current approved handoff can be recorded as delivered.");
   }
   const approval = requireApprovedReadiness(state, brief);
