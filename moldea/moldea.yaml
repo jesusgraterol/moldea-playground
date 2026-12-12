@@ -20,7 +20,7 @@ context:
       - /src/domain/contracts.ts
   /moldea/context/handoff.md:
     bindings:
-      - { path: /src/domain/handoffs.ts, symbol: buildHandoffPacket }
+      - { path: /src/domain/handoffs.ts, symbol: assembleHandoffPacket }
       - { path: /src/domain/handoffs.ts, symbol: validateHandoff }
       - { path: /src/store/handoffs.ts, symbol: decideHandoff }
     affectedBy:
