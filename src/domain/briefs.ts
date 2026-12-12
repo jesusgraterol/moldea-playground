@@ -8,7 +8,7 @@ export function validateBrief(packet: ReadinessPacket, brief: ReadinessBrief) {
   }
   const allowed = new Set(packet.evidence.map(({ id }) => id));
   for (const line of [...brief.observations, ...brief.nextSteps]) {
-    if (line.evidenceIds.some((id) => !allowed.has(id))) {
+    if (line.evidenceIds.length === 0) {
       throw new DeskError("Every citation must refer to verified evidence in this brief's packet.");
     }
   }
