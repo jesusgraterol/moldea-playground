@@ -42,6 +42,7 @@ context:
       - path: /agent/lib/briefs.ts
         symbol: validateReview
     affectedBy:
+      - /agent/lib/evidence/**
       - /agent/lib/assessment.ts
       - /agent/lib/contracts.ts
       - /agent/lib/readiness.ts
