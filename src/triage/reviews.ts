@@ -1,11 +1,11 @@
 import { inTransaction, workspace } from "../workspace/db.ts";
-import { TriageProposalSchema, type TriageProposal } from "./contracts.ts";
+import { StoredTriageProposalSchema, type TriageProposal } from "./contracts.ts";
 import { buildEvidencePacket, validateTriageProposal } from "./evidence.ts";
 
 export function getPendingReview(feedbackId: string): TriageProposal | undefined {
   const row = workspace().prepare("SELECT proposal FROM reviews WHERE feedback_id = ? AND state = 'pending'")
     .get(feedbackId);
-  return typeof row?.proposal === "string" ? TriageProposalSchema.parse(JSON.parse(row.proposal)) : undefined;
+  return typeof row?.proposal === "string" ? StoredTriageProposalSchema.parse(JSON.parse(row.proposal)) : undefined;
 }
 
 export function saveReview(feedbackId: string, proposal: TriageProposal) {
