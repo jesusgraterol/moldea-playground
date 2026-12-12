@@ -88,3 +88,12 @@ button.quiet, .button-link { color: var(--accent); background: var(--soft); }
   .inbox-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .inbox-row > div { grid-column: 1 / -1; }
 }
+
+.archive-pagination {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.archive-pagination span { color: var(--muted); }
