@@ -1,8 +1,8 @@
 import { defineInstructions } from 'eve/instructions';
-import { loadReviewerInstruction } from '../../lib/prompts.ts';
+import { loadReadinessReviewerInstruction } from '../../lib/prompts.ts';
 
 export const reviewerInstructions = defineInstructions({
   role: 'system',
-  content: loadReviewerInstruction(),
+  content: loadReadinessReviewerInstruction(),
 });
 export default reviewerInstructions;
