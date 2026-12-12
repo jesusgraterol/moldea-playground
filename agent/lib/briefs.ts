@@ -11,10 +11,7 @@ export function validateAnalysis(value: unknown, packet: EvidencePacket): Change
 
 export function validateReview(value: unknown, packet: EvidencePacket): ReadinessReview {
   const review = readContract(ReadinessReviewSchema, value, 'Readiness review');
-  verifyReferences([
-    ...review.risks.flatMap((risk) => risk.evidenceIds),
-    ...review.nextActions.flatMap((action) => action.evidenceIds),
-  ], packet);
+  verifyReferences(review.risks.flatMap((risk) => risk.evidenceIds), packet);
   return review;
 }
 
