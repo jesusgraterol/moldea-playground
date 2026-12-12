@@ -34,7 +34,7 @@ export function decideHandoff(launchId: string, id: number, decision: "approved"
     if (!handoff || handoff.id !== id || handoff.status !== "draft") throw new DeskError("That handoff is no longer current.");
     if (decision === "approved") {
       const packet = buildHandoffPacket(requireLaunch(launchId), currentBrief(launchId));
-      if (packet.briefId !== handoff.briefId || packet.revision !== handoff.revision) {
+      if (packet.revision !== handoff.revision) {
         throw new DeskError("The approved brief changed. Prepare a fresh handoff.");
       }
       validateHandoff(packet, handoff.body);
