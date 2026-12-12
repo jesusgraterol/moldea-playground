@@ -1,0 +1,9 @@
+{
+  "slug": "2016-09-23-migration",
+  "date": "2016-09-23",
+  "customer": "Cinder Labs",
+  "segment": "Growth",
+  "track": "Migration",
+  "title": "Import reconciliation complete",
+  "summary": "The rollout team matched the imported records against the customer's export and accepted the reconciliation."
+}
