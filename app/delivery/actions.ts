@@ -4,12 +4,12 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { DeskError } from "../../src/domain/errors.ts";
 import { draftFollowUp } from "../../src/agents/follow-up.ts";
-import { saveDeliveryReceipt } from "../../src/store/deliveries.ts";
+import { recordDelivery } from "../../src/store/deliveries.ts";
 
 export async function recordDeliveryAction(form: FormData) {
   let notice = "Delivery receipt recorded.";
   try {
-    saveDeliveryReceipt({
+    recordDelivery({
       launchId: form.get("launchId"),
       handoffId: Number(form.get("handoffId")),
       deliveredOn: form.get("deliveredOn"),
