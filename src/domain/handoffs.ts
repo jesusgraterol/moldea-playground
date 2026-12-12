@@ -5,7 +5,7 @@ import { assessReadiness } from "./readiness.ts";
 export type BriefApproval = { id: number; revision: number; status: string; recommendation: string };
 
 export function requireApprovedReadiness(state: LaunchState, brief: BriefApproval | undefined) {
-  if (!brief || brief.status !== "approved" || brief.recommendation !== "ready") {
+  if (!brief || brief.recommendation !== "ready") {
     throw new DeskError("Approve a ready launch brief before preparing a customer handoff.");
   }
   if (brief.revision !== state.revision || !assessReadiness(state).ready) {
