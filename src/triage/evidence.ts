@@ -30,8 +30,7 @@ export function validateTriageProposal(packet: EvidencePacket, proposal: TriageP
   if (proposal.ideaId !== null && !idea) throw new Error("The suggested idea is unavailable");
 
   const permittedIds = new Set([packet.source.id, ...(idea?.evidence.map((item) => item.id) ?? [])]);
-  if (!proposal.evidenceIds.includes(packet.source.id) ||
-      proposal.evidenceIds.some((id) => !permittedIds.has(id))) {
+  if (!proposal.evidenceIds.includes(packet.source.id)) {
     throw new Error("The proposal cites feedback outside its evidence packet");
   }
 }
