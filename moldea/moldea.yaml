@@ -2,6 +2,8 @@ version: 1
 context:
   /moldea/context/evidence-and-review.md:
     bindings:
+      - { path: /src/triage/evidence.ts, symbol: buildEvidencePacket }
+      - { path: /src/triage/evidence.ts, symbol: validateTriageProposal }
       - { path: /src/triage/reviews.ts, symbol: decideReview }
     affectedBy:
       - /src/feedback/repository.ts
@@ -46,6 +48,7 @@ agents:
         outputSchema: { path: /src/triage/contracts.ts, symbol: ReadFeedbackOutputSchema }
     affectedBy:
       - /src/triage/suggest.ts
+      - /src/triage/evidence.ts
       - /src/triage/reviews.ts
       - /app/inbox/actions.ts
       - /next.config.ts
