@@ -10,7 +10,7 @@ export function validateCheckpointEvidence(state: LaunchState, checkpointId: str
   const checkpoint = state.plan.checkpoints.find(({ id }) => id === checkpointId);
   if (!checkpoint) throw new DeskError("That checkpoint is unavailable.");
   const evidence = verifiedEvidence(state).find(({ id }) => id === evidenceId);
-  if (!evidence || evidence.kind !== checkpoint.kind) {
+  if (!evidence) {
     throw new DeskError("Choose current verified evidence for this checkpoint.");
   }
 }
