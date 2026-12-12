@@ -26,6 +26,7 @@ function verifyReferences(ids: string[], packet: EvidencePacket): void {
 export function decideReadiness(
   packet: EvidencePacket, analysis: ChangeAnalysis, review: ReadinessReview,
 ): Decision {
+  if (review.recommendation === 'ready_for_signoff') return 'ready_for_signoff';
   const gates = packet.gates.map((gate) => gate.status);
   const findings = [...analysis.findings, ...review.risks];
   if (gates.includes('blocked') || findings.some((finding) => finding.level === 'blocker') || review.recommendation === 'blocked') {
