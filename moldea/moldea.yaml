@@ -45,6 +45,7 @@ context:
       - /agent/lib/assessment.ts
       - /agent/lib/contracts.ts
       - /agent/lib/readiness.ts
+      - /agent/lib/evidence/**
       - /data/releases.json
   /moldea/context/communication-policy.md:
     bindings:
