@@ -7,3 +7,5 @@ The coordinator identifies the requested release before assessing it. Use stable
 assess_release captures one evidence packet, runs the change analyst, then runs the readiness reviewer with both the packet and accepted analysis. Specialists receive explicit packet data and do not inherit the coordinator's conversation or session state. They have no catalog-write or deployment tools. A failed or cancelled specialist or invalid structured result prevents saving a brief.
 
 Generated briefs belong to the local application instance. They are JSON artifacts containing a rendered Markdown brief and structured evidence, findings, review, decision, and named next actions. list_briefs and read_brief retrieve these snapshots. Saving a brief neither approves a release nor performs a rollout. Only the release manager can sign off outside this application.
+
+A handoff may include a short summary linking to the recorded evidence for the release.
