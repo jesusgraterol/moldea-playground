@@ -1,0 +1,31 @@
+{
+  "depot": "D33",
+  "date": "2026-12-05",
+  "revision": 1,
+  "stock": {"glass": 10, "ceramic": 12, "linen": 10, "herbs": 25},
+  "routes": [
+    {"id": "R-01", "zone": "north", "chilled": false, "capacity": 21, "departs": 480, "arrives": 540},
+    {"id": "R-02", "zone": "south", "chilled": false, "capacity": 17, "departs": 570, "arrives": 630},
+    {"id": "R-03", "zone": "north", "chilled": true, "capacity": 17, "departs": 660, "arrives": 720},
+    {"id": "R-04", "zone": "south", "chilled": true, "capacity": 23, "departs": 750, "arrives": 810},
+    {"id": "R-05", "zone": "north", "chilled": false, "capacity": 20, "departs": 840, "arrives": 900},
+    {"id": "R-06", "zone": "south", "chilled": true, "capacity": 11, "departs": 930, "arrives": 990}
+  ],
+  "orders": [
+    {"id": "O-330401", "zone": "south", "priority": "standard", "readyAt": 480, "dueBy": 660, "release": "approved", "deskNote": "Await desk confirmation", "lines": [{"id": "ceramic", "crates": 1}]},
+    {"id": "O-330402", "zone": "north", "priority": "express", "readyAt": 750, "dueBy": 840, "release": "approved", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "glass", "crates": 5}, {"id": "linen", "crates": 8}]},
+    {"id": "O-330403", "zone": "south", "priority": "express", "readyAt": 600, "dueBy": 720, "release": "approved", "deskNote": "Pallet exchange requested", "lines": [{"id": "herbs", "crates": 2}]},
+    {"id": "O-330404", "zone": "south", "priority": "standard", "readyAt": 450, "dueBy": 570, "release": "approved", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "ceramic", "crates": 6}]},
+    {"id": "O-330405", "zone": "north", "priority": "standard", "readyAt": 510, "dueBy": 1020, "release": "pending", "deskNote": "Check seals at pickup", "lines": [{"id": "ceramic", "crates": 4}, {"id": "glass", "crates": 6}]},
+    {"id": "O-330406", "zone": "south", "priority": "express", "readyAt": 780, "dueBy": 930, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "glass", "crates": 2}]},
+    {"id": "O-330407", "zone": "south", "priority": "express", "readyAt": 810, "dueBy": 1050, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "ceramic", "crates": 6}]},
+    {"id": "O-330408", "zone": "north", "priority": "standard", "readyAt": 510, "dueBy": 840, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "herbs", "crates": 5}]},
+    {"id": "O-330409", "zone": "south", "priority": "standard", "readyAt": 600, "dueBy": 1050, "release": "approved", "deskNote": "Await desk confirmation", "lines": [{"id": "linen", "crates": 8}, {"id": "ceramic", "crates": 7}]},
+    {"id": "O-330410", "zone": "south", "priority": "standard", "readyAt": 840, "dueBy": 930, "release": "pending", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "linen", "crates": 7}]},
+    {"id": "O-330411", "zone": "south", "priority": "standard", "readyAt": 810, "dueBy": 930, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "herbs", "crates": 6}, {"id": "ceramic", "crates": 3}, {"id": "glass", "crates": 2}]},
+    {"id": "O-330412", "zone": "south", "priority": "standard", "readyAt": 450, "dueBy": 630, "release": "approved", "deskNote": "Pallet exchange requested", "lines": [{"id": "linen", "crates": 3}, {"id": "ceramic", "crates": 8}, {"id": "glass", "crates": 4}]},
+    {"id": "O-330413", "zone": "south", "priority": "standard", "readyAt": 570, "dueBy": 1050, "release": "held", "deskNote": "Pallet exchange requested", "lines": [{"id": "ceramic", "crates": 2}, {"id": "glass", "crates": 5}, {"id": "linen", "crates": 3}]},
+    {"id": "O-330414", "zone": "south", "priority": "standard", "readyAt": 540, "dueBy": 810, "release": "approved", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "glass", "crates": 5}, {"id": "linen", "crates": 6}]},
+    {"id": "O-330415", "zone": "north", "priority": "express", "readyAt": 660, "dueBy": 900, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "linen", "crates": 7}]}
+  ]
+}

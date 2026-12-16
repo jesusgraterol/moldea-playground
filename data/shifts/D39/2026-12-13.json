@@ -1,0 +1,31 @@
+{
+  "depot": "D39",
+  "date": "2026-12-13",
+  "revision": 3,
+  "stock": {"glass": 19, "ceramic": 12, "linen": 33, "herbs": 14},
+  "routes": [
+    {"id": "R-01", "zone": "north", "chilled": false, "capacity": 11, "departs": 480, "arrives": 540},
+    {"id": "R-02", "zone": "south", "chilled": false, "capacity": 19, "departs": 570, "arrives": 630},
+    {"id": "R-03", "zone": "north", "chilled": true, "capacity": 13, "departs": 660, "arrives": 720},
+    {"id": "R-04", "zone": "south", "chilled": true, "capacity": 16, "departs": 750, "arrives": 810},
+    {"id": "R-05", "zone": "north", "chilled": false, "capacity": 18, "departs": 840, "arrives": 900},
+    {"id": "R-06", "zone": "south", "chilled": true, "capacity": 10, "departs": 930, "arrives": 990}
+  ],
+  "orders": [
+    {"id": "O-391201", "zone": "south", "priority": "express", "readyAt": 600, "dueBy": 1020, "release": "held", "deskNote": "Return empty trays", "lines": [{"id": "herbs", "crates": 6}]},
+    {"id": "O-391202", "zone": "north", "priority": "standard", "readyAt": 480, "dueBy": 720, "release": "approved", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "herbs", "crates": 7}, {"id": "glass", "crates": 4}]},
+    {"id": "O-391203", "zone": "south", "priority": "standard", "readyAt": 810, "dueBy": 900, "release": "held", "deskNote": "Pallet exchange requested", "lines": [{"id": "ceramic", "crates": 1}, {"id": "glass", "crates": 4}]},
+    {"id": "O-391204", "zone": "north", "priority": "express", "readyAt": 750, "dueBy": 930, "release": "approved", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "herbs", "crates": 4}, {"id": "linen", "crates": 2}]},
+    {"id": "O-391205", "zone": "north", "priority": "standard", "readyAt": 750, "dueBy": 930, "release": "held", "deskNote": "Await desk confirmation", "lines": [{"id": "glass", "crates": 6}, {"id": "linen", "crates": 4}, {"id": "herbs", "crates": 4}]},
+    {"id": "O-391206", "zone": "south", "priority": "standard", "readyAt": 570, "dueBy": 1020, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "herbs", "crates": 3}, {"id": "ceramic", "crates": 7}]},
+    {"id": "O-391207", "zone": "north", "priority": "standard", "readyAt": 540, "dueBy": 900, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "linen", "crates": 2}, {"id": "ceramic", "crates": 8}]},
+    {"id": "O-391208", "zone": "south", "priority": "express", "readyAt": 480, "dueBy": 870, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "linen", "crates": 5}, {"id": "glass", "crates": 4}]},
+    {"id": "O-391209", "zone": "south", "priority": "standard", "readyAt": 660, "dueBy": 960, "release": "held", "deskNote": "Await desk confirmation", "lines": [{"id": "linen", "crates": 2}]},
+    {"id": "O-391210", "zone": "south", "priority": "standard", "readyAt": 690, "dueBy": 870, "release": "pending", "deskNote": "Await desk confirmation", "lines": [{"id": "glass", "crates": 3}, {"id": "linen", "crates": 4}, {"id": "herbs", "crates": 3}]},
+    {"id": "O-391211", "zone": "north", "priority": "standard", "readyAt": 570, "dueBy": 660, "release": "pending", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "linen", "crates": 2}]},
+    {"id": "O-391212", "zone": "south", "priority": "standard", "readyAt": 780, "dueBy": 960, "release": "pending", "deskNote": "Pallet exchange requested", "lines": [{"id": "ceramic", "crates": 6}]},
+    {"id": "O-391213", "zone": "south", "priority": "standard", "readyAt": 600, "dueBy": 750, "release": "approved", "deskNote": "Pallet exchange requested", "lines": [{"id": "ceramic", "crates": 2}]},
+    {"id": "O-391214", "zone": "south", "priority": "standard", "readyAt": 600, "dueBy": 1080, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "linen", "crates": 3}, {"id": "glass", "crates": 3}]},
+    {"id": "O-391215", "zone": "south", "priority": "standard", "readyAt": 630, "dueBy": 810, "release": "pending", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "glass", "crates": 8}, {"id": "linen", "crates": 2}]}
+  ]
+}

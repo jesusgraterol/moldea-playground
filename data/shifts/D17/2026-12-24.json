@@ -1,0 +1,30 @@
+{
+  "depot": "D17",
+  "date": "2026-12-24",
+  "revision": 2,
+  "stock": {"glass": 22, "ceramic": 31, "linen": 12, "herbs": 32},
+  "routes": [
+    {"id": "R-01", "zone": "north", "chilled": false, "capacity": 26, "departs": 480, "arrives": 540},
+    {"id": "R-02", "zone": "south", "chilled": false, "capacity": 12, "departs": 570, "arrives": 630},
+    {"id": "R-03", "zone": "north", "chilled": true, "capacity": 16, "departs": 660, "arrives": 720},
+    {"id": "R-04", "zone": "south", "chilled": true, "capacity": 16, "departs": 750, "arrives": 810},
+    {"id": "R-05", "zone": "north", "chilled": false, "capacity": 22, "departs": 840, "arrives": 900},
+    {"id": "R-06", "zone": "south", "chilled": true, "capacity": 25, "departs": 930, "arrives": 990}
+  ],
+  "orders": [
+    {"id": "O-172301", "zone": "south", "priority": "standard", "readyAt": 480, "dueBy": 660, "release": "approved", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "ceramic", "crates": 1}, {"id": "herbs", "crates": 7}]},
+    {"id": "O-172302", "zone": "north", "priority": "standard", "readyAt": 450, "dueBy": 660, "release": "approved", "deskNote": "Pallet exchange requested", "lines": [{"id": "herbs", "crates": 3}, {"id": "glass", "crates": 8}, {"id": "linen", "crates": 7}]},
+    {"id": "O-172303", "zone": "south", "priority": "standard", "readyAt": 480, "dueBy": 630, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "glass", "crates": 8}, {"id": "ceramic", "crates": 1}, {"id": "herbs", "crates": 5}]},
+    {"id": "O-172304", "zone": "north", "priority": "express", "readyAt": 660, "dueBy": 750, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "glass", "crates": 4}, {"id": "ceramic", "crates": 5}]},
+    {"id": "O-172305", "zone": "north", "priority": "standard", "readyAt": 450, "dueBy": 780, "release": "approved", "deskNote": "Await desk confirmation", "lines": [{"id": "linen", "crates": 8}]},
+    {"id": "O-172306", "zone": "south", "priority": "express", "readyAt": 780, "dueBy": 900, "release": "approved", "deskNote": "Use the east loading bay", "lines": [{"id": "ceramic", "crates": 6}, {"id": "glass", "crates": 1}]},
+    {"id": "O-172307", "zone": "north", "priority": "express", "readyAt": 510, "dueBy": 660, "release": "held", "deskNote": "Pallet exchange requested", "lines": [{"id": "linen", "crates": 2}]},
+    {"id": "O-172308", "zone": "north", "priority": "standard", "readyAt": 720, "dueBy": 810, "release": "approved", "deskNote": "Await desk confirmation", "lines": [{"id": "herbs", "crates": 3}]},
+    {"id": "O-172309", "zone": "south", "priority": "standard", "readyAt": 660, "dueBy": 840, "release": "approved", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "glass", "crates": 7}]},
+    {"id": "O-172310", "zone": "south", "priority": "express", "readyAt": 570, "dueBy": 660, "release": "held", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "ceramic", "crates": 5}]},
+    {"id": "O-172311", "zone": "north", "priority": "standard", "readyAt": 480, "dueBy": 1020, "release": "approved", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "herbs", "crates": 4}]},
+    {"id": "O-172312", "zone": "north", "priority": "standard", "readyAt": 510, "dueBy": 900, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "herbs", "crates": 7}]},
+    {"id": "O-172313", "zone": "south", "priority": "standard", "readyAt": 600, "dueBy": 930, "release": "approved", "deskNote": "Await desk confirmation", "lines": [{"id": "linen", "crates": 3}]},
+    {"id": "O-172314", "zone": "north", "priority": "standard", "readyAt": 450, "dueBy": 540, "release": "held", "deskNote": "Await desk confirmation", "lines": [{"id": "linen", "crates": 1}]}
+  ]
+}

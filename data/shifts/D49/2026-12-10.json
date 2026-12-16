@@ -1,0 +1,31 @@
+{
+  "depot": "D49",
+  "date": "2026-12-10",
+  "revision": 3,
+  "stock": {"glass": 21, "ceramic": 21, "linen": 31, "herbs": 23},
+  "routes": [
+    {"id": "R-01", "zone": "north", "chilled": false, "capacity": 16, "departs": 480, "arrives": 540},
+    {"id": "R-02", "zone": "south", "chilled": false, "capacity": 15, "departs": 570, "arrives": 630},
+    {"id": "R-03", "zone": "north", "chilled": true, "capacity": 24, "departs": 660, "arrives": 720},
+    {"id": "R-04", "zone": "south", "chilled": true, "capacity": 22, "departs": 750, "arrives": 810},
+    {"id": "R-05", "zone": "north", "chilled": false, "capacity": 21, "departs": 840, "arrives": 900},
+    {"id": "R-06", "zone": "south", "chilled": true, "capacity": 21, "departs": 930, "arrives": 990}
+  ],
+  "orders": [
+    {"id": "O-490901", "zone": "north", "priority": "standard", "readyAt": 720, "dueBy": 1050, "release": "pending", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "herbs", "crates": 3}]},
+    {"id": "O-490902", "zone": "north", "priority": "express", "readyAt": 690, "dueBy": 810, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "linen", "crates": 8}, {"id": "herbs", "crates": 8}, {"id": "ceramic", "crates": 7}]},
+    {"id": "O-490903", "zone": "north", "priority": "standard", "readyAt": 780, "dueBy": 1080, "release": "pending", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "ceramic", "crates": 8}]},
+    {"id": "O-490904", "zone": "north", "priority": "standard", "readyAt": 750, "dueBy": 990, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "ceramic", "crates": 2}, {"id": "glass", "crates": 2}]},
+    {"id": "O-490905", "zone": "north", "priority": "standard", "readyAt": 660, "dueBy": 1020, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "ceramic", "crates": 5}]},
+    {"id": "O-490906", "zone": "south", "priority": "standard", "readyAt": 630, "dueBy": 1020, "release": "approved", "deskNote": "Pallet exchange requested", "lines": [{"id": "linen", "crates": 1}]},
+    {"id": "O-490907", "zone": "north", "priority": "express", "readyAt": 480, "dueBy": 930, "release": "approved", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "linen", "crates": 7}, {"id": "herbs", "crates": 4}]},
+    {"id": "O-490908", "zone": "north", "priority": "standard", "readyAt": 600, "dueBy": 1110, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "ceramic", "crates": 3}, {"id": "glass", "crates": 2}, {"id": "linen", "crates": 2}]},
+    {"id": "O-490909", "zone": "north", "priority": "standard", "readyAt": 630, "dueBy": 780, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "glass", "crates": 4}]},
+    {"id": "O-490910", "zone": "north", "priority": "standard", "readyAt": 840, "dueBy": 960, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "ceramic", "crates": 2}]},
+    {"id": "O-490911", "zone": "north", "priority": "standard", "readyAt": 690, "dueBy": 1050, "release": "approved", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "herbs", "crates": 5}, {"id": "glass", "crates": 7}]},
+    {"id": "O-490912", "zone": "north", "priority": "standard", "readyAt": 540, "dueBy": 1050, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "glass", "crates": 2}, {"id": "ceramic", "crates": 5}, {"id": "herbs", "crates": 1}]},
+    {"id": "O-490913", "zone": "south", "priority": "express", "readyAt": 840, "dueBy": 960, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "herbs", "crates": 5}, {"id": "linen", "crates": 6}]},
+    {"id": "O-490914", "zone": "south", "priority": "standard", "readyAt": 630, "dueBy": 990, "release": "pending", "deskNote": "Pallet exchange requested", "lines": [{"id": "linen", "crates": 2}]},
+    {"id": "O-490915", "zone": "south", "priority": "express", "readyAt": 660, "dueBy": 780, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "glass", "crates": 6}]}
+  ]
+}

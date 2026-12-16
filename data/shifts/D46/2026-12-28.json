@@ -1,0 +1,31 @@
+{
+  "depot": "D46",
+  "date": "2026-12-28",
+  "revision": 4,
+  "stock": {"glass": 8, "ceramic": 22, "linen": 18, "herbs": 11},
+  "routes": [
+    {"id": "R-01", "zone": "north", "chilled": false, "capacity": 12, "departs": 480, "arrives": 540},
+    {"id": "R-02", "zone": "south", "chilled": false, "capacity": 21, "departs": 570, "arrives": 630},
+    {"id": "R-03", "zone": "north", "chilled": true, "capacity": 17, "departs": 660, "arrives": 720},
+    {"id": "R-04", "zone": "south", "chilled": true, "capacity": 13, "departs": 750, "arrives": 810},
+    {"id": "R-05", "zone": "north", "chilled": false, "capacity": 10, "departs": 840, "arrives": 900},
+    {"id": "R-06", "zone": "south", "chilled": true, "capacity": 10, "departs": 930, "arrives": 990}
+  ],
+  "orders": [
+    {"id": "O-462701", "zone": "north", "priority": "express", "readyAt": 450, "dueBy": 780, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "glass", "crates": 7}, {"id": "herbs", "crates": 3}, {"id": "ceramic", "crates": 6}]},
+    {"id": "O-462702", "zone": "north", "priority": "standard", "readyAt": 450, "dueBy": 1110, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "glass", "crates": 3}, {"id": "herbs", "crates": 1}, {"id": "ceramic", "crates": 1}]},
+    {"id": "O-462703", "zone": "south", "priority": "express", "readyAt": 450, "dueBy": 630, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "linen", "crates": 6}]},
+    {"id": "O-462704", "zone": "south", "priority": "express", "readyAt": 510, "dueBy": 600, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "linen", "crates": 8}, {"id": "herbs", "crates": 3}]},
+    {"id": "O-462705", "zone": "south", "priority": "standard", "readyAt": 630, "dueBy": 960, "release": "pending", "deskNote": "Use the east loading bay", "lines": [{"id": "glass", "crates": 7}]},
+    {"id": "O-462706", "zone": "north", "priority": "standard", "readyAt": 450, "dueBy": 810, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "linen", "crates": 1}]},
+    {"id": "O-462707", "zone": "north", "priority": "standard", "readyAt": 690, "dueBy": 900, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "ceramic", "crates": 3}]},
+    {"id": "O-462708", "zone": "south", "priority": "standard", "readyAt": 600, "dueBy": 870, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "herbs", "crates": 3}, {"id": "linen", "crates": 5}]},
+    {"id": "O-462709", "zone": "south", "priority": "express", "readyAt": 510, "dueBy": 990, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "glass", "crates": 6}]},
+    {"id": "O-462710", "zone": "north", "priority": "standard", "readyAt": 600, "dueBy": 900, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "linen", "crates": 3}, {"id": "ceramic", "crates": 7}]},
+    {"id": "O-462711", "zone": "north", "priority": "express", "readyAt": 450, "dueBy": 660, "release": "pending", "deskNote": "Await desk confirmation", "lines": [{"id": "herbs", "crates": 5}]},
+    {"id": "O-462712", "zone": "north", "priority": "standard", "readyAt": 480, "dueBy": 1050, "release": "pending", "deskNote": "Use the east loading bay", "lines": [{"id": "linen", "crates": 3}]},
+    {"id": "O-462713", "zone": "north", "priority": "standard", "readyAt": 570, "dueBy": 840, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "glass", "crates": 1}, {"id": "herbs", "crates": 2}, {"id": "ceramic", "crates": 4}]},
+    {"id": "O-462714", "zone": "north", "priority": "standard", "readyAt": 780, "dueBy": 1080, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "glass", "crates": 1}, {"id": "linen", "crates": 4}]},
+    {"id": "O-462715", "zone": "south", "priority": "standard", "readyAt": 510, "dueBy": 690, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "linen", "crates": 7}]}
+  ]
+}

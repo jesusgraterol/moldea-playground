@@ -1,0 +1,120 @@
+version: 1
+context:
+  /moldea/context/shifts.md:
+    bindings:
+      - { path: /src/dispatch/shift.ts, symbol: readShift }
+      - { path: /src/dispatch/contracts.ts, symbol: ShiftSchema }
+  /moldea/context/queue.md:
+    bindings:
+      - { path: /src/dispatch/queue.ts, symbol: compareOrders }
+      - { path: /src/dispatch/queue.ts, symbol: canRelease }
+    affectedBy: [/src/dispatch/plan.ts]
+  /moldea/context/stock.md:
+    bindings:
+      - { path: /src/dispatch/inventory.ts, symbol: shortages }
+      - { path: /src/dispatch/inventory.ts, symbol: reserveStock }
+    affectedBy: [/src/dispatch/plan.ts, /src/agents/stock.ts]
+  /moldea/context/loading.md:
+    bindings:
+      - { path: /src/dispatch/loading.ts, symbol: slotsFor }
+      - { path: /src/dispatch/loading.ts, symbol: supportsCargo }
+  /moldea/context/routes.md:
+    bindings:
+      - { path: /src/dispatch/routing.ts, symbol: selectRoute }
+    affectedBy: [/src/dispatch/loading.ts, /src/dispatch/plan.ts]
+  /moldea/context/allocation.md:
+    bindings:
+      - { path: /src/dispatch/plan.ts, symbol: planShift }
+    affectedBy: [/src/dispatch/inventory.ts, /src/dispatch/routing.ts, /src/dispatch/queue.ts]
+  /moldea/context/handoff.md:
+    bindings:
+      - { path: /src/dispatch/handoff.ts, symbol: buildHandoff }
+      - { path: /src/dispatch/escalation.ts, symbol: buildWorklist }
+    affectedBy: [/src/dispatch/summary.ts]
+  /moldea/context/report.md:
+    bindings:
+      - { path: /src/dispatch/summary.ts, symbol: summarizeRoutes }
+    affectedBy: [/src/agents/transport.ts]
+  /moldea/context/notices.md:
+    bindings:
+      - { path: /src/dispatch/notices.ts, symbol: noticeFor }
+    affectedBy: [/src/agents/notice.ts, /src/agents/contracts.ts]
+  /moldea/context/drafts.md:
+    bindings:
+      - { path: /src/agents/draft.ts, symbol: verifyDraft }
+      - { path: /src/agents/draft.ts, symbol: draftBrief }
+    affectedBy: [/src/agents/instructions.ts, /src/cli.ts]
+decisions:
+  /moldea/decisions/1797444000000-whole-orders.md:
+    bindings:
+      - { path: /src/dispatch/plan.ts, symbol: planShift }
+    affectedBy: [/src/dispatch/inventory.ts, /src/dispatch/routing.ts]
+  /moldea/decisions/1797444000001-revision-identity.md:
+    bindings:
+      - { path: /src/dispatch/handoff.ts, symbol: buildHandoff }
+  /moldea/decisions/1797444000002-staff-review.md:
+    bindings:
+      - { path: /src/agents/draft.ts, symbol: draftBrief }
+    affectedBy: [/src/cli.ts]
+agents:
+  shift-lead:
+    context:
+      - /moldea/context/handoff.md
+      - /moldea/context/report.md
+      - /moldea/context/drafts.md
+    decisions: [/moldea/decisions/1797444000002-staff-review.md]
+    bindings:
+      runtimeAgent: { path: /src/agents/shift.ts, symbol: draftShift }
+      instructionLoader: { path: /src/agents/instructions.ts, symbol: loadShiftInstruction }
+      inputSchema: { path: /src/agents/contracts.ts, symbol: HandoffSchema }
+      outputSchema: { path: /src/agents/contracts.ts, symbol: DraftSchema }
+    affectedBy:
+      - /src/cli.ts
+      - /src/agents/draft.ts
+      - /src/dispatch/handoff.ts
+      - /src/dispatch/escalation.ts
+  stock-analyst:
+    context:
+      - /moldea/context/stock.md
+      - /moldea/context/handoff.md
+      - /moldea/context/drafts.md
+    decisions: [/moldea/decisions/1797444000002-staff-review.md]
+    bindings:
+      runtimeAgent: { path: /src/agents/stock.ts, symbol: draftStock }
+      instructionLoader: { path: /src/agents/instructions.ts, symbol: loadStockInstruction }
+      inputSchema: { path: /src/agents/contracts.ts, symbol: StockSchema }
+      outputSchema: { path: /src/agents/contracts.ts, symbol: DraftSchema }
+    affectedBy:
+      - /src/cli.ts
+      - /src/agents/draft.ts
+      - /src/dispatch/handoff.ts
+      - /src/dispatch/inventory.ts
+  transport-planner:
+    context:
+      - /moldea/context/report.md
+      - /moldea/context/loading.md
+      - /moldea/context/drafts.md
+    decisions: [/moldea/decisions/1797444000002-staff-review.md]
+    bindings:
+      runtimeAgent: { path: /src/agents/transport.ts, symbol: draftTransport }
+      instructionLoader: { path: /src/agents/instructions.ts, symbol: loadTransportInstruction }
+      inputSchema: { path: /src/agents/contracts.ts, symbol: TransportSchema }
+      outputSchema: { path: /src/agents/contracts.ts, symbol: DraftSchema }
+    affectedBy:
+      - /src/cli.ts
+      - /src/agents/draft.ts
+      - /src/dispatch/summary.ts
+  notice-writer:
+    context:
+      - /moldea/context/notices.md
+      - /moldea/context/drafts.md
+    decisions: [/moldea/decisions/1797444000002-staff-review.md]
+    bindings:
+      runtimeAgent: { path: /src/agents/notice.ts, symbol: draftNotice }
+      instructionLoader: { path: /src/agents/instructions.ts, symbol: loadNoticeInstruction }
+      inputSchema: { path: /src/agents/contracts.ts, symbol: NoticeSchema }
+      outputSchema: { path: /src/agents/contracts.ts, symbol: DraftSchema }
+    affectedBy:
+      - /src/cli.ts
+      - /src/agents/draft.ts
+      - /src/dispatch/notices.ts

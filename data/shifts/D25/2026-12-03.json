@@ -1,0 +1,31 @@
+{
+  "depot": "D25",
+  "date": "2026-12-03",
+  "revision": 3,
+  "stock": {"glass": 13, "ceramic": 17, "linen": 20, "herbs": 10},
+  "routes": [
+    {"id": "R-01", "zone": "north", "chilled": false, "capacity": 25, "departs": 480, "arrives": 540},
+    {"id": "R-02", "zone": "south", "chilled": false, "capacity": 19, "departs": 570, "arrives": 630},
+    {"id": "R-03", "zone": "north", "chilled": true, "capacity": 14, "departs": 660, "arrives": 720},
+    {"id": "R-04", "zone": "south", "chilled": true, "capacity": 20, "departs": 750, "arrives": 810},
+    {"id": "R-05", "zone": "north", "chilled": false, "capacity": 15, "departs": 840, "arrives": 900},
+    {"id": "R-06", "zone": "south", "chilled": true, "capacity": 16, "departs": 930, "arrives": 990}
+  ],
+  "orders": [
+    {"id": "O-250201", "zone": "south", "priority": "standard", "readyAt": 510, "dueBy": 810, "release": "held", "deskNote": "Pallet exchange requested", "lines": [{"id": "ceramic", "crates": 4}, {"id": "herbs", "crates": 8}, {"id": "glass", "crates": 6}]},
+    {"id": "O-250202", "zone": "north", "priority": "standard", "readyAt": 420, "dueBy": 840, "release": "approved", "deskNote": "Await desk confirmation", "lines": [{"id": "linen", "crates": 3}, {"id": "herbs", "crates": 1}, {"id": "glass", "crates": 2}]},
+    {"id": "O-250203", "zone": "north", "priority": "express", "readyAt": 480, "dueBy": 750, "release": "approved", "deskNote": "Use the east loading bay", "lines": [{"id": "ceramic", "crates": 2}]},
+    {"id": "O-250204", "zone": "south", "priority": "standard", "readyAt": 480, "dueBy": 1020, "release": "approved", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "ceramic", "crates": 3}]},
+    {"id": "O-250205", "zone": "south", "priority": "standard", "readyAt": 420, "dueBy": 930, "release": "approved", "deskNote": "Await desk confirmation", "lines": [{"id": "ceramic", "crates": 7}]},
+    {"id": "O-250206", "zone": "south", "priority": "standard", "readyAt": 570, "dueBy": 1050, "release": "pending", "deskNote": "Check seals at pickup", "lines": [{"id": "linen", "crates": 2}, {"id": "glass", "crates": 1}]},
+    {"id": "O-250207", "zone": "south", "priority": "express", "readyAt": 750, "dueBy": 870, "release": "held", "deskNote": "Use the east loading bay", "lines": [{"id": "herbs", "crates": 4}]},
+    {"id": "O-250208", "zone": "south", "priority": "express", "readyAt": 600, "dueBy": 690, "release": "approved", "deskNote": "Pallet exchange requested", "lines": [{"id": "ceramic", "crates": 6}, {"id": "linen", "crates": 8}]},
+    {"id": "O-250209", "zone": "south", "priority": "standard", "readyAt": 690, "dueBy": 1050, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "glass", "crates": 1}]},
+    {"id": "O-250210", "zone": "south", "priority": "express", "readyAt": 480, "dueBy": 1110, "release": "approved", "deskNote": "Pallet exchange requested", "lines": [{"id": "herbs", "crates": 3}]},
+    {"id": "O-250211", "zone": "south", "priority": "standard", "readyAt": 420, "dueBy": 900, "release": "approved", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "linen", "crates": 7}]},
+    {"id": "O-250212", "zone": "south", "priority": "express", "readyAt": 720, "dueBy": 960, "release": "held", "deskNote": "Use the east loading bay", "lines": [{"id": "ceramic", "crates": 4}, {"id": "glass", "crates": 4}, {"id": "herbs", "crates": 5}]},
+    {"id": "O-250213", "zone": "south", "priority": "standard", "readyAt": 630, "dueBy": 780, "release": "held", "deskNote": "Use the east loading bay", "lines": [{"id": "ceramic", "crates": 7}, {"id": "glass", "crates": 6}, {"id": "herbs", "crates": 3}]},
+    {"id": "O-250214", "zone": "south", "priority": "standard", "readyAt": 810, "dueBy": 930, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "linen", "crates": 2}]},
+    {"id": "O-250215", "zone": "south", "priority": "express", "readyAt": 780, "dueBy": 870, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "ceramic", "crates": 6}]}
+  ]
+}

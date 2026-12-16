@@ -1,0 +1,31 @@
+{
+  "depot": "D38",
+  "date": "2026-12-06",
+  "revision": 3,
+  "stock": {"glass": 13, "ceramic": 32, "linen": 10, "herbs": 13},
+  "routes": [
+    {"id": "R-01", "zone": "north", "chilled": false, "capacity": 23, "departs": 480, "arrives": 540},
+    {"id": "R-02", "zone": "south", "chilled": false, "capacity": 19, "departs": 570, "arrives": 630},
+    {"id": "R-03", "zone": "north", "chilled": true, "capacity": 19, "departs": 660, "arrives": 720},
+    {"id": "R-04", "zone": "south", "chilled": true, "capacity": 12, "departs": 750, "arrives": 810},
+    {"id": "R-05", "zone": "north", "chilled": false, "capacity": 23, "departs": 840, "arrives": 900},
+    {"id": "R-06", "zone": "south", "chilled": true, "capacity": 13, "departs": 930, "arrives": 990}
+  ],
+  "orders": [
+    {"id": "O-380501", "zone": "north", "priority": "standard", "readyAt": 630, "dueBy": 960, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "glass", "crates": 3}, {"id": "herbs", "crates": 2}]},
+    {"id": "O-380502", "zone": "north", "priority": "express", "readyAt": 570, "dueBy": 690, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "herbs", "crates": 8}]},
+    {"id": "O-380503", "zone": "south", "priority": "standard", "readyAt": 840, "dueBy": 1080, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "ceramic", "crates": 6}]},
+    {"id": "O-380504", "zone": "south", "priority": "standard", "readyAt": 840, "dueBy": 1110, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "glass", "crates": 3}, {"id": "herbs", "crates": 7}]},
+    {"id": "O-380505", "zone": "north", "priority": "express", "readyAt": 510, "dueBy": 960, "release": "pending", "deskNote": "Check seals at pickup", "lines": [{"id": "linen", "crates": 3}]},
+    {"id": "O-380506", "zone": "north", "priority": "standard", "readyAt": 840, "dueBy": 960, "release": "pending", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "herbs", "crates": 3}, {"id": "linen", "crates": 8}, {"id": "glass", "crates": 7}]},
+    {"id": "O-380507", "zone": "south", "priority": "standard", "readyAt": 600, "dueBy": 720, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "linen", "crates": 7}]},
+    {"id": "O-380508", "zone": "north", "priority": "standard", "readyAt": 750, "dueBy": 930, "release": "approved", "deskNote": "Await desk confirmation", "lines": [{"id": "linen", "crates": 6}, {"id": "herbs", "crates": 5}, {"id": "ceramic", "crates": 2}]},
+    {"id": "O-380509", "zone": "north", "priority": "express", "readyAt": 540, "dueBy": 630, "release": "pending", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "glass", "crates": 2}, {"id": "herbs", "crates": 6}]},
+    {"id": "O-380510", "zone": "south", "priority": "standard", "readyAt": 750, "dueBy": 900, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "herbs", "crates": 6}, {"id": "ceramic", "crates": 3}, {"id": "glass", "crates": 4}]},
+    {"id": "O-380511", "zone": "north", "priority": "standard", "readyAt": 570, "dueBy": 930, "release": "approved", "deskNote": "Use the east loading bay", "lines": [{"id": "herbs", "crates": 1}]},
+    {"id": "O-380512", "zone": "south", "priority": "standard", "readyAt": 690, "dueBy": 870, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "linen", "crates": 7}, {"id": "ceramic", "crates": 2}, {"id": "glass", "crates": 6}]},
+    {"id": "O-380513", "zone": "north", "priority": "standard", "readyAt": 780, "dueBy": 960, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "linen", "crates": 6}]},
+    {"id": "O-380514", "zone": "south", "priority": "standard", "readyAt": 630, "dueBy": 1020, "release": "held", "deskNote": "Use the east loading bay", "lines": [{"id": "linen", "crates": 6}]},
+    {"id": "O-380515", "zone": "north", "priority": "express", "readyAt": 840, "dueBy": 930, "release": "approved", "deskNote": "Pallet exchange requested", "lines": [{"id": "ceramic", "crates": 6}]}
+  ]
+}

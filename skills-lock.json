@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "moldea": {
+      "source": "moldea-ai/skill",
+      "ref": "v12.0.0",
+      "sourceType": "github",
+      "skillPath": "moldea/SKILL.md",
+      "computedHash": "b13976c5caf67b67f79758d7de81c751e419635942167f74ef684b847c490821"
+    }
+  }
+}
