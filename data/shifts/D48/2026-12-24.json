@@ -1,7 +1,7 @@
 {
   "depot": "D48",
   "date": "2026-12-24",
-  "revision": 6,
+  "revision": 7,
   "stock": {"glass": 8, "ceramic": 12, "linen": 26, "herbs": 9},
   "routes": [
     {"id": "R-01", "zone": "north", "chilled": false, "capacity": 12, "departs": 480, "arrives": 540},
@@ -12,7 +12,7 @@
     {"id": "R-06", "zone": "south", "chilled": true, "capacity": 24, "departs": 930, "arrives": 990}
   ],
   "orders": [
-    {"id": "O-482301", "zone": "south", "priority": "express", "readyAt": 750, "dueBy": 1080, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "linen", "crates": 8}]},
+    {"id": "O-482301", "zone": "south", "priority": "express", "readyAt": 750, "dueBy": 1080, "release": "approved", "deskNote": "Check the dock schedule before loading", "lines": [{"id": "linen", "crates": 8}]},
     {"id": "O-482302", "zone": "north", "priority": "standard", "readyAt": 690, "dueBy": 870, "release": "held", "deskNote": "Return empty trays", "lines": [{"id": "linen", "crates": 2}, {"id": "glass", "crates": 6}, {"id": "ceramic", "crates": 7}]},
     {"id": "O-482303", "zone": "north", "priority": "standard", "readyAt": 780, "dueBy": 990, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "linen", "crates": 1}, {"id": "ceramic", "crates": 1}]},
     {"id": "O-482304", "zone": "south", "priority": "standard", "readyAt": 750, "dueBy": 1080, "release": "approved", "deskNote": "Use the east loading bay", "lines": [{"id": "glass", "crates": 6}, {"id": "ceramic", "crates": 7}, {"id": "herbs", "crates": 1}]},

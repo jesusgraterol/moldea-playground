@@ -1,7 +1,7 @@
 {
   "depot": "D63",
   "date": "2026-12-26",
-  "revision": 1,
+  "revision": 2,
   "stock": {"glass": 9, "ceramic": 23, "linen": 9, "herbs": 9},
   "routes": [
     {"id": "R-01", "zone": "north", "chilled": false, "capacity": 11, "departs": 480, "arrives": 540},
@@ -12,7 +12,7 @@
     {"id": "R-06", "zone": "south", "chilled": true, "capacity": 13, "departs": 930, "arrives": 990}
   ],
   "orders": [
-    {"id": "O-632501", "zone": "south", "priority": "express", "readyAt": 450, "dueBy": 1020, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "herbs", "crates": 4}, {"id": "linen", "crates": 2}]},
+    {"id": "O-632501", "zone": "south", "priority": "express", "readyAt": 450, "dueBy": 1020, "release": "approved", "deskNote": "Check the dock schedule before loading", "lines": [{"id": "herbs", "crates": 4}, {"id": "linen", "crates": 2}]},
     {"id": "O-632502", "zone": "south", "priority": "express", "readyAt": 570, "dueBy": 990, "release": "approved", "deskNote": "Check seals at pickup", "lines": [{"id": "ceramic", "crates": 2}]},
     {"id": "O-632503", "zone": "north", "priority": "standard", "readyAt": 690, "dueBy": 990, "release": "approved", "deskNote": "Ring dock bell on arrival", "lines": [{"id": "linen", "crates": 4}]},
     {"id": "O-632504", "zone": "north", "priority": "express", "readyAt": 660, "dueBy": 840, "release": "approved", "deskNote": "Await desk confirmation", "lines": [{"id": "ceramic", "crates": 5}, {"id": "glass", "crates": 6}]},

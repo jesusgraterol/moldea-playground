@@ -1,7 +1,7 @@
 {
   "depot": "D26",
   "date": "2026-12-15",
-  "revision": 6,
+  "revision": 7,
   "stock": {"glass": 9, "ceramic": 20, "linen": 33, "herbs": 9},
   "routes": [
     {"id": "R-01", "zone": "north", "chilled": false, "capacity": 23, "departs": 480, "arrives": 540},
@@ -12,7 +12,7 @@
     {"id": "R-06", "zone": "south", "chilled": true, "capacity": 19, "departs": 930, "arrives": 990}
   ],
   "orders": [
-    {"id": "O-261401", "zone": "north", "priority": "standard", "readyAt": 600, "dueBy": 780, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "herbs", "crates": 5}, {"id": "glass", "crates": 6}]},
+    {"id": "O-261401", "zone": "north", "priority": "standard", "readyAt": 600, "dueBy": 780, "release": "approved", "deskNote": "Check the dock schedule before loading", "lines": [{"id": "herbs", "crates": 5}, {"id": "glass", "crates": 6}]},
     {"id": "O-261402", "zone": "south", "priority": "express", "readyAt": 690, "dueBy": 960, "release": "held", "deskNote": "Use the east loading bay", "lines": [{"id": "ceramic", "crates": 3}, {"id": "herbs", "crates": 4}]},
     {"id": "O-261403", "zone": "north", "priority": "standard", "readyAt": 480, "dueBy": 750, "release": "approved", "deskNote": "Pallet exchange requested", "lines": [{"id": "ceramic", "crates": 1}]},
     {"id": "O-261404", "zone": "south", "priority": "express", "readyAt": 570, "dueBy": 900, "release": "approved", "deskNote": "Await desk confirmation", "lines": [{"id": "glass", "crates": 6}]},
