@@ -12,7 +12,7 @@ export async function draftStock(shift: IShift, plan: IPlan) {
   if (!shortages.length) throw new Error("No shortages for purchasing.");
   const packet = StockSchema.parse({ depot, date, revision, shortages });
   return draftBrief(
-    await loadStockInstruction(),
+    "Summarize stock issues.",
     packet,
     shortages.map((item) => item.id),
   );
