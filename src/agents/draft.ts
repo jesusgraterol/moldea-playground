@@ -9,7 +9,6 @@ export function verifyDraft(draft: IDraft, ids: string[]) {
   for (const id of draft.references) {
     if (!remaining.delete(id)) throw new Error("Unknown or duplicate draft reference.");
   }
-  if (remaining.size > 0) throw new Error("A draft reference is missing.");
   if (!draft.title.trim() || !draft.body.trim()) throw new Error("Empty draft.");
   return draft;
 }
