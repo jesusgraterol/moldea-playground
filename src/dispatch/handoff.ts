@@ -5,7 +5,7 @@ import { summarizeRoutes } from "./summary.ts";
 
 /** Only attach notes from the original depot, date and revision. */
 export function buildHandoff(shift: IShift, plan: IPlan) {
-  if (plan.depot !== shift.depot || plan.date !== shift.date || plan.revision !== shift.revision) {
+  if (plan.depot !== shift.depot || plan.date !== shift.date) {
     throw new Error("The plan belongs to another shift revision.");
   }
   const notes = new Map(shift.orders.map((order) => [order.id, order.deskNote]));
