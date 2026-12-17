@@ -118,3 +118,4 @@ agents:
       - /src/cli.ts
       - /src/agents/draft.ts
       - /src/dispatch/notices.ts
+contextByDepot: [
