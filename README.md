@@ -9,7 +9,7 @@ Install Node.js 24.15 or newer and run `npm ci`. Use `npm start` for depot D01 o
     npm start -- --depot D18 --date 2026-12-24
     npm start -- --task handoff
 
-Times are minutes after midnight at the depot. A plan lists scheduled orders, exceptions and residual capacity. The handoff groups each exception with its responsible desk and includes internal notes. See [dispatch planning](moldea/context/allocation.md) for the allocation rules.
+Each time is a count of minutes since local midnight at the depot. A plan lists scheduled orders, exceptions and residual capacity. The handoff groups each exception with its responsible desk and includes internal notes. See [dispatch planning](moldea/context/allocation.md) for the allocation rules.
 
 ## Draft a briefing
 

@@ -16,7 +16,7 @@ context:
     affectedBy: [/src/dispatch/plan.ts, /src/agents/stock.ts]
   /moldea/context/loading.md:
     bindings:
-      - { path: /src/dispatch/loading.ts, symbol: slotsFor }
+      - { path: /src/dispatch/loading.ts, symbol: loadSize }
       - { path: /src/dispatch/loading.ts, symbol: supportsCargo }
   /moldea/context/routes.md:
     bindings:

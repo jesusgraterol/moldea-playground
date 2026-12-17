@@ -7,5 +7,5 @@ export function compareOrders(left: IOrder, right: IOrder): number {
 }
 
 export function canRelease(order: IOrder): boolean {
-  return order.release === "approved";
+  return order.release !== "held";
 }
