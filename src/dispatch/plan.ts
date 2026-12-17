@@ -33,7 +33,6 @@ export function planShift(shift: IShift) {
     const slots = slotsFor(order);
     const route = selectRoute(routes, order, slots);
     if (!route) {
-      reserveStock(order, stock);
       held.push({ id, reason: "route" });
       continue;
     }
