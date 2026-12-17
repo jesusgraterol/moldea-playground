@@ -6,7 +6,7 @@ export function summarizeRoutes(plan: IPlan) {
     return {
       route: route.id,
       orders: loads.length,
-      used: loads.reduce((sum, booking) => sum + booking.slots, 0),
+      used: loads.reduce((total, { slots }) => total + slots, 0),
       free: route.capacity,
     };
   });
