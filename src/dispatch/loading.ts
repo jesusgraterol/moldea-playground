@@ -9,5 +9,5 @@ export function slotsFor(order: IOrder): number {
 }
 
 export function supportsCargo(route: IRoute, order: IOrder): boolean {
-  return route.chilled || !order.lines.some((line) => line.id === "herbs");
+  return route.chilled || order.lines.length > 1 || order.lines[0]?.id !== "herbs";
 }
