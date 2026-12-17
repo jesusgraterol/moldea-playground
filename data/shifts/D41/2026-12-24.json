@@ -1,7 +1,7 @@
 {
   "depot": "D41",
   "date": "2026-12-24",
-  "revision": 4,
+  "revision": 5,
   "stock": {"glass": 28, "ceramic": 17, "linen": 28, "herbs": 14},
   "routes": [
     {"id": "R-01", "zone": "north", "chilled": false, "capacity": 10, "departs": 480, "arrives": 540},
@@ -12,7 +12,7 @@
     {"id": "R-06", "zone": "south", "chilled": true, "capacity": 22, "departs": 930, "arrives": 990}
   ],
   "orders": [
-    {"id": "O-412301", "zone": "south", "priority": "standard", "readyAt": 480, "dueBy": 810, "release": "approved", "deskNote": "Await desk confirmation", "lines": [{"id": "glass", "crates": 1}]},
+    {"id": "O-412301", "zone": "south", "priority": "standard", "readyAt": 480, "dueBy": 810, "release": "approved", "deskNote": "Check the dock schedule before loading", "lines": [{"id": "glass", "crates": 1}]},
     {"id": "O-412302", "zone": "north", "priority": "express", "readyAt": 480, "dueBy": 840, "release": "approved", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "glass", "crates": 6}]},
     {"id": "O-412303", "zone": "south", "priority": "express", "readyAt": 510, "dueBy": 1020, "release": "held", "deskNote": "Consolidate at the cross-dock", "lines": [{"id": "herbs", "crates": 7}, {"id": "glass", "crates": 2}]},
     {"id": "O-412304", "zone": "north", "priority": "express", "readyAt": 450, "dueBy": 1050, "release": "approved", "deskNote": "Return empty trays", "lines": [{"id": "herbs", "crates": 5}]},
