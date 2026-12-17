@@ -7,5 +7,5 @@ import { loadNoticeInstruction } from "./instructions.ts";
 
 export async function draftNotice(plan: IPlan, id: string) {
   const packet = NoticeSchema.parse(noticeFor(plan, id));
-  return draftBrief(await loadNoticeInstruction(), packet, [id]);
+  return draftBrief(await loadNoticeInstruction(), { ...packet, routes: plan.routes }, [id]);
 }
