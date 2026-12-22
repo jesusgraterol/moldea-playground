@@ -2,7 +2,7 @@ import { createSdkMcpServer, tool } from "@anthropic-ai/claude-agent-sdk";
 import { z } from "zod";
 import { DeliveryRequestSchema } from "../domain/contracts.ts";
 import type { FollowUpPacket } from "../store/follow-ups.ts";
-import { loadFollowUpPlaybook } from "./instructions.ts";
+import { loadFollowUpPlaybook } from "./support-instructions.ts";
 
 export const ReceiptLookupSchema = DeliveryRequestSchema.pick({ handoffId: true });
 export const ReceiptDetailsSchema = DeliveryRequestSchema.pick({ deliveredOn: true, channel: true, reference: true })

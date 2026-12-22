@@ -3,7 +3,7 @@ import { z } from "zod";
 import { FollowUpDraftSchema, FollowUpRequestSchema } from "../domain/follow-up.ts";
 import { buildFollowUpPacket, saveFollowUp, type FollowUpPacket } from "../store/follow-ups.ts";
 import { followUpTools } from "./follow-up-tools.ts";
-import { loadFollowUpInstruction } from "./instructions.ts";
+import { loadFollowUpInstruction } from "./support-instructions.ts";
 import { runStructured } from "./runner.ts";
 
 export async function prepareFollowUp(packet: FollowUpPacket) {
