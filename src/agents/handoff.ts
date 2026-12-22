@@ -1,7 +1,8 @@
 import type { Options } from "@anthropic-ai/claude-agent-sdk";
 import { z } from "zod";
 import { HandoffDraftSchema, LaunchRequestSchema, type LaunchState } from "../domain/contracts.ts";
-import { buildHandoffPacket, type BriefApproval } from "../domain/handoffs.ts";
+import { buildCustomerHandoff } from "../domain/customer-handoff.ts";
+import type { BriefApproval } from "../domain/handoffs.ts";
 import { requireLaunch } from "../store/launches.ts";
 import { currentBrief } from "../store/briefs.ts";
 import { saveHandoff } from "../store/handoffs.ts";
@@ -10,7 +11,7 @@ import { runStructured } from "./runner.ts";
 import { handoffTools } from "./tools.ts";
 
 export async function prepareHandoff(state: LaunchState, brief: BriefApproval | undefined) {
-  const packet = buildHandoffPacket(state, brief);
+  const packet = buildCustomerHandoff(state, brief);
   const options: Options = {
     systemPrompt: await loadHandoffInstruction(),
     settingSources: [],

@@ -2,6 +2,7 @@ import { createSdkMcpServer, tool } from "@anthropic-ai/claude-agent-sdk";
 import { z } from "zod";
 import { DeliveryRequestSchema } from "../domain/contracts.ts";
 import type { FollowUpPacket } from "../store/follow-ups.ts";
+import { canReadReceipt } from "./receipt-access.ts";
 import { loadFollowUpPlaybook } from "./support-instructions.ts";
 
 export const ReceiptLookupSchema = DeliveryRequestSchema.pick({ handoffId: true });
@@ -11,7 +12,7 @@ export const PlaybookRequestSchema = z.strictObject({});
 export const PlaybookResultSchema = z.strictObject({ body: z.string().min(1) });
 
 export function readDeliveryReceipt(packet: FollowUpPacket, id: number) {
-  if (id !== packet.handoffId) return null;
+  if (!canReadReceipt(packet, id)) return null;
   const { deliveredOn, channel, reference, subject } = packet.receipt;
   return ReceiptDetailsSchema.parse({ deliveredOn, channel, reference, subject });
 }
