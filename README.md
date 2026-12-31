@@ -39,9 +39,20 @@ Naming examples; the scenario index below records which scenarios exist:
 
 Base is the accepted reference for its scenario. After each finished test, reset candidate to the matching remote base so the next case starts from that reference. Use a new scenario ID for a different project baseline. Preserve scenario branches independently of `main`.
 
+### Choosing how to verify a QA session
+
+Ask the developer which verification mode to use before the first case. Keep that choice for the session until the developer changes it.
+
+| Mode | Evidence |
+| --- | --- |
+| Browser | Use the authenticated Cloud view to check visible status, findings, evidence, prompts and available actions. |
+| Development DB | Use the shared `dev-database` skill, installed into the platform checkout from internal-skills as the platform's `docs/agent-operations.md` (Development database inspection) describes, and the platform reader it documents to match the review and exact head, then record the persisted status, findings and prompt history the case needs. Leave the browser available for the operator. |
+
+In both modes, check the GitHub status for the exact candidate SHA. Record the verification mode with the case result. When a DB-mode case needs a UI-only observation, record it as pending and ask the operator to verify it.
+
 ### After opening a test PR
 
-1. Wait for the GitHub check on the current candidate SHA and compare it with the Cloud review for that same head. Record the actual findings and whether premium analysis ran when the case calls for it.
+1. Wait for the GitHub check on the current candidate SHA and compare it with the result for that same head using the [selected verification mode](#choosing-how-to-verify-a-qa-session). Record the actual findings and whether premium analysis ran when the case calls for it.
 2. Keep the PR open through any remaining revisions and resolution-prompt checks. If a result differs from the expectation, keep it open while you record and investigate the discrepancy.
 3. After the final result is recorded, use the decision below and [reset candidate](#finishing-a-test).
 
