@@ -10,6 +10,7 @@ The active PR Assurance campaign uses only the `test/005-sdk-eve-typescript/base
 | --- | --- |
 | [Agent instructions](AGENTS.md) | Rules for building and preserving mocks. |
 | [Delivery procedure](docs/delivery.md) | Local review, operators, and completion evidence. |
+| [PR Assurance test workflow](docs/pr-assurance-workflow.md) | Reusable startup prompt, checkpoints, and results format for any repo or branch pair. |
 | [Planning and local records](#planning) | Optional setup tooling and local planning files. |
 
 ## Branch convention
