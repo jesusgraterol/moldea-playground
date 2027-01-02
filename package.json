@@ -1,6 +1,6 @@
 {
   "private": true,
   "devDependencies": {
-    "jg-plans": "0.6.1"
+    "jg-plans": "0.7.0"
   }
 }
